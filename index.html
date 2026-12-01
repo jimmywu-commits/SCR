@@ -44,6 +44,37 @@
 .sheet-menu:has(select:disabled){opacity:.55;cursor:default;pointer-events:none}
 .sheet-menu:has(select:focus-visible){outline:3px solid #ffb9a9;outline-offset:2px}
 .exporting .sheet-switcher{pointer-events:none;opacity:.7}
+.brand-logo-drop{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:11px;padding:10px;border:1.5px dashed #efac9b;border-radius:9px;background:#fff9f6;color:#e24b2c;font-size:12px;font-weight:600;text-align:center;cursor:pointer;transition:background .15s,border-color .15s}
+.brand-logo-drop:hover,.brand-logo-drop.drag-over{background:#ffede6;border-color:#ee4d2d}
+.brand-logo-drop:focus-visible{outline:3px solid #ffb9a9;outline-offset:2px}
+.brand-logo-drop[aria-disabled=true]{opacity:.45;cursor:default;background:#fff9f6;border-color:#efac9b}
+.brand-logo-drop.busy{cursor:progress;opacity:.7}
+.brand-logo-item{display:flex;align-items:center;gap:9px;margin-top:10px;padding:8px;border:1px solid #e6e9ed;border-radius:9px;background:#fff}
+.brand-logo-thumb{flex:none;display:grid;place-items:center;width:56px;height:40px;padding:3px;border-radius:6px;background:repeating-conic-gradient(#edf0f3 0% 25%,#fff 0% 50%) 0/8px 8px;overflow:hidden}
+.brand-logo-thumb img{max-width:100%;max-height:100%;object-fit:contain}
+.brand-logo-thumb.missing{background:#f5f6f8;border:1px dashed #cfd6dc}
+.brand-logo-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.brand-logo-name{display:block;font-size:11px;line-height:1.5;color:#37414c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand-logo-actions{display:flex;gap:6px}
+.brand-logo-item button{flex:none;padding:5px 11px;font-size:11px}
+.brand-logo-note{margin:8px 0 0}
+.brand-logo-menu{position:fixed;z-index:3000;min-width:150px;padding:5px;background:#fff;border:1px solid #dce2e7;border-radius:10px;box-shadow:0 12px 32px #25344726}
+.brand-logo-menu button{display:block;width:100%;padding:8px 12px;border:0;border-radius:7px;background:transparent;color:#37414c;font-size:12px;text-align:left;cursor:pointer}
+.brand-logo-menu button:hover,.brand-logo-menu button:focus-visible{background:#fff1ec;color:#e24b2c;outline:none}
+.image-picker-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0;pointer-events:none;overflow:hidden}
+.image-picker-button{display:flex;align-items:center;gap:9px;width:100%;height:41px;padding:0 30px 0 5px;border:1px solid #dce2e7;border-radius:8px;background:#fff;color:#404955;font-size:12px;text-align:left;cursor:pointer}
+.image-picker-button:hover{border-color:#c3cbd2}
+.image-picker-button[aria-expanded=true]{border-color:#ee4d2d;box-shadow:0 0 0 3px #ee4d2d12}
+.image-picker-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.image-picker-thumb{flex:none;display:grid;place-items:center;width:30px;height:30px;border:1px solid #e6e9ed;border-radius:5px;overflow:hidden;background:repeating-conic-gradient(#edf0f3 0% 25%,#fff 0% 50%) 0/8px 8px}
+.image-picker-thumb img{width:100%;height:100%;object-fit:contain}
+.image-picker-thumb.empty{background:#f5f6f8;border-style:dashed}
+.image-picker-menu{position:fixed;z-index:3000;overflow:auto;padding:5px;background:#fff;border:1px solid #dce2e7;border-radius:10px;box-shadow:0 12px 32px #25344726;outline:none;scrollbar-width:thin;overscroll-behavior:contain}
+.image-picker-option{display:flex;align-items:center;gap:10px;padding:5px 8px;border-radius:7px;font-size:12px;line-height:1.4;color:#37414c;cursor:pointer}
+.image-picker-option .image-picker-thumb{width:38px;height:38px}
+.image-picker-option.active{background:#fff1ec}
+.image-picker-option[aria-selected=true]{color:#e24b2c;font-weight:700}
+.image-picker-option[aria-selected=true] .image-picker-thumb{border-color:#ee4d2d}
 @media(max-width:1440px){.top-meta{display:none}}
 @media(max-width:960px){.topbar{height:auto;flex-wrap:wrap;row-gap:10px;padding:11px 17px}.sheet-switcher{order:3;flex-basis:100%;max-width:none}}
 @media(max-width:640px){.topbar{gap:8px;padding:10px 14px}.topbar .brand{flex:1 1 auto;white-space:normal;gap:7px;min-width:0;font-size:12px;line-height:1.4}.topbar .brand-mark{width:26px;height:26px;flex:none;border-radius:7px}.top-actions{gap:0}.tutorial-launch{gap:5px;padding:9px 10px;font-size:11px}}
@@ -243,7 +274,13 @@
       </section>
       <section class="section"><div class="active-caption">目前編輯的畫布<b id="activeSize">600 × 400 px</b><span id="activeBrand"></span><br>點選右側其他畫布，即可編輯該筆需求。</div></section>
       <section class="section"><div class="row"><span class="section-title" style="margin:0">背景圖庫</span><span class="badge">3 款</span></div><div class="background-picker" id="backgroundPicker" role="group" aria-label="背景圖庫"></div></section>
-      <section class="section"><label class="section-title" for="logoSelect">平台 LOGO</label><div class="select-wrap"><select id="logoSelect"></select></div><div class="logo-preview"><img id="logoPreview" alt="目前選用的 LOGO"></div><div class="rule-note" id="logoRule"></div><label class="guide-control"><input type="checkbox" id="vendorWhiteBg">品牌 LOGO 加白底</label><label class="guide-control"><input type="checkbox" id="vendorWhiteLogo">變白 LOGO</label><label class="guide-control"><input type="checkbox" id="vendorBlackLogo">變黑 LOGO</label><p class="muted" style="margin-top:5px">四周內縮 10% · 圓角 R10</p><button type="button" class="secondary" id="cropVendorBtn" style="width:100%;margin-top:10px">裁切品牌 LOGO</button><button type="button" class="secondary" id="resetVendorCropBtn" style="width:100%;margin-top:7px">還原品牌 LOGO 裁切</button><label class="guide-control"><input type="checkbox" id="guideToggle">顯示商品／人物位置框</label></section>
+      <section class="section"><label class="section-title" for="logoSelect">平台 LOGO</label><div class="select-wrap"><select id="logoSelect"></select></div><div class="logo-preview"><img id="logoPreview" alt="目前選用的 LOGO"></div><div class="rule-note" id="logoRule"></div><label class="guide-control"><input type="checkbox" id="guideToggle">顯示商品／人物位置框</label></section>
+      <section class="section brand-logo-section" id="brandLogoSection"><div class="row"><span class="section-title" style="margin:0">品牌 LOGO</span><span class="badge">限 1 張</span></div>
+        <input id="brandLogoInput" type="file" accept=".psd,image/png,image/jpeg,image/webp,image/gif,image/svg+xml,image/vnd.adobe.photoshop" hidden>
+        <div class="brand-logo-drop" id="brandLogoDrop" role="button" tabindex="0" aria-label="點擊或拖曳上傳品牌 LOGO">＋ 點擊或拖曳上傳 Logo</div>
+        <div class="brand-logo-list" id="brandLogoList"></div>
+        <p class="muted brand-logo-note" id="brandLogoNote" hidden></p>
+        <label class="guide-control"><input type="checkbox" id="vendorWhiteBg">品牌 LOGO 加白底</label><label class="guide-control"><input type="checkbox" id="vendorWhiteLogo">變白 LOGO</label><label class="guide-control"><input type="checkbox" id="vendorBlackLogo">變黑 LOGO</label><p class="muted" style="margin-top:5px">白底：四周內縮 10% · 圓角 R10</p></section>
       <section class="section"><div id="fields"></div><button type="button" class="secondary reset" id="resetBtn">重設目前畫布文案</button></section>
 
       <div class="side-foot">字級依各版型固定。圖片核對忽略副檔名與 <b>-Photoroom</b>。PSD 使用合成預覽。請保留 HTML 同層的 <b>img</b> 與 <b>fonts</b> 資料夾。</div>
@@ -251,7 +288,7 @@
     </aside>
     <section class="preview-panel"><div class="preview-head"><div><strong>工單版型</strong><div class="muted" id="sheetCaption">依頁簽需求顯示</div></div><div class="canvas-actions"><div class="history-actions"><button type="button" class="secondary" id="undoBtn" disabled title="上一步（Ctrl / ⌘ + Z）">↶ 上一步</button><button type="button" class="secondary" id="redoBtn" disabled title="下一步（Ctrl / ⌘ + Shift + Z，或 Ctrl + Y）">↷ 下一步</button></div><div id="localSaveStatus" class="local-save-status" role="status" aria-live="polite">正在檢查本機暫存…</div></div></div><div class="canvases" id="canvases"></div></section>
     <input id="replaceProductInput" type="file" accept=".psd,image/png,image/jpeg,image/webp,image/gif,image/svg+xml,image/vnd.adobe.photoshop" hidden><aside class="image-sidebar"><div class="side-head"><div class="eyebrow">IMAGE EDITOR</div><h1>圖片對應與編輯</h1><div class="image-panel-caption" id="imagePanelCaption"></div></div>
-      <section class="section"><label class="guide-control" style="margin-top:0"><input type="checkbox" id="shadowMaskToggle" checked>陰影限制在白色底台</label><p class="muted" style="margin:7px 0 12px">自動辨識白／灰色底台與地面，只限制陰影，保留完整商品。</p><div id="imageActionStatus" class="muted" role="status" hidden></div><details id="imagesDetails" open><summary>圖片對應</summary><p class="muted" style="margin-top:8px">點選畫布商品可編輯、滾輪縮放與旋轉；拖到另一商品格可交換。鎖定時同頁簽商品跨版位連動；按版位右上鎖頭可改為獨立編輯。</p><div class="image-fields" id="imageFields"></div></details></section>
+      <section class="section"><label class="guide-control" style="margin-top:0"><input type="checkbox" id="shadowMaskToggle" checked>陰影限制在白色底台</label><p class="muted" style="margin:7px 0 12px">自動辨識白／灰色底台與地面，只限制陰影，保留完整商品；商品沒站在底台上（如蝦皮直營／當日到貨背景）時，陰影照常完整顯示。</p><div id="imageActionStatus" class="muted" role="status" hidden></div><details id="imagesDetails" open><summary>圖片對應</summary><p class="muted" style="margin-top:8px">點選畫布商品可編輯、滾輪縮放與旋轉；拖到另一商品格可交換。鎖定時同頁簽商品跨版位連動；按版位右上鎖頭可改為獨立編輯。</p><div class="image-fields" id="imageFields"></div></details></section>
       <section class="section download-section"><button type="button" class="primary" id="downloadAllBtn">下載本頁全部圖片＋暫存檔</button><div id="downloadStatus" class="download-feedback" role="status" aria-live="polite" hidden></div></section>
     </aside>
   </main>
@@ -3608,7 +3645,20 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     })();
     layers.set(product,job);try{return await job;}catch(error){layers.delete(product);throw error;}
   }
-  root.PMAXShadowMask={neutralMask,normalizePolygons,getMask,getLayers,clear:()=>masks.clear()};
+  // Share of the shadow (alpha-weighted) that falls on the detected podium /
+  // floor. Backgrounds without a podium (e.g. 蝦皮直營／當日到貨) or products
+  // placed off the podium score near 0, so the caller keeps the full shadow.
+  async function coverage(shadowSrc,rect,mask){
+    const canvas=mask?.canvas;if(!shadowSrc||!canvas||!rect||!(rect.width>0)||!(rect.height>0))return 0;
+    const scale=Math.min(1,360/Math.max(canvas.width,canvas.height)),w=Math.max(1,Math.round(canvas.width*scale)),h=Math.max(1,Math.round(canvas.height*scale));
+    const img=await root.BNImageKit.loadImage(shadowSrc);
+    const a=maskCanvas(w,h),actx=a.getContext('2d',{willReadFrequently:true});actx.drawImage(img,rect.x*scale,rect.y*scale,rect.width*scale,rect.height*scale);
+    const b=maskCanvas(w,h),bctx=b.getContext('2d',{willReadFrequently:true});bctx.drawImage(canvas,0,0,w,h);
+    const sd=actx.getImageData(0,0,w,h).data,md=bctx.getImageData(0,0,w,h).data;let total=0,inside=0;
+    for(let i=3;i<sd.length;i+=4){const alpha=sd[i];if(!alpha)continue;total+=alpha;inside+=alpha*md[i]/255;}
+    return total?inside/total:0;
+  }
+  root.PMAXShadowMask={neutralMask,normalizePolygons,getMask,getLayers,coverage,clear:()=>masks.clear()};
   if(typeof module!=='undefined'&&module.exports)module.exports=root.PMAXShadowMask;
 })(globalThis);
 </script>
@@ -3767,6 +3817,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         if(s.shadowMaskEnabled!==undefined&&typeof s.shadowMaskEnabled!=='boolean')fail('陰影底台設定不正確。');
         if(s.vendorWhiteBackground!==undefined&&typeof s.vendorWhiteBackground!=='boolean')fail('品牌 LOGO 白底設定不正確。');
         if(s.vendorTint!==undefined&&!['original','white','black'].includes(s.vendorTint))fail('品牌 LOGO 變色設定不正確。');
+        if(s.vendorPlate!==undefined&&s.vendorPlate!==null){if(!object(s.vendorPlate))fail('品牌 LOGO 圓邊底色設定不正確。');string(s.vendorPlate.ref,'品牌 LOGO 圓邊底色對應');}
         if(s.productModes!==undefined){if(!object(s.productModes))fail('圖片呈現方式資料不正確。');for(const [role,m]of Object.entries(s.productModes)){if(!ROLES.includes(role)||!object(m)||!['scene','person'].includes(m.mode))fail('圖片呈現方式不正確。');string(m.ref,'圖片呈現方式對應');}}
         if(s.productModeTransforms!==undefined){if(!object(s.productModeTransforms))fail('圖片模式位置資料不正確。');for(const [role,record]of Object.entries(s.productModeTransforms)){if(!ROLES.includes(role)||!object(record))fail('圖片模式位置對應不正確。');string(record.ref,'圖片模式位置對應');for(const [mode,t]of Object.entries(record)){if(mode==='ref')continue;if(!['product','scene','person'].includes(mode)||!object(t))fail('圖片模式位置格式不正確。');numeric(t.scale,'圖片模式縮放',.01,20);numeric(t.x,'圖片模式位置');numeric(t.y,'圖片模式位置');}}}
         if(s.vendorCrop!==undefined&&s.vendorCrop!==null){const c=s.vendorCrop;if(!object(c))fail('品牌 LOGO 裁切資料不正確。');string(c.ref,'品牌 LOGO 裁切對應');if(c.basis!==undefined&&!['alpha','auto'].includes(c.basis))fail('品牌 LOGO 裁切來源不正確。');for(const k of ['x','y'])numeric(c[k],'品牌 LOGO 裁切位置',0,1);for(const k of ['width','height'])numeric(c[k],'品牌 LOGO 裁切大小',.00000001,1);if(c.x+c.width>1.00000001||c.y+c.height>1.00000001)fail('品牌 LOGO 裁切超出圖片範圍。');}
@@ -4851,17 +4902,166 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     })());
     return cache.get(key);
   }
+  // ── 品牌 LOGO section (one logo per canvas). Linked canvases that share the
+  // same logo file — or, with no logo yet, the same brand — follow along.
+  function brandTargets(ctx,source){
+    const ref=C.imageName(source.images.vendor||"",true),targets=[source];
+    if(source.layoutLinked===false)return targets;
+    for(const target of Object.values(ctx.states)){
+      if(target===source||target.layoutLinked===false||C.imageName(target.images.vendor||"",true)!==ref)continue;
+      if(!ref&&(!source.brandName||target.brandName!==source.brandName))continue;
+      targets.push(target);
+    }
+    return targets;
+  }
+  function setBrandLogo(ctx,source,value){
+    for(const target of brandTargets(ctx,source)){
+      const rule=C.resolveOrderLogo(target.theme,value);
+      target.images.vendor=rule.vendor;target.vendorLink=rule.vendorLink;target.brandLogoValue=rule.brandLogoValue;target.logoRuleVersion=rule.logoRuleVersion;target.logoPlatformOnly=rule.platformOnly;
+      if(rule.platformOnly||target.theme!=="day")target.logo=rule.logo;
+      target.vendorCrop=null;target.vendorPlate=null;target.manual=true;target.supplied=true;
+    }
+    persist({group:"brand-logo:"+(value?"set":"remove"),label:value?"上傳品牌 LOGO":"移除品牌 LOGO"});
+    if(context()===ctx){for(const id of cards.keys())renderBoard(id);drawAssetControls();drawImageFields();updateStatus();}
+  }
+  function uploadBrandLogo(file){
+    if(!file)return;
+    if(!/\.(png|jpe?g|webp|gif|svg|psd)$/i.test(file.name)){errorMessage="品牌 LOGO 請上傳 PNG、JPG、WEBP、GIF、SVG 或 PSD 圖檔。";updateStatus();return;}
+    if(!visibleIds().length)return;
+    const ctx=context(),stateId=activeId,drop=$("#brandLogoDrop");drop.classList.add("busy");drop.textContent="正在讀取 LOGO…";
+    importQueue=importQueue.then(async()=>{
+      try{const asset=await registerImage(file),source=ctx.states[stateId];if(source)setBrandLogo(ctx,source,asset.name);}
+      catch(error){errorMessage="品牌 LOGO 上傳未完成："+error.message;updateStatus();}
+      finally{drop.classList.remove("busy");drawBrandLogo();}
+    });
+  }
+  async function cropBrandLogo(){
+    const source=state(),ctx=context(),vendor=C.matchImage(source.images.vendor,assets).asset;if(!vendor)return;
+    try{
+      const initial=source.vendorCrop?.ref===C.imageName(vendor.name,true)?source.vendorCrop:undefined;
+      const basis=initial&&initial.basis!=="auto"?"alpha":"auto",base=await prepareLogo(vendor.url,{mode:basis});
+      const crop=await PMAXBrandCrop.open({src:base.src,initialCrop:initial});
+      if(crop)applyVendorCrop(ctx,source,{...crop,basis});
+    }catch(error){errorMessage="LOGO 裁切未完成："+error.message;updateStatus();}
+    finally{if(context()===ctx)drawAssetControls();}
+  }
+  function toggleBrandPlate(){
+    const ctx=context(),source=state(),vendor=C.matchImage(source.images.vendor,assets).asset;if(!vendor)return;
+    const ref=C.imageName(vendor.name,true),on=!plateOn(source,vendor);
+    for(const target of brandTargets(ctx,source)){target.vendorPlate=on?{ref}:null;target.manual=true;}
+    persist({group:"brand-plate",label:on?"品牌 LOGO 加圓邊和底色":"取消品牌 LOGO 圓邊和底色"});
+    for(const id of cards.keys())renderBoard(id);drawBrandLogo();
+  }
+  let brandListToken=0;
+  function drawBrandLogo(){
+    const list=$("#brandLogoList"),drop=$("#brandLogoDrop"),note=$("#brandLogoNote");list.replaceChildren();closeBrandMenu();
+    const token=++brandListToken;
+    if(!visibleIds().length){drop.setAttribute("aria-disabled","true");note.hidden=true;return;}
+    const s=state(),ref=s.images.vendor||"",vendor=C.matchImage(ref,assets).asset;
+    if(!drop.classList.contains("busy"))drop.textContent=vendor?"已有 1 張，移除後可重新上傳":ref?"＋ 點擊或拖曳上傳 Logo（工單："+ref+"）":"＋ 點擊或拖曳上傳 Logo";
+    drop.setAttribute("aria-disabled",String(Boolean(vendor)));
+    note.hidden=true;
+    if(s.vendorLink){note.hidden=false;note.textContent="工單此欄為雲端連結，請先下載 LOGO 再上傳到這裡。";}
+    else if(!ref&&s.theme==="day"&&s.logoPlatformOnly===true){note.hidden=false;note.textContent="依工單只放平台 LOGO；上傳品牌 LOGO 後改為平台＋品牌。";}
+    if(!ref)return;
+    const row=document.createElement("div");row.className="brand-logo-item";
+    const thumb=document.createElement("span");thumb.className="brand-logo-thumb"+(vendor?"":" missing");
+    const name=document.createElement("span");name.className="brand-logo-name";name.textContent=vendor?vendor.name:"待上傳："+ref;name.title=name.textContent;
+    const edit=document.createElement("button");edit.type="button";edit.className="secondary brand-logo-edit";edit.textContent="編輯";edit.disabled=!vendor;edit.setAttribute("aria-haspopup","menu");
+    const remove=document.createElement("button");remove.type="button";remove.className="secondary";remove.textContent="移除";
+    edit.addEventListener("click",event=>{event.stopPropagation();openBrandMenu(edit);});
+    remove.addEventListener("click",()=>setBrandLogo(context(),state(),""));
+    const meta=document.createElement("div");meta.className="brand-logo-meta";const actions=document.createElement("div");actions.className="brand-logo-actions";
+    actions.append(edit,remove);meta.append(name,actions);row.append(thumb,meta);list.append(row);
+    if(vendor)brandArtwork(s,vendor).then(art=>{if(token!==brandListToken)return;const img=document.createElement("img");img.src=art.src;img.alt="";thumb.append(img);}).catch(()=>{});
+  }
+  const brandMenu=document.createElement("div");brandMenu.className="brand-logo-menu";brandMenu.setAttribute("role","menu");brandMenu.hidden=true;document.body.append(brandMenu);
+  function closeBrandMenu({focus=false}={}){
+    if(brandMenu.hidden)return;const anchor=brandMenu.anchor;brandMenu.hidden=true;brandMenu.replaceChildren();brandMenu.anchor=null;
+    anchor?.setAttribute("aria-expanded","false");if(focus&&anchor?.isConnected)anchor.focus();
+  }
+  function openBrandMenu(anchor){
+    if(!brandMenu.hidden&&brandMenu.anchor===anchor){closeBrandMenu();return;}
+    closeBrandMenu();
+    const s=state(),vendor=C.matchImage(s.images.vendor,assets).asset;if(!vendor)return;
+    const cropped=s.vendorCrop&&s.vendorCrop.ref===C.imageName(vendor.name,true);
+    const items=[["裁切",cropBrandLogo]];
+    if(cropped)items.push(["還原裁切",()=>applyVendorCrop(context(),state(),null)]);
+    items.push([plateOn(s,vendor)?"取消圓邊和底色":"加圓邊和底色",toggleBrandPlate]);
+    for(const [label,action]of items){
+      const button=document.createElement("button");button.type="button";button.setAttribute("role","menuitem");button.textContent=label;
+      button.addEventListener("click",event=>{event.stopPropagation();closeBrandMenu({focus:true});action();});brandMenu.append(button);
+    }
+    brandMenu.anchor=anchor;anchor.setAttribute("aria-expanded","true");brandMenu.hidden=false;
+    const r=anchor.getBoundingClientRect(),w=brandMenu.offsetWidth,h=brandMenu.offsetHeight;
+    brandMenu.style.left=Math.max(8,Math.min(r.right-w,innerWidth-w-8))+"px";
+    brandMenu.style.top=(r.bottom+4+h>innerHeight-8?Math.max(8,r.top-4-h):r.bottom+4)+"px";
+    brandMenu.querySelector("button")?.focus();
+  }
+  brandMenu.addEventListener("keydown",event=>{
+    const buttons=[...brandMenu.querySelectorAll("button")],i=buttons.indexOf(document.activeElement);
+    if(event.key==="Escape"||event.key==="Tab"){event.preventDefault();closeBrandMenu({focus:true});}
+    else if(event.key==="ArrowDown"||event.key==="ArrowUp"){event.preventDefault();buttons[(i+(event.key==="ArrowDown"?1:-1)+buttons.length)%buttons.length]?.focus();}
+  });
+  document.addEventListener("pointerdown",event=>{if(!brandMenu.hidden&&!brandMenu.contains(event.target)&&!brandMenu.anchor?.contains(event.target))closeBrandMenu();},true);
+  document.addEventListener("scroll",event=>{if(!brandMenu.hidden&&!brandMenu.contains(event.target))closeBrandMenu();},true);
+  window.addEventListener("resize",()=>closeBrandMenu());
   function applyVendorCrop(ctx,source,crop){
     const ref=C.imageName(source.images.vendor,true),targets=[source];
     if(source.layoutLinked!==false&&ref)for(const target of Object.values(ctx.states))if(target!==source&&target.layoutLinked!==false&&C.imageName(target.images.vendor,true)===ref)targets.push(target);
     for(const target of targets){target.vendorCrop=crop?{ref,x:crop.x,y:crop.y,width:crop.width,height:crop.height,basis:crop.basis==="alpha"?"alpha":"auto"}:null;target.manual=true;}
     persist({group:"brand-crop"});if(context()===ctx){for(const id of cards.keys())renderBoard(id);drawAssetControls();}
   }
+  // 「加圓邊和底色」: the brand LOGO sits in a filled circle (square-ish logos)
+  // or pill (wider than 3:2). The fill matches the logo's own solid/white
+  // background, or white for transparent and photo backgrounds.
+  const plateOn=(s,vendor)=>Boolean(vendor&&s.vendorPlate&&s.vendorPlate.ref===C.imageName(vendor.name,true));
+  const plateColors=new Map(),platedLogos=new Map();
+  function logoPlateColor(src){
+    if(!plateColors.has(src))plateColors.set(src,BNImageKit.loadImage(src).then(img=>{
+      const w=Math.max(1,Math.min(400,img.naturalWidth)),h=Math.max(1,Math.round(img.naturalHeight*w/img.naturalWidth));
+      const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;const ctx=canvas.getContext("2d",{willReadFrequently:true});ctx.drawImage(img,0,0,w,h);
+      const data=ctx.getImageData(0,0,w,h).data,ring=[],rgb=[];let clear=0;
+      for(let x=0;x<w;x++)ring.push(x,(h-1)*w+x);for(let y=1;y<h-1;y++)ring.push(y*w,y*w+w-1);
+      for(const n of ring){if(data[n*4+3]<128){clear++;continue;}rgb.push([data[n*4],data[n*4+1],data[n*4+2]]);}
+      if(clear>ring.length*.1||!rgb.length)return "#ffffff";
+      const mean=[0,1,2].map(k=>rgb.reduce((sum,p)=>sum+p[k],0)/rgb.length);
+      const spread=Math.max(...[0,1,2].map(k=>Math.sqrt(rgb.reduce((sum,p)=>sum+(p[k]-mean[k])**2,0)/rgb.length)));
+      return spread>18?"#ffffff":"#"+mean.map(v=>Math.round(v).toString(16).padStart(2,"0")).join("");
+    }).catch(()=>"#ffffff"));
+    return plateColors.get(src);
+  }
+  function plateLogo(brand,color){
+    const key=brand.src+"|"+color;
+    if(!platedLogos.has(key))platedLogos.set(key,(async()=>{
+      const img=brand.image||await BNImageKit.loadImage(brand.src),w=img.naturalWidth||brand.width,h=img.naturalHeight||brand.height;
+      let cw,ch,dx,dy;
+      if(w/h>1.5+1e-6){const padY=Math.round(h*.22);ch=h+padY*2;const padX=Math.round(ch*.42);cw=w+padX*2;dx=padX;dy=padY;}
+      else{const d=Math.ceil(Math.hypot(w,h)*1.06);cw=ch=d;dx=Math.round((d-w)/2);dy=Math.round((d-h)/2);}
+      const canvas=document.createElement("canvas");canvas.width=cw;canvas.height=ch;const ctx=canvas.getContext("2d"),r=Math.min(cw,ch)/2;
+      ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(r,0);ctx.lineTo(cw-r,0);ctx.arc(cw-r,ch/2,r,-Math.PI/2,Math.PI/2);ctx.lineTo(r,ch);ctx.arc(r,ch/2,r,Math.PI/2,Math.PI*1.5);ctx.closePath();ctx.fill();
+      ctx.save();ctx.clip();ctx.imageSmoothingQuality="high";ctx.drawImage(img,dx,dy,w,h);ctx.restore();
+      const src=canvas.toDataURL("image/png");return {src,width:cw,height:ch,image:await BNImageKit.loadImage(src)};
+    })());
+    return platedLogos.get(key);
+  }
+  const luminance=hex=>{const n=parseInt(hex.slice(1),16);return ((n>>16&255)*.2126+(n>>8&255)*.7152+(n&255)*.0722)/255;};
+  // Crop → recolor → plate: the exact brand artwork placed on every canvas.
+  async function brandArtwork(s,vendor){
+    let brand=await prepareVendorLogo(s,vendor);
+    if(["white","black"].includes(s.vendorTint))brand=await PMAXLogoRecolor.apply(brand,{mode:s.vendorTint});
+    if(plateOn(s,vendor)){
+      let color=await logoPlateColor(vendor.url);
+      // Keep a recolored logo readable on its plate.
+      if(s.vendorTint==="white"&&luminance(color)>.7)color="#333333";else if(s.vendorTint==="black"&&luminance(color)<.3)color="#ffffff";
+      brand=await plateLogo(brand,color);
+    }
+    return brand;
+  }
   function renderLogoGroup(id,layout,s,logo,vendor){
     if(s.theme==="day"&&s.logoPlatformOnly===true)vendor=null;
     const item=cards.get(id),token=Symbol("logo");item.logoToken=token;item.logoGroup=null;item.logoError=null;
-    item.logoReady=Promise.all([prepareLogo(assetPath(logo.file),{mode:"alpha"}),vendor?prepareVendorLogo(s,vendor):Promise.resolve(null)]).then(async([platform,brand])=>{
-      if(brand&&["white","black"].includes(s.vendorTint))brand=await PMAXLogoRecolor.apply(brand,{mode:s.vendorTint});
+    item.logoReady=Promise.all([prepareLogo(assetPath(logo.file),{mode:"alpha"}),vendor?brandArtwork(s,vendor):Promise.resolve(null)]).then(async([platform,brand])=>{
       if(item.logoToken!==token||cards.get(id)!==item)return;
       const geometry=PMAXLogoLayout.compute(layout,platform,brand,{wide:logo.wide,whiteBackground:s.vendorWhiteBackground===true});
       item.logoGroup={geometry,platform,brand};
@@ -4885,6 +5085,41 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     const width = layer.align === "left" ? layout.width - margin - x : halfWidth * 2;
     const height = Math.max(layer.height, layer.fontSize * 1.3);
     return { x, y: layer.y + (layer.height - height) / 2, width, height };
+  }
+  // Rendered extent of each copy line, in layout pixels (offsetWidth ignores
+  // the preview scale transform).
+  function copyBoxes(item,layout){
+    const boxes=[];
+    for(const key of ["title","subtitle"]){
+      const layer=layout.text[key],span=item.board.querySelector(`[data-copy="${key}"] span`);
+      if(!span||!span.textContent.trim())continue;
+      const width=Math.max(span.offsetWidth,span.scrollWidth);if(!(width>0))continue;
+      const frame=textFrame(layout,layer),x=layer.align==="left"?frame.x:frame.x+frame.width/2-width/2;
+      boxes.push({x,y:layer.y,width,height:layer.height});
+    }
+    return boxes;
+  }
+  const copyKey=boxes=>boxes.map(b=>[b.x,b.y,b.width,b.height].map(Math.round).join(",")).join("|");
+  // Long copy pushes product/person frames aside: an overlapped frame is
+  // trimmed on the side facing the text (never from the bottom, so products
+  // stay grounded), choosing the cut that keeps the product largest and never
+  // shrinking a side below 40% of the template frame.
+  function yieldToCopy(frame,boxes,layout){
+    if(!frame||!boxes.length)return frame;
+    const gap=Math.max(10,layout.width*.015),minW=frame.width*.4,minH=frame.height*.4;
+    let f={x:frame.x,y:frame.y,width:frame.width,height:frame.height};
+    for(const box of boxes){
+      const b={left:box.x-gap,top:box.y-gap,right:box.x+box.width+gap,bottom:box.y+box.height+gap},right=f.x+f.width,bottom=f.y+f.height;
+      if(b.right<=f.x||b.left>=right||b.bottom<=f.y||b.top>=bottom)continue;
+      const options=[];
+      if(b.left<f.x+f.width/2){const x=Math.min(Math.max(b.right,f.x),right-minW);options.push({x,y:f.y,width:right-x,height:f.height});}
+      if(b.right>f.x+f.width/2){const r=Math.max(Math.min(b.left,right),f.x+minW);options.push({x:f.x,y:f.y,width:r-f.x,height:f.height});}
+      if(b.top<f.y+f.height/2){const y=Math.min(Math.max(b.bottom,f.y),bottom-minH);options.push({x:f.x,y,width:f.width,height:bottom-y});}
+      if(!options.length)continue;
+      const kept=o=>Math.min(o.width/f.width,o.height/f.height);
+      f=options.reduce((best,o)=>kept(o)>kept(best)?o:best);
+    }
+    return {...frame,...f};
   }
   async function renderBoardFile(id) {
     if (document.fonts) await document.fonts.ready;
@@ -4980,13 +5215,21 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     item.board.replaceChildren(); item.board.classList.toggle("hide-guides", !showGuides);
     Object.assign(item.board.style, { width: layout.width + "px", height: layout.height + "px" });
     item.board.append(image("canvas-background", assetPath(backgroundFile(id, theme)), backgroundFile(id, theme), id));
+    // Copy goes in first so its measured width can push product frames aside.
+    for (const key of ["title", "subtitle"]) {
+      const layer = layout.text[key], frame = textFrame(layout, layer), el = position(document.createElement("div"), frame);
+      el.className = "copy-layer"; el.dataset.copy = key;
+      Object.assign(el.style, { fontSize: layer.fontSize + "px", fontWeight: layer.weight, fontStyle: layer.style, color: s[key].color, lineHeight: "1.3", letterSpacing: layer.letterSpacing + "px", justifyContent: layer.align === "left" ? "flex-start" : "center" });
+      const span = document.createElement("span"); span.textContent = s[key].text.replace(/[\r\n]+/g, " "); el.append(span); item.board.append(el);
+    }
+    const copy=copyBoxes(item,layout);item.copyKey=copyKey(copy);
     const promotedPerson=["product1","product2","product3"].some(role=>{const asset=roleMatch(s,role).asset;return asset&&PMAXProducts.mode(s,role,asset)==="person";});
     item.productErrors=[];item.productItems=productItems;
     for(const subject of layout.subjects){
       const role=subject.name==="人物"?"person":"product"+(subject.name.match(/\d+/)?.[0]||"1");
       if(role==="person"&&promotedPerson)continue;
       const ref=s.images[role],found=roleMatch(s,role),isProduct=role.startsWith("product"),mode=isProduct&&found.asset?PMAXProducts.mode(s,role,found.asset):"product";
-      const frame=isProduct&&found.asset?PMAXProducts.presentationFrame(layout,s,role,found.asset):subject;
+      const frame=yieldToCopy(isProduct&&found.asset?PMAXProducts.presentationFrame(layout,s,role,found.asset):subject,copy,layout);
       if(found.asset){
         if(isProduct&&found.asset.product){
           const original=PMAXProducts.entry(s,role,found.asset).product;
@@ -5006,9 +5249,13 @@ https://github.com/nodeca/pako/blob/main/LICENSE
             try{
               const mask=await PMAXShadowMask.getMask(assetPath(backgroundFile(id,theme)),{width:layout.width,height:layout.height});
               if(item.productToken!==productToken||cards.get(id)!==item)return;
-              const clip=document.createElement("div");clip.className="product-shadow-clip";Object.assign(clip.style,{maskImage:`url("${mask.src}")`,webkitMaskImage:`url("${mask.src}")`});
               const currentRect=PMAXProducts.geometry(frame,display,PMAXProducts.transform(s,role,found.asset));
-              const shadow=position(image("product-shadow-image",layers.shadowSrc,"商品陰影",id),currentRect);shadow.dataset.productRendered="true";shadow.dataset.shadowMasked="true";shadow.pmaxMaskCanvas=mask.canvas;
+              // Clip only when the product actually stands on the podium/floor;
+              // otherwise the mask would erase the whole shadow.
+              const onPodium=(await PMAXShadowMask.coverage(layers.shadowSrc,currentRect,mask))>=.3;
+              if(item.productToken!==productToken||cards.get(id)!==item)return;
+              const clip=document.createElement("div");clip.className="product-shadow-clip";if(onPodium)Object.assign(clip.style,{maskImage:`url("${mask.src}")`,webkitMaskImage:`url("${mask.src}")`});
+              const shadow=position(image("product-shadow-image",layers.shadowSrc,"商品陰影",id),currentRect);shadow.dataset.productRendered="true";if(onPodium){shadow.dataset.shadowMasked="true";shadow.pmaxMaskCanvas=mask.canvas;}
               clip.append(shadow);item.board.insertBefore(clip,img);entry.shadowImg=shadow;entry.shadowClip=clip;
             }catch(error){if(item.productToken===productToken&&cards.get(id)===item)setNote(id,"陰影遮色尚未就緒，先保留商品本體。"+(error.message||""));}
           })().catch(error=>{
@@ -5024,12 +5271,6 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     const vendor=C.matchImage(s.images.vendor,assets).asset;
     if(s.images.vendor&&!vendor)setNote(id,`廠商 LOGO：${s.images.vendor}（尚未上傳）`);
     renderLogoGroup(id,layout,s,logo,vendor);
-    for (const key of ["title", "subtitle"]) {
-      const layer = layout.text[key], frame = textFrame(layout, layer), el = position(document.createElement("div"), frame);
-      el.className = "copy-layer"; el.dataset.copy = key;
-      Object.assign(el.style, { fontSize: layer.fontSize + "px", fontWeight: layer.weight, fontStyle: layer.style, color: s[key].color, lineHeight: "1.3", letterSpacing: layer.letterSpacing + "px", justifyContent: layer.align === "left" ? "flex-start" : "center" });
-      const span = document.createElement("span"); span.textContent = s[key].text.replace(/[\r\n]+/g, " "); el.append(span); item.board.append(el);
-    }
     if(item.lock){
       const linked=s.layoutLinked!==false;
       item.lock.setAttribute("aria-pressed",String(linked));
@@ -5101,6 +5342,70 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     }
   }
   function markEdited(group="edit") { state().manual = true; state().supplied = true; persist({group,merge:/^(?:copy|color):/.test(group)}); }
+  // Image dropdowns (商品圖、人物圖、廠商 LOGO) list a small thumbnail left of
+  // each file name. The native <select> stays as the value/change source.
+  const pickerMenu=document.createElement("div");pickerMenu.className="image-picker-menu";pickerMenu.setAttribute("role","listbox");pickerMenu.tabIndex=-1;pickerMenu.hidden=true;document.body.append(pickerMenu);
+  let pickerState=null;
+  function pickerThumbSrc(value){if(!value)return "";return (assets.find(a=>a.name===value)||C.matchImage(value,assets).asset)?.url||"";}
+  function pickerThumb(src){
+    const box=document.createElement("span");box.className="image-picker-thumb";
+    if(src){const img=document.createElement("img");img.src=src;img.alt="";img.loading="lazy";img.decoding="async";box.append(img);}else box.classList.add("empty");
+    return box;
+  }
+  function closeImagePicker({focus=false}={}){
+    if(!pickerState)return;const {button}=pickerState;pickerState=null;
+    pickerMenu.hidden=true;pickerMenu.replaceChildren();pickerMenu.removeAttribute("aria-activedescendant");
+    button.setAttribute("aria-expanded","false");if(focus&&button.isConnected)button.focus();
+  }
+  function setPickerActive(index,{scroll=true}={}){
+    const options=[...pickerMenu.children];if(!pickerState||!options.length)return;
+    index=Math.max(0,Math.min(options.length-1,index));pickerState.active=index;
+    options.forEach((option,i)=>option.classList.toggle("active",i===index));
+    pickerMenu.setAttribute("aria-activedescendant",options[index].id);if(scroll)options[index].scrollIntoView({block:"nearest"});
+  }
+  function openImagePicker(select,button){
+    closeImagePicker();pickerState={select,button,active:0};
+    [...select.options].forEach((option,i)=>{
+      const row=document.createElement("div");row.className="image-picker-option";row.id="image-picker-option-"+i;row.setAttribute("role","option");
+      row.setAttribute("aria-selected",String(option.value===select.value));row.dataset.value=option.value;row.title=option.textContent;
+      const name=document.createElement("span");name.className="image-picker-name";name.textContent=option.textContent;
+      row.append(pickerThumb(pickerThumbSrc(option.value)),name);pickerMenu.append(row);
+    });
+    pickerMenu.setAttribute("aria-label",button.getAttribute("aria-label")||"選擇圖片");pickerMenu.hidden=false;button.setAttribute("aria-expanded","true");
+    const r=button.getBoundingClientRect(),width=Math.min(Math.max(r.width,380),innerWidth-16),below=innerHeight-r.bottom-12,above=r.top-12;
+    const maxHeight=Math.max(120,Math.min(380,Math.max(below,above)));
+    Object.assign(pickerMenu.style,{width:width+"px",maxHeight:maxHeight+"px",left:Math.max(8,Math.min(r.right-width,innerWidth-width-8))+"px"});
+    const height=Math.min(pickerMenu.scrollHeight,maxHeight);pickerMenu.style.top=(below>=height||below>=above?r.bottom+4:r.top-4-height)+"px";
+    setPickerActive(Math.max(0,select.selectedIndex));pickerMenu.focus({preventScroll:true});
+  }
+  function chooseImagePicker(value){
+    if(!pickerState)return;const {select,button}=pickerState,id=button.id;closeImagePicker();
+    if(select.value!==value){select.value=value;select.dispatchEvent(new Event("change",{bubbles:true}));}
+    (document.getElementById(id)||button).focus();
+  }
+  function imagePicker(select,label){
+    const button=document.createElement("button");button.type="button";button.className="image-picker-button";button.id=select.id+"-picker";
+    button.setAttribute("aria-haspopup","listbox");button.setAttribute("aria-expanded","false");button.setAttribute("aria-label",label);
+    const name=document.createElement("span");name.className="image-picker-name";name.textContent=select.selectedOptions[0]?.textContent||"未指定";button.title=name.textContent;
+    button.append(pickerThumb(pickerThumbSrc(select.value)),name);
+    button.addEventListener("click",()=>{if(pickerState?.button===button)closeImagePicker();else openImagePicker(select,button);});
+    button.addEventListener("keydown",event=>{if(event.key==="ArrowDown"||event.key==="ArrowUp"){event.preventDefault();openImagePicker(select,button);}});
+    select.classList.add("image-picker-native");select.tabIndex=-1;select.setAttribute("aria-hidden","true");
+    return button;
+  }
+  pickerMenu.addEventListener("click",event=>{const row=event.target.closest(".image-picker-option");if(row)chooseImagePicker(row.dataset.value);});
+  pickerMenu.addEventListener("pointermove",event=>{const row=event.target.closest(".image-picker-option");if(row&&!row.classList.contains("active"))setPickerActive([...pickerMenu.children].indexOf(row),{scroll:false});});
+  pickerMenu.addEventListener("keydown",event=>{
+    if(!pickerState)return;const count=pickerMenu.children.length,at=pickerState.active;
+    const moves={ArrowDown:at+1,ArrowUp:at-1,Home:0,End:count-1,PageDown:at+8,PageUp:at-8};
+    if(event.key in moves){event.preventDefault();setPickerActive(moves[event.key]);}
+    else if(event.key==="Enter"||event.key===" "){event.preventDefault();chooseImagePicker(pickerMenu.children[at].dataset.value);}
+    else if(event.key==="Escape"){event.preventDefault();closeImagePicker({focus:true});}
+    else if(event.key==="Tab")closeImagePicker({focus:true});
+  });
+  document.addEventListener("pointerdown",event=>{if(pickerState&&!pickerMenu.contains(event.target)&&!pickerState.button.contains(event.target))closeImagePicker();},true);
+  document.addEventListener("scroll",event=>{if(pickerState&&!pickerMenu.contains(event.target))closeImagePicker();},true);
+  window.addEventListener("resize",()=>closeImagePicker());
   function highlightImageTools(role){
     for(const row of $("#imageFields").querySelectorAll("[data-image-role]"))row.classList.toggle("is-selected",row.dataset.imageRole===role);
   }
@@ -5142,16 +5447,15 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     const vendor=C.matchImage(s.images.vendor,assets).asset;
     $("#vendorWhiteBg").disabled=!vendor||(s.theme==="day"&&s.logoPlatformOnly===true);
     $("#vendorWhiteLogo").disabled=$("#vendorBlackLogo").disabled=$("#vendorWhiteBg").disabled;
-    $("#cropVendorBtn").disabled=!vendor;
-    $("#resetVendorCropBtn").disabled=!vendor||!s.vendorCrop||s.vendorCrop.ref!==C.imageName(vendor.name,true);
+    drawBrandLogo();
   }
   function drawImageFields() {
-    const parent = $("#imageFields"); parent.replaceChildren();
+    const parent = $("#imageFields"); closeImagePicker(); parent.replaceChildren();
     $("#imagePanelCaption").textContent=(state().outputFile||$("#activeSize").textContent)+" · "+(state().layoutLinked===false?"獨立編輯":"跨版位連動");
     $("#shadowMaskToggle").checked=state().shadowMaskEnabled!==false;
     for (const role of roles) {
       const row = document.createElement("div"); row.className = "image-field";row.dataset.imageRole=role;
-      const label = document.createElement("label"); label.htmlFor = "image-" + role; label.textContent = roleLabels[role];
+      const label = document.createElement("label"); label.htmlFor = "image-" + role + "-picker"; label.textContent = roleLabels[role];
       const wrap = document.createElement("div"); wrap.className = "select-wrap";
       const select = document.createElement("select"); select.id = "image-" + role;
       select.append(new Option("未指定", ""));
@@ -5174,7 +5478,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         }
         drawImageFields();updateStatus();
       });
-      wrap.append(select); row.append(label, wrap); parent.append(row);
+      wrap.append(select, imagePicker(select, roleLabels[role])); row.append(label, wrap); parent.append(row);
       if (role.startsWith("product")) {
         const targetState=state(), targetId=activeId, targetContext=currentId, asset=C.matchImage(ref,assets).asset;
         PMAXProducts.controls(row,targetState,role,asset,(refresh=true)=>{
@@ -5215,12 +5519,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   }
   function drawEditor() {
     const hasCanvas = visibleIds().length > 0;
-    $("#shadowMaskToggle").disabled=!hasCanvas;$("#vendorWhiteBg").disabled=!hasCanvas;$("#vendorWhiteLogo").disabled=$("#vendorBlackLogo").disabled=!hasCanvas;$("#cropVendorBtn").disabled=!hasCanvas;$("#resetVendorCropBtn").disabled=!hasCanvas;$("#resetBtn").disabled = !hasCanvas; $("#logoSelect").disabled = !hasCanvas;
+    $("#shadowMaskToggle").disabled=!hasCanvas;$("#vendorWhiteBg").disabled=!hasCanvas;$("#vendorWhiteLogo").disabled=$("#vendorBlackLogo").disabled=!hasCanvas;$("#resetBtn").disabled = !hasCanvas; $("#logoSelect").disabled = !hasCanvas;
     $("#activeBrand").textContent = hasCanvas ? state().brandName || "" : "";
     if (!hasCanvas) {
       $("#activeSize").textContent = "本頁沒有尺寸需求";$("#imagePanelCaption").textContent="本頁沒有尺寸需求";
       ["#backgroundPicker", "#fields", "#imageFields", "#logoSelect"].forEach(selector => $(selector).replaceChildren());
-      $("#logoPreview").removeAttribute("src"); $("#logoRule").textContent = ""; return;
+      $("#logoPreview").removeAttribute("src"); $("#logoRule").textContent = ""; drawBrandLogo(); return;
     }
     const l = layoutFor(activeId); $("#activeSize").textContent = `${l.width} × ${l.height} px`; drawAssetControls(); drawCopyFields(); drawImageFields();
   }
@@ -5434,18 +5738,19 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     persist({group:"platform-logo:"+currentId,label:"切換本頁簽平台 LOGO"});
     drawAssetControls();for(const id of cards.keys())renderBoard(id);updateStatus();
   });
-  $("#cropVendorBtn").addEventListener("click",async()=>{
-    const source=state(),ctx=context(),vendor=C.matchImage(source.images.vendor,assets).asset;if(!vendor)return;
-    const button=$("#cropVendorBtn");button.disabled=true;
-    try{
-      const initial=source.vendorCrop?.ref===C.imageName(vendor.name,true)?source.vendorCrop:undefined;
-      const basis=initial&&initial.basis!=="auto"?"alpha":"auto",base=await prepareLogo(vendor.url,{mode:basis});
-      const crop=await PMAXBrandCrop.open({src:base.src,initialCrop:initial});
-      if(crop)applyVendorCrop(ctx,source,{...crop,basis});
-    }catch(error){errorMessage="LOGO 裁切未完成："+error.message;updateStatus();}
-    finally{if(context()===ctx){drawAssetControls();button.focus();}else button.disabled=false;}
+  const brandDrop=$("#brandLogoDrop");
+  const brandDropOpen=()=>{if(brandDrop.getAttribute("aria-disabled")!=="true"&&!brandDrop.classList.contains("busy"))$("#brandLogoInput").click();};
+  brandDrop.addEventListener("click",brandDropOpen);
+  brandDrop.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();brandDropOpen();}});
+  $("#brandLogoInput").addEventListener("change",event=>{const file=event.target.files?.[0];event.target.value="";uploadBrandLogo(file);});
+  brandDrop.addEventListener("dragover",event=>{event.preventDefault();event.stopPropagation();if(brandDrop.getAttribute("aria-disabled")!=="true")brandDrop.classList.add("drag-over");});
+  brandDrop.addEventListener("dragleave",()=>brandDrop.classList.remove("drag-over"));
+  brandDrop.addEventListener("drop",event=>{
+    event.preventDefault();event.stopPropagation();brandDrop.classList.remove("drag-over");
+    if(brandDrop.getAttribute("aria-disabled")==="true"||brandDrop.classList.contains("busy"))return;
+    const files=Array.from(event.dataTransfer?.files||[]);if(files.length>1)uploadWarnings.push("品牌 LOGO 限 1 張，本次使用「"+files[0].name+"」。");
+    uploadBrandLogo(files[0]);
   });
-  $("#resetVendorCropBtn").addEventListener("click",()=>applyVendorCrop(context(),state(),null));
   $("#vendorWhiteBg").addEventListener("change",event=>{
     const source=state(),enabled=event.target.checked,ref=C.imageName(source.images.vendor,true);source.vendorWhiteBackground=enabled;source.manual=true;
     if(source.layoutLinked!==false&&ref)for(const target of Object.values(context().states))if(target.layoutLinked!==false&&C.imageName(target.images.vendor,true)===ref){target.vendorWhiteBackground=enabled;target.manual=true;}
@@ -5591,7 +5896,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       {title:"切換工單頁簽",body:"頁簽列在畫面上方中間，比照試算表：點選頁簽、左右按鈕或鍵盤方向鍵即可切換，目前頁簽會反白標示。頁簽多時可用滑鼠滾輪左右捲動，或從最右側「全部頁簽」清單挑選。只讀入可見頁簽，名稱與試算表頁簽完全相同，隱藏頁簽不會載入。",target:target(".sheet-switcher"),demo:"sheets"},
       {title:"選擇要編輯的畫布",body:"本頁簽的需求版位會依序呈現，點選畫布即可切換編輯項目；左側可更換背景。預覽以 1200×628：80%、600×400：100%、其餘：90% 顯示，空間不足時自動縮小，下載仍保留原尺寸。",target:activeCanvas,demo:"canvas"},
       {title:"平台 LOGO 一次換整頁",body:"切換平台 LOGO，會同步更新目前頁簽的所有適用版位，包含獨立編輯版位。B2C 可選蝦皮直營、蝦皮直營 3C 家電或當日到貨；C2C、Mall 維持各自的平台 LOGO。",target:target("#logoSelect"),demo:"logo"},
-      {title:"整理品牌 LOGO",body:"品牌 LOGO 會先裁去多餘邊界，也能手動裁切並連動上下或左右範圍。可加白底、變白或變黑；變色只針對 LOGO 本體，保留透明區域。上傳品牌圖後即可使用。",target:section("#cropVendorBtn"),demo:"brand"},
+      {title:"整理品牌 LOGO",body:"平台 LOGO 下方的「品牌 LOGO」區可點擊或拖曳上傳 1 張 LOGO，會先裁去多餘邊界。按「編輯」可裁切（連動上下或左右範圍）、加圓邊和底色；按「移除」刪除。也可加白底、變白或變黑，變色只針對 LOGO 本體。同品牌的連動版位會一起更新。",target:target("#brandLogoSection"),demo:"brand"},
       {title:"編輯主標與副標",body:"在左側單行欄位輸入文案、調整字色，畫布會立即更新。字級依版型固定；工單中的法務小字不會帶入主標或副標。",target:target("#fields"),demo:"text"},
       {title:"更換、編輯與刪除商品圖",body:"點選畫布商品，右側會捲到對應的商品工具。可更換圖片、編輯圖片與陰影，最後方可刪除；更換圖片會保留原本的位置與縮放。尚未上傳商品時，可先看動畫示範。",target:productRow,openImages:true,demo:"products"},
       {title:"拖曳、縮放與旋轉",body:"拖曳商品可移動，四個角點與滾輪可縮放，上方控制點可旋轉；拖到另一商品格可交換。版位右上鎖頭可切換同頁簽商品跨版位連動或獨立編輯。",target:activeCanvas,demo:"transform"},
@@ -5626,7 +5931,11 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     });
   }
   setupTutorial();
-  if (document.fonts) Promise.allSettled([document.fonts.load("500 32px ShopeeNotoSans"), document.fonts.load("700 48px ShopeeNotoSans")]).then(() => { checkTextOverflow(activeId); resizeBoards(); });
+  if (document.fonts) Promise.allSettled([document.fonts.load("500 32px ShopeeNotoSans"), document.fonts.load("700 48px ShopeeNotoSans")]).then(() => {
+    // Copy width changes once the real font arrives; re-fit product frames.
+    for (const [id, item] of cards) if (copyKey(copyBoxes(item, layoutFor(id))) !== item.copyKey) renderBoard(id);
+    checkTextOverflow(activeId); resizeBoards();
+  });
 })();
 </script>
 </body>
