@@ -1,0 +1,10 @@
+{
+  "name": "bn-image-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "從 BN 編輯器拆出的商品圖片處理與畫布套件",
+  "main": "dist/bn-image-kit.js",
+  "types": "dist/bn-image-kit.d.ts",
+  "license": "UNLICENSED",
+  "scripts": { "build": "node scripts/build.cjs" }
+}

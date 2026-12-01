@@ -1,0 +1,45 @@
+{
+  "sourceDate": "2026-10-29",
+  "files": [
+    {
+      "file": "bn-editor-plugin.js",
+      "sha256": "f369e82c606f2f66c31a073a6395f23e56fc1cd179f28d6ff4c19e76cfc43ab4",
+      "bytes": 215641
+    },
+    {
+      "file": "editor-plugin.js",
+      "sha256": "b3575ced3d8871e1de72df5d91facc0bdf69487cee6fb8d74863464396536a32",
+      "bytes": 41120
+    },
+    {
+      "file": "bn-shadow-plugin.js",
+      "sha256": "3b4cdf5245ffa5a705ef14242b1f2ff2e93d31d1d117c2f89ae27e3a4c510f20",
+      "bytes": 21223
+    },
+    {
+      "file": "shadow-plugin.js",
+      "sha256": "551edacf57f7d554aea03f6430b6ce5980131b45d9a556aa1bb3edf4fde3e851",
+      "bytes": 40330
+    },
+    {
+      "file": "layout-runtime.js",
+      "sha256": "601c86fc8ef670c6eaedce4ddc8372f9c0e7a4a1123b8553df51b1ffab5c79e8",
+      "bytes": 213527
+    },
+    {
+      "file": "product-zoom-plugin.js",
+      "sha256": "f7611c39f0eecc8b6d4cdaafeeb8d4b5f35ad45b2b7c34bbbdd402aa82f1b0fa",
+      "bytes": 7232
+    },
+    {
+      "file": "logo-autotrim-plugin.js",
+      "sha256": "923a80940930cd36172cc879d0ed98af4f5f7c3cd5ec95404c6d6b4fd57c1c5c",
+      "bytes": 9802
+    },
+    {
+      "file": "logo-editor-plugin.js",
+      "sha256": "e27b2b5618d0dea431ca21d4a35b3b4301f221a30d5b086390b1b823bdb2de48",
+      "bytes": 13540
+    }
+  ]
+}

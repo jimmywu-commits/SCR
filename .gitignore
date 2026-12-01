@@ -1,0 +1,9 @@
+# Internal work-order test data (not for the public repo)
+工單測試/
+
+# Nested repositories
+SCR/
+shopee2/
+
+# Local tooling
+.claude/

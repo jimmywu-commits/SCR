@@ -1,0 +1,301 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BN Image Kit｜中文接入說明</title><style>:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#233042;font:15px/1.85 system-ui,"Microsoft JhengHei",sans-serif}main{max-width:1060px;margin:35px auto;padding:42px 50px;background:white;border:1px solid #dfe6ed;border-radius:15px}h1{font-size:30px;letter-spacing:-.5px;color:#163c36}h2{font-size:20px;margin-top:36px;padding-top:18px;border-top:1px solid #e2e8ef}p{margin:12px 0}a{color:#167d65}code{padding:2px 5px;border-radius:4px;background:#edf2f6;font:12px/1.7 ui-monospace,Consolas,monospace}pre{padding:20px;border-radius:9px;background:#142333;color:#e0ede9;overflow:auto}pre code{padding:0;background:none;color:inherit;font-size:12px}table{width:100%;border-collapse:collapse;margin:18px 0;font-size:12px}th{text-align:left;background:#edf4f2;color:#28574b}th,td{padding:10px 12px;border:1px solid #dce6e2;vertical-align:top}td:first-child{width:36%;overflow-wrap:anywhere}ul{padding-left:23px}li{margin:6px 0}strong{color:#163e34}.top{font-size:12px;display:flex;justify-content:space-between;gap:12px;color:#75869a}.nav{color:#167d65;text-decoration:none}@media(max-width:700px){main{margin:0;padding:25px 18px;border:0;border-radius:0}table{display:block;overflow:auto}h1{font-size:25px}}</style></head><body><main><div class="top"><a class="nav" href="index.html">← 回到示範工具</a><span>1.0.0 · 2026-10-30</span></div><h1>BN Image Kit 1.0.0</h1>
+<p>從你提供的 BN／Shopee 編輯器拆出，供其他 HTML 專案使用。這是原本自製的 Canvas 圖片工具，沒有另外替換成第三方圖片編輯器。</p>
+<p><strong>先開啟 <code>index.html</code> 試用。其他專案只需複製並載入 <code>dist/bn-image-kit.js</code>。</strong> 不需要 npm、公司字型、版型 HTML、試算表、背景圖庫或原本的側欄。</p>
+<h2>已拆出的功能</h2>
+<ul>
+<li>上傳、批次加入圖片；支援瀏覽器可讀取的 PNG、JPG、WebP、SVG 等靜態影像。</li>
+<li>自動裁去上、下、左、右透明留白或一致的單色邊緣。</li>
+<li>自動合成原工具的貼地陰影，保留左／中／右光源、顏色、寬度、長度、位移的實際編輯視窗。</li>
+<li>原本圖片編輯視窗：手動裁切、橡皮擦、依四角取色自動去背、點選顏色去背、容差、上一步／下一步。</li>
+<li>畫布拖曳移動、四角等比例縮放、滾輪縮放、旋轉把手、角度設定、前後圖層。</li>
+<li><strong>點選圖片後才顯示四角與旋轉把手，點空白處隱藏。</strong> Shift 旋轉每 15°，雙擊旋轉把手回到 0°。</li>
+<li>商品重新排列、拖曳清單互換主品／配品；三張時中間主品較大。</li>
+<li>保留原圖及無陰影的編輯圖；旋轉從無陰影原圖重算，再合成陰影。</li>
+<li>編輯這一張圖片時保留既有畫布位置與框尺寸，其他圖片的位置不重排。</li>
+<li>背景圖片原尺寸／填滿／完整顯示、中心縮放、位移；示範提供方向箭頭。</li>
+<li>單張含影子的透明 PNG、整張畫布 PNG、透明畫布、JSON 暫存及還原、畫布上一步／下一步。</li>
+<li>可建立多個互相獨立的畫布；可用 <code>kind:&#39;person&#39;</code>、<code>kind:&#39;logo&#39;</code> 重用圖片操作，這兩類預設不加商品陰影。</li>
+</ul>
+<h2>最少接入範例</h2>
+<pre><code class="language-html">&lt;input id=&quot;images&quot; type=&quot;file&quot; multiple accept=&quot;image/*&quot;&gt;
+&lt;button id=&quot;edit&quot;&gt;編輯選取圖片&lt;/button&gt;
+&lt;button id=&quot;shadow&quot;&gt;編輯影子&lt;/button&gt;
+&lt;button id=&quot;download&quot;&gt;下載 PNG&lt;/button&gt;
+&lt;div id=&quot;canvas&quot; style=&quot;max-width:900px&quot;&gt;&lt;/div&gt;
+
+&lt;script src=&quot;dist/bn-image-kit.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+const editor = BNImageKit.create(&#39;#canvas&#39;, {
+  width: 1000,
+  height: 650,
+  autoShadow: true,
+  backgroundColor: &#39;#eee9df&#39;
+});
+const report = error =&gt; alert(error.message);
+document.getElementById(&#39;images&#39;).onchange = async event =&gt; {
+  const result = await editor.addFiles(event.target.files);
+  if (result.added.length) editor.arrange();
+  if (result.errors.length) alert(result.errors.map(x =&gt; x.name + &#39;：&#39; + x.error).join(&#39;\n&#39;));
+  event.target.value = &#39;&#39;;
+};
+document.getElementById(&#39;edit&#39;).onclick = () =&gt; editor.edit().catch(report);
+document.getElementById(&#39;shadow&#39;).onclick = () =&gt; editor.editShadow().catch(report);
+document.getElementById(&#39;download&#39;).onclick = () =&gt; editor.download(&#39;作品.png&#39;).catch(report);
+&lt;/script&gt;
+</code></pre>
+<p>JS 請放在容器之後，或使用 <code>defer</code> 並在 DOM 可用後建立畫布。不要再同時載入 <code>original/</code> 內的舊外掛。</p>
+<h2>只處理圖片，不建立畫布</h2>
+<pre><code class="language-js">const product = await BNImageKit.process(file, {
+  name: &#39;商品 A&#39;,
+  shadow: { enabled: true, angle: &#39;left&#39;, color: &#39;#5a5a5a&#39; }
+});
+previewImg.src = product.src;                // 已裁邊＋陰影的 PNG
+const rotated = await BNImageKit.rotate(product, 25);
+const edited = await BNImageKit.edit(rotated); // 取消時回傳 null
+const result = edited || rotated;
+BNImageKit.downloadURL(result.src, &#39;商品.png&#39;);
+</code></pre>
+<p><code>process()</code>、<code>render()</code>、<code>rotate()</code>、<code>setShadow()</code> 及直接圖片編輯 API 回傳新的資料，不改寫傳入的商品物件。畫布方法會更新該畫布的狀態。非同步方法需 <code>await</code> 或 <code>.catch()</code>。</p>
+<h2>主要 API</h2>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>BNImageKit.create(elementOrSelector, options)</code></td>
+<td>建立獨立畫布</td>
+</tr>
+<tr>
+<td><code>BNImageKit.process(fileOrSrc, options)</code></td>
+<td>匯入、裁邊、旋轉、加影子，取得商品資料</td>
+</tr>
+<tr>
+<td><code>BNImageKit.trim(fileOrSrc, options)</code></td>
+<td>只裁去多餘邊緣，保留原圖解析度</td>
+</tr>
+<tr>
+<td><code>BNImageKit.rotate(product, degrees)</code></td>
+<td>從無陰影原圖重新計算旋轉與陰影</td>
+</tr>
+<tr>
+<td><code>BNImageKit.setShadow(product, config)</code></td>
+<td>直接設定影子；<code>false</code> 關閉</td>
+</tr>
+<tr>
+<td><code>BNImageKit.edit(product)</code></td>
+<td>原圖片編輯視窗；取消回傳 <code>null</code></td>
+</tr>
+<tr>
+<td><code>BNImageKit.editShadow(product)</code></td>
+<td>貼地陰影編輯視窗；取消回傳 <code>null</code></td>
+</tr>
+<tr>
+<td><code>stage.add(fileOrSrc, options)</code></td>
+<td>新增一張圖片，回傳商品資料</td>
+</tr>
+<tr>
+<td><code>stage.addFiles(fileList, options)</code></td>
+<td>批次加入，回傳 <code>{added, errors}</code>，失敗的檔案不會擋住其他檔案</td>
+</tr>
+<tr>
+<td><code>stage.select(id)</code>／<code>stage.select(null)</code></td>
+<td>選取／取消選取圖片</td>
+</tr>
+<tr>
+<td><code>stage.selectedId</code></td>
+<td>目前選取 ID；沒有選取時為 <code>null</code></td>
+</tr>
+<tr>
+<td><code>stage.edit(id?)</code>／<code>stage.editShadow(id?)</code></td>
+<td>編輯指定或已選取圖片</td>
+</tr>
+<tr>
+<td><code>stage.rotate(id, degrees)</code>／<code>stage.setShadow(id, config)</code></td>
+<td>旋轉／影子設定</td>
+</tr>
+<tr>
+<td><code>stage.moveSelected(dx,dy)</code>／<code>stage.scaleSelected(factor)</code></td>
+<td>移動／以中心縮放選取圖片</td>
+</tr>
+<tr>
+<td><code>stage.getLayout(id?)</code>／<code>stage.setLayout(id, layout)</code></td>
+<td>讀寫圖片框位置與尺寸</td>
+</tr>
+<tr>
+<td><code>stage.bringToFront(id?)</code>／<code>stage.sendToBack(id?)</code></td>
+<td>圖層前移／後移</td>
+</tr>
+<tr>
+<td><code>stage.arrange()</code></td>
+<td>明確重新排列全部商品；一般編輯不會自動呼叫</td>
+</tr>
+<tr>
+<td><code>stage.swap(idA,idB)</code></td>
+<td>互換角色並重新排列；三張時中間主品較大</td>
+</tr>
+<tr>
+<td><code>stage.reset(id?)</code></td>
+<td>從初次匯入原圖重做，保留畫布框位置／尺寸</td>
+</tr>
+<tr>
+<td><code>stage.remove(id?)</code></td>
+<td>移除指定或已選取圖片</td>
+</tr>
+<tr>
+<td><code>stage.setBackground(fileOrSrc, options?)</code></td>
+<td>設定背景，預設 <code>fit:&#39;natural&#39;</code>；<code>null</code> 移除</td>
+</tr>
+<tr>
+<td><code>stage.adjustBackground({scale,x,y,fit})</code></td>
+<td>背景以中心縮放，<code>x/y</code> 為相對畫布中心的 px 位移</td>
+</tr>
+<tr>
+<td><code>stage.setBackgroundColor(color)</code></td>
+<td>設定底色；<code>null</code> 代表透明</td>
+</tr>
+<tr>
+<td><code>stage.downloadProduct(id?, filename?)</code></td>
+<td>下載單張透明 PNG，含已設定的影子及旋轉</td>
+</tr>
+<tr>
+<td><code>stage.download(filename?, options?)</code></td>
+<td>下載整張畫布，預設 PNG</td>
+</tr>
+<tr>
+<td><code>stage.exportCanvas(options?)</code>／<code>stage.exportBlob(options?)</code></td>
+<td>取得實際 Canvas／Blob，供其他專案接入</td>
+</tr>
+<tr>
+<td><code>stage.toJSON()</code>／<code>stage.restore(objectOrJSON)</code></td>
+<td>儲存／還原圖片、位置、背景與影子</td>
+</tr>
+<tr>
+<td><code>stage.undo()</code>／<code>stage.redo()</code></td>
+<td>畫布層級的上一步／下一步</td>
+</tr>
+<tr>
+<td><code>stage.getItems()</code>／<code>stage.getProduct(id?)</code></td>
+<td>取得資料副本</td>
+</tr>
+<tr>
+<td><code>stage.whenIdle()</code></td>
+<td>等待已排入的非同步圖片作業完成</td>
+</tr>
+<tr>
+<td><code>stage.on(event, callback)</code></td>
+<td>監聽事件，回傳取消監聽函式</td>
+</tr>
+<tr>
+<td><code>stage.destroy()</code></td>
+<td>移除畫布及事件，還原容器原本內容</td>
+</tr>
+</tbody></table>
+<p>可監聽的事件：<code>change</code>、<code>select</code>、<code>busy</code>、<code>error</code>。呼叫方法本身的錯誤也需自行處理。</p>
+<pre><code class="language-js">editor.on(&#39;change&#39;, ({type, id, items}) =&gt; {
+  // 接到自己的縮圖清單或存檔功能
+});
+editor.on(&#39;select&#39;, ({id, product}) =&gt; { /* 更新右側設定 */ });
+editor.on(&#39;busy&#39;, ({id, busy}) =&gt; { /* 顯示處理狀態 */ });
+editor.on(&#39;error&#39;, ({message}) =&gt; console.warn(message));
+</code></pre>
+<h2>尺寸、裁邊與影子設定</h2>
+<pre><code class="language-js">const p = await editor.add(file, {
+  kind: &#39;product&#39;,                  // product / person / logo
+  trim: { padRatio: 0.015, scanMax: 1200, tolerance: 46 },
+  shadow: {
+    enabled: true, angle: &#39;left&#39;,   // left / top / right；top 是 UI 的「中」
+    color: &#39;#5a5a5a&#39;,
+    offsetX: 0, offsetY: 0,         // 商品尺寸的比例，0.1 代表 10%
+    scaleX: 1, scaleY: 1
+  }
+});
+editor.setLayout(p.id, { x: 500, y: 330, w: 180, h: 260 });
+</code></pre>
+<p>圖片框的 <code>x/y</code> 是<strong>中心點</strong>；<code>w/h</code> 是框尺寸，皆為原始畫布座標的 px，不受螢幕上預覽縮放影響。<code>product.meta.productRect</code> 記錄商品本體在合成 PNG 裡的範圍，影子可伸出商品框外。</p>
+<p><code>shadow:false</code> 可停用陰影，<code>trim:false</code> 可停用自動裁邊。透明圖預設只看 alpha，保護透明底上的白色商品；不一致的四角會保留原照片。裁邊不會把圖片內部的白底轉透明。</p>
+<p>圖片上限預設 24 百萬像素；掃描找邊界時使用縮圖，最後裁切仍使用原始解析度。可在 <code>process()</code>／<code>add()</code> 的 <code>maxPixels</code> 調整上限。畫布預設最多 50 張、20 步歷史紀錄；暫存包含原圖會佔用記憶體，可用 <code>maxItems</code>、<code>historyLimit</code> 設定。</p>
+<p><code>原尺寸</code> 是原始圖片像素大小；<code>cover</code> 填滿、<code>contain</code> 完整顯示，再乘上 <code>scale</code>。背景縮放以畫布中心加上 <code>x/y</code> 位移為固定中心。</p>
+<h2>匯出與暫存</h2>
+<pre><code class="language-js">await editor.download(&#39;整張.png&#39;);
+await editor.download(&#39;透明底.png&#39;, { transparent: true }); // 不畫底色與背景圖
+const blob = await editor.exportBlob({ type: &#39;image/webp&#39;, quality: 0.92 });
+
+const state = editor.toJSON();
+BNImageKit.downloadBlob(new Blob([JSON.stringify(state)], {
+  type: &#39;application/json&#39;
+}), &#39;圖片暫存.json&#39;);
+await editor.restore(state);
+</code></pre>
+<p>匯出直接用相同的商品位置、尺寸、合成 PNG 與背景參數繪製，不用截圖網頁。輸出不含選取框或控制點。畫布邊緣以外的內容會裁掉；單張商品 PNG 則保留合成後的完整商品與陰影。</p>
+<h2>PSD 與去背的實際範圍</h2>
+<ul>
+<li>這份可取得的商品原始程式沒有 PSD／PSB 解碼器，因此套件沒有假裝可以直接讀 PSD。需要時可用 <code>BNImageKit.registerDecoder(&#39;psd&#39;, async file =&gt; ...)</code> 接入專案核准的解碼器，函式須回傳 PNG data URL、Canvas、Blob 或可讀圖片來源。未接解碼器時會顯示明確提示。</li>
+<li>「自動去背」沿用原本的<strong>四角取色＋顏色容差</strong>，適合單色背景，不是 AI 主體辨識。點選顏色去背也會去除圖片內相近的顏色，白色商品應先確認預覽，可用上一步復原。</li>
+<li>自動裁邊不等於去背；帶有完整白底的 JPG 雖然縮掉多餘邊緣，內部白底仍在。要透明陰影效果，先在圖片編輯視窗去背，再套用。</li>
+<li>不會自動上傳照片或呼叫外部去背服務。遠端圖片網址需伺服器允許 CORS；本機上傳不需要這項設定。</li>
+<li>動態影像會當作靜態畫面處理；SVG 轉成 PNG 後編輯。字型與連結外部素材不會被封裝進此套件。</li>
+</ul>
+<h2>原本是哪幾支 JS？</h2>
+<table>
+<thead>
+<tr>
+<th>原始檔</th>
+<th>原本負責的圖片功能</th>
+<th>這次整理位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bn-editor-plugin.js</code></td>
+<td>上傳、<code>autoTrim()</code> 自動裁邊、商品資料、排序與編輯入口</td>
+<td><code>src/image-kit.js</code>；裁邊新增透明白色保護、原尺寸輸出</td>
+</tr>
+<tr>
+<td><code>editor-plugin.js</code></td>
+<td>裁切、橡皮擦、顏色去背、圖片編輯視窗</td>
+<td><code>src/pixel-editor.js</code>，沿用工具及 UI、改為回傳結果</td>
+</tr>
+<tr>
+<td><code>bn-shadow-plugin.js</code></td>
+<td>陰影編輯視窗、旋轉與陰影 PNG 合成</td>
+<td><code>src/ground-shadow.js</code>，沿用管線與設定</td>
+</tr>
+<tr>
+<td><code>shadow-plugin.js</code></td>
+<td>貼地陰影輪廓、透視、模糊、接地引擎</td>
+<td><code>src/shadow-engine.js</code>，保留原校正參數</td>
+</tr>
+<tr>
+<td><code>layout-runtime.js</code></td>
+<td>正式版位裡的移動、縮放、旋轉把手及商品本體框</td>
+<td>獨立 <code>Stage</code> 接口；去掉版位名稱、iframe 與父頁訊息依賴</td>
+</tr>
+<tr>
+<td><code>product-zoom-plugin.js</code></td>
+<td>另一套特定畫布的滾輪／按鈕縮放，依賴全域 <code>S</code>、<code>push</code>、<code>draw</code></td>
+<td>本次畫布直接提供滾輪與 <code>scaleSelected()</code>；原檔留存參考</td>
+</tr>
+<tr>
+<td><code>logo-autotrim-plugin.js</code>、<code>logo-editor-plugin.js</code></td>
+<td>原專案專用 Logo 規則與 Cropper 接口</td>
+<td>原檔留存參考；通用圖片操作使用 <code>kind:&#39;logo&#39;</code></td>
+</tr>
+</tbody></table>
+<p>原始程式已放在 <code>original/</code>，逐檔 SHA-256 在 <code>original/source-manifest.json</code>。它們供追溯與比對，<strong>不是接入其他專案時要一起載入的檔案</strong>。沒有替你覆蓋原本的 Shopee 工具。</p>
+<h2>這份獨立套件與原 BN 編輯器的分界</h2>
+<p>已拆出商品圖片流程與通用畫布互動；原本公司專用的背景搜尋圖庫、字型、廣告版型、試算表匯入、各版位特殊限制、工單圖片比對、版位鎖鏈的跨版位廣播、Logo 80% 內縮及人物數量排版規則仍屬於原 BN 專案，沒有綁進通用圖片套件。需要照搬這些規則時，<code>original/</code> 保留完整來源供專案整合。兩個 <code>Stage</code> 預設互相獨立。</p>
+<h2>檔案與修改方式</h2>
+<ul>
+<li><code>dist/bn-image-kit.js</code>：正式接入用，所有 JS 與必要樣式已合併，不依賴 CDN。</li>
+<li><code>dist/bn-image-kit.d.ts</code>：TypeScript 型別提示。</li>
+<li><code>src/</code>：拆出的可維護原始碼。</li>
+<li><code>index.html</code>、<code>demo.js</code>、<code>assets/sample-images.js</code>：完整操作範例。</li>
+<li><code>README.html</code>：可用瀏覽器直接閱讀的說明；<code>README.md</code>：本說明原文。</li>
+<li><code>original/</code>：未改動的來源檔及校驗清單。</li>
+<li><code>SOURCE-NOTES.md</code>：抽離時的修改紀錄及來源。</li>
+</ul>
+<p>修改 <code>src/</code> 後，在資料夾中執行 <code>node scripts/build.cjs</code> 重新產生合併 JS。不需要安裝套件。現成使用時不用執行這步。</p>
+<p>本機可直接開啟示範 HTML；也可以透過 VS Code Live Server 開啟。套件沒有連接 GitLab、上傳伺服器或變更原專案的動作。</p>
+</main></body></html>
