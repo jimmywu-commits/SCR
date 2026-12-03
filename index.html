@@ -32,8 +32,9 @@
 .sheet-tabs.fade-left.fade-right{-webkit-mask-image:linear-gradient(90deg,transparent,#000 32px,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,transparent,#000 32px,#000 calc(100% - 32px),transparent)}
 .sheet-tabs-empty{padding:0 10px;font-size:12px;line-height:32px;color:#9da4ad;white-space:nowrap}
 .sheet-tab{position:relative;flex:none;max-width:260px;height:32px;padding:0 15px;border:0;border-radius:7px;background:transparent;color:#5d6873;font-size:12px;font-weight:500;line-height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .12s,color .12s}
-.sheet-tab:before{content:"";position:absolute;left:-2px;top:9px;bottom:9px;width:1px;background:#d6dce2}
-.sheet-tab:first-child:before,.sheet-tab:hover:before,.sheet-tab:hover+.sheet-tab:before,.sheet-tab[aria-selected=true]:before,.sheet-tab[aria-selected=true]+.sheet-tab:before{display:none}
+.sheet-tab-wrap+.sheet-tab-wrap:before{content:"";position:absolute;left:-2px;top:9px;bottom:9px;width:1px;background:#d6dce2}
+.sheet-tab-wrap:hover:before,.sheet-tab-wrap:hover+.sheet-tab-wrap:before,.sheet-tab-wrap.active:before,.sheet-tab-wrap.active+.sheet-tab-wrap:before{display:none}
+.sheet-tab-close{opacity:0}.sheet-tab-wrap:hover .sheet-tab-close,.sheet-tab-wrap.active .sheet-tab-close,.sheet-tab-close:focus-visible{opacity:1}
 .sheet-tab:hover{background:#e7ebef;color:#303640}
 .sheet-tab[aria-selected=true]{background:#fff;color:#ee4d2d;font-weight:700;box-shadow:0 1px 3px #2534471f,inset 0 0 0 1px #f3cabe}
 .sheet-tab[aria-selected=true]:after{content:"";position:absolute;left:11px;right:11px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:#ee4d2d}
@@ -44,6 +45,62 @@
 .sheet-menu:has(select:disabled){opacity:.55;cursor:default;pointer-events:none}
 .sheet-menu:has(select:focus-visible){outline:3px solid #ffb9a9;outline-offset:2px}
 .exporting .sheet-switcher{pointer-events:none;opacity:.7}
+.sheet-add{display:grid;place-items:center;flex:none;width:30px;height:32px;padding:0;border:1px solid #ee4d2d;border-radius:8px;background:#ee4d2d;color:#fff;cursor:pointer;box-shadow:0 2px 6px #ee4d2d33}
+.sheet-add:hover{background:#d83e21;border-color:#d83e21}
+.sheet-tab-wrap{position:relative;flex:none;display:flex}
+.sheet-tab-wrap.closable .sheet-tab{padding-right:30px}
+.sheet-tab-close{position:absolute;right:6px;top:50%;display:grid;place-items:center;width:18px;height:18px;margin-top:-9px;padding:0;border:0;border-radius:50%;background:transparent;color:#9aa4ae;font-size:14px;line-height:1;cursor:pointer}
+.sheet-tab-close:hover{background:#ffe3da;color:#d83e21}
+.product-drop{margin-top:11px}
+.product-slots{display:flex;flex-direction:column;gap:9px;margin-top:11px}
+.product-slot label{display:block;font-size:11px;color:#7b8590;margin-bottom:4px}
+.product-slot-row{display:flex;gap:6px;align-items:center}
+.product-slot-row .select-wrap{flex:1;min-width:0}
+.product-slot-row>button{flex:none;height:41px;padding:0 10px;font-size:11px}
+.product-section-note{margin-top:9px}
+.copy-section .section-title{margin-bottom:11px}
+.order-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.order-tools .snapshot-drop{margin-top:0}
+.order-tools>button,.order-tools .snapshot-drop>button{width:100%;height:37px}
+.order-tools.drag-over #uploadBtn{border-color:#ee4d2d;background:#fff3ec;color:#e24b2c}
+.order-section .file-summary{margin-top:9px}
+.start-screen{position:fixed;inset:0;z-index:2500;display:grid;place-items:center;padding:16px;background:#25344766;backdrop-filter:blur(3px);overflow:auto}
+.start-card{position:relative;width:min(780px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:28px 30px 22px;border-radius:18px;background:#fff;box-shadow:0 24px 70px #25344740}
+.start-close{position:absolute;right:16px;top:14px;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:#f3f5f7;color:#5d6873;font-size:21px;line-height:1;cursor:pointer}
+.start-close:hover{background:#ffe3da;color:#d83e21}
+.start-steps{display:flex;gap:8px;margin:0 0 18px;padding:0;list-style:none;font-size:12px;color:#9aa4ae}
+.start-steps li{display:flex;align-items:center;gap:7px;padding:5px 12px 5px 5px;border-radius:20px;background:#f3f5f7}
+.start-steps b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#dde3e8;color:#fff;font-size:11px}
+.start-steps li[aria-current=step]{background:#fff1ec;color:#e24b2c;font-weight:700}
+.start-steps li[aria-current=step] b,.start-steps li.done b{background:#ee4d2d}
+.start-card h2{margin:0 0 6px;font-size:21px;color:#303640}
+.start-themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.start-theme{display:flex;flex-direction:column;gap:9px;padding:8px 8px 12px;border:2px solid #e3e7eb;border-radius:14px;background:#fff;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
+.start-theme:hover,.start-theme:focus-visible{border-color:#ee4d2d;box-shadow:0 6px 18px #ee4d2d22;transform:translateY(-1px);outline:none}
+.start-theme img{display:block;width:100%;aspect-ratio:1200/628;object-fit:cover;border-radius:8px;background:#f3f5f7}
+.start-theme b{padding:0 4px;font-size:14px;color:#303640}
+.start-theme span{padding:0 4px;font-size:10px;line-height:1.55;color:#858e98}
+.start-chosen{display:flex;align-items:center;gap:10px;margin-top:14px;padding:8px;border-radius:10px;background:#f6f8fa;font-size:12px;color:#5d6873}
+.start-chosen img{width:84px;aspect-ratio:1200/628;object-fit:cover;border-radius:6px}
+.start-chosen .link-button{margin-left:auto}
+.start-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:150px;margin-top:14px;padding:18px;border:2px dashed #efac9b;border-radius:12px;background:#fff9f6;text-align:center;cursor:pointer;transition:background .15s,border-color .15s}
+.start-drop:hover,.start-drop.drag-over{background:#ffede6;border-color:#ee4d2d}
+.start-drop:focus-visible{outline:3px solid #ffb9a9;outline-offset:2px}
+.start-drop strong{font-size:13px;color:#303640}
+.start-drop small{font-size:10px;color:#949ba3}
+.start-files{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin:14px 0 0;padding:0;list-style:none}
+.start-files li{position:relative;display:flex;flex-direction:column;gap:5px;padding:6px;border:1px solid #e6e9ed;border-radius:10px;font-size:10px;color:#5d6873}
+.start-files .thumb{display:grid;place-items:center;aspect-ratio:1;border-radius:7px;overflow:hidden;background:repeating-conic-gradient(#edf0f3 0% 25%,#fff 0% 50%) 0/10px 10px;font-size:11px;font-weight:700;color:#9aa4ae}
+.start-files .thumb img{width:100%;height:100%;object-fit:contain}
+.start-files .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.start-files .slot{position:absolute;left:10px;top:10px;padding:2px 6px;border-radius:6px;background:#ee4d2d;color:#fff;font-size:9px;font-weight:700}
+.start-files .remove{position:absolute;right:9px;top:9px;display:grid;place-items:center;width:20px;height:20px;padding:0;border:0;border-radius:50%;background:#ffffffe6;color:#5d6873;font-size:13px;line-height:1;cursor:pointer;box-shadow:0 1px 3px #0002}
+.start-actions{display:flex;align-items:center;gap:10px;margin-top:18px}
+.start-actions .primary{margin-left:auto;padding:11px 22px;font-size:13px}
+.start-progress{font-size:11px;color:#7a8793}
+.start-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:20px;padding-top:14px;border-top:1px solid #eef0f3;font-size:11px;color:#858e98}
+.link-button{padding:0;border:0;background:none;color:#e24b2c;font-size:11px;font-weight:600;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+@media(max-width:640px){.start-card{padding:22px 18px 18px}.start-themes{grid-template-columns:1fr}.start-actions{flex-wrap:wrap}.start-actions .primary{width:100%;margin-left:0}}
 .placement-notice{flex:none;display:flex;align-items:center;gap:14px;padding:11px 23px;background:#fff8ec;border-bottom:1px solid #f3e2c4;color:#7a5a2c;font-size:11px;line-height:1.7}
 .placement-notice b{display:block;font-size:12px;color:#5b3f15}
 .placement-notice p{margin:1px 0 0}
@@ -255,48 +312,70 @@
       <button type="button" class="sheet-step" id="prevSheetBtn" aria-label="上一個工單頁簽" title="上一個工單頁簽" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="sheet-tabs" id="sheetTabs" role="tablist" aria-label="工單頁簽"><span class="sheet-tabs-empty">尚未匯入工單</span></div>
       <button type="button" class="sheet-step" id="nextSheetBtn" aria-label="下一個工單頁簽" title="下一個工單頁簽" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="sheet-add" id="addTabBtn" aria-label="新增頁簽" title="新增頁簽：選背景、上傳商品圖"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
       <label class="sheet-menu" title="全部頁簽"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><select id="sheetSelect" aria-label="全部頁簽" disabled><option>尚未匯入工單</option></select></label>
     </nav>
     <div class="top-actions"><span class="top-meta">1200×628：80% · 600×400：100% · 其餘：90%</span><button type="button" class="primary tutorial-launch" id="tutorialBtn" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/><path d="m8 6.5 5 3.5-5 3.5v-7Z" fill="currentColor"/></svg>使用教學</button></div></header>
   <main class="workspace">
     <aside class="sidebar">
       <div class="sidebar-content">
-      <div class="side-head"><div class="eyebrow">PMAX WORKSPACE</div><h1>工單與素材</h1><p class="muted">讀取所有可見頁簽，保留原名，只排除隱藏頁簽；依工單呈現版型與內容。</p></div>
-      <section class="section">
-        <input id="fileInput" type="file" multiple accept=".xlsx,.xlsm,.csv,.tsv,.xls,.psd,image/png,image/jpeg,image/webp,image/gif,image/svg+xml,image/vnd.adobe.photoshop" hidden>
-        <div class="drop-zone" id="dropZone" role="group" aria-label="拖曳工單與圖片至此">
-          <svg class="upload-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 21V5m0 0-6 6m6-6 6 6M6 21v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <strong>將工單與圖片拖曳到這裡</strong>
-          <button type="button" class="primary" id="uploadBtn">選擇工單與圖片</button>
-          <small>XLSX / XLSM / CSV / TSV<br>JPG / PNG / WEBP / PSD / GIF / SVG</small>
-        </div>
-        <input id="snapshotInput" type="file" accept=".json,.zip" hidden>
-        <div class="snapshot-drop" id="snapshotDropZone"><button type="button" class="secondary" id="snapshotUploadBtn" title="支援 .pmax.json 或下載的整包 ZIP，還原工單、圖片與編輯狀態；也可把暫存檔拖到這個按鈕上">上傳暫存檔</button></div>
-        
-        <div class="file-summary" id="fileSummary">可一次選取工單及多張圖片。</div>
-        <div class="status" id="importStatus" role="status">商品圖依曝光品欄位的逗號分隔檔名配對，忽略副檔名與 -Photoroom。</div>
-        <details class="mapping" id="mappingDetails" hidden><summary>調整欄位對應</summary><p class="muted" style="margin-top:8px">自動辨識未符合工單時，可指定標題列與欄位。</p><div class="mapping-grid" id="mappingGrid"></div><button class="secondary mapping-apply" id="applyMapping" type="button">重新套用此頁簽</button></details>
+      <div class="side-head"><div class="eyebrow">SELLER EDITOR</div><h1>素材與文案</h1><p class="muted">依序放上商品圖、LOGO，再編輯文案；完成後按右下角下載本頁全部尺寸。</p></div>
+      <section class="section"><div class="active-caption">目前編輯的畫布<b id="activeSize">600 × 400 px</b><span id="activeBrand"></span><br>點選中間其他畫布，即可切換編輯。</div></section>
+      <section class="section product-section" id="productSection"><div class="row"><span class="section-title" style="margin:0">1　商品圖片</span><span class="badge">3 格</span></div>
+        <input id="productUploadInput" type="file" multiple accept=".psd,image/png,image/jpeg,image/webp,image/gif,image/svg+xml,image/vnd.adobe.photoshop" hidden>
+        <div class="brand-logo-drop product-drop" id="productDrop" role="button" tabindex="0" aria-label="點擊或拖曳上傳商品圖片">＋ 點擊或拖曳上傳商品圖（可多選）</div>
+        <div class="product-slots" id="productSlots"></div>
+        <p class="muted product-section-note">上傳後依序放進空的商品格，本頁簽各尺寸一起更新；點縮圖可更換，「細部編輯」在右側。</p>
       </section>
-      <section class="section"><div class="active-caption">目前編輯的畫布<b id="activeSize">600 × 400 px</b><span id="activeBrand"></span><br>點選右側其他畫布，即可編輯該筆需求。</div></section>
-      <section class="section"><div class="row"><span class="section-title" style="margin:0">背景圖庫</span><span class="badge">3 款</span></div><div class="background-picker" id="backgroundPicker" role="group" aria-label="背景圖庫"></div></section>
-      <section class="section"><label class="section-title" for="logoSelect">平台 LOGO</label><div class="select-wrap"><select id="logoSelect"></select></div><div class="logo-preview"><img id="logoPreview" alt="目前選用的 LOGO"></div><div class="rule-note" id="logoRule"></div><label class="guide-control"><input type="checkbox" id="guideToggle">顯示商品／人物位置框</label></section>
-      <section class="section brand-logo-section" id="brandLogoSection"><div class="row"><span class="section-title" style="margin:0">品牌 LOGO</span><span class="badge">限 1 張</span></div>
+      <section class="section brand-logo-section" id="brandLogoSection"><div class="row"><span class="section-title" style="margin:0">2　品牌 LOGO</span><span class="badge">限 1 張</span></div>
         <input id="brandLogoInput" type="file" accept=".psd,image/png,image/jpeg,image/webp,image/gif,image/svg+xml,image/vnd.adobe.photoshop" hidden>
         <div class="brand-logo-drop" id="brandLogoDrop" role="button" tabindex="0" aria-label="點擊或拖曳上傳品牌 LOGO">＋ 點擊或拖曳上傳 Logo</div>
         <div class="brand-logo-list" id="brandLogoList"></div>
         <p class="muted brand-logo-note" id="brandLogoNote" hidden></p>
         <label class="guide-control"><input type="checkbox" id="vendorWhiteBg">品牌 LOGO 加白底</label><label class="guide-control"><input type="checkbox" id="vendorWhiteLogo">變白 LOGO</label><label class="guide-control"><input type="checkbox" id="vendorBlackLogo">變黑 LOGO</label><p class="muted" style="margin-top:5px">白底：四周內縮 10% · 圓角 R10</p></section>
-      <section class="section"><div id="fields"></div><button type="button" class="secondary reset" id="resetBtn">重設目前畫布文案</button></section>
+      <section class="section"><label class="section-title" for="logoSelect">平台 LOGO</label><div class="select-wrap"><select id="logoSelect"></select></div><div class="logo-preview"><img id="logoPreview" alt="目前選用的 LOGO"></div><div class="rule-note" id="logoRule"></div></section>
+      <section class="section copy-section" id="copySection"><span class="section-title">3　文案編輯</span><div id="fields"></div><button type="button" class="secondary reset" id="resetBtn">重設目前畫布文案</button></section>
+      <section class="section"><div class="row"><span class="section-title" style="margin:0">背景圖庫</span><span class="badge">3 款</span></div><div class="background-picker" id="backgroundPicker" role="group" aria-label="背景圖庫"></div><label class="guide-control"><input type="checkbox" id="guideToggle">顯示商品／人物位置框</label></section>
+      <section class="section order-section" id="orderSection"><span class="section-title">工單與暫存檔</span>
+        <input id="fileInput" type="file" multiple accept=".xlsx,.xlsm,.csv,.tsv,.xls,.psd,image/png,image/jpeg,image/webp,image/gif,image/svg+xml,image/vnd.adobe.photoshop" hidden>
+        <input id="snapshotInput" type="file" accept=".json,.zip" hidden>
+        <div class="order-tools" id="dropZone" role="group" aria-label="上傳工單或暫存檔"><button type="button" class="secondary" id="uploadBtn" title="匯入 XLSX／XLSM／CSV／TSV 工單（可連同圖片一起選）；匯入後會改用工單的頁簽">上傳工單</button><div class="snapshot-drop" id="snapshotDropZone"><button type="button" class="secondary" id="snapshotUploadBtn" title="支援 .pmax.json 或下載的整包 ZIP，還原頁簽、圖片與編輯狀態；也可把暫存檔拖到這個按鈕上">上傳暫存檔</button></div></div>
+        <div class="file-summary" id="fileSummary">可一次選取工單及多張圖片。</div>
+        <div class="status" id="importStatus" role="status">商品圖依曝光品欄位的逗號分隔檔名配對，忽略副檔名與 -Photoroom。</div>
+        <details class="mapping" id="mappingDetails" hidden><summary>調整欄位對應</summary><p class="muted" style="margin-top:8px">自動辨識未符合工單時，可指定標題列與欄位。</p><div class="mapping-grid" id="mappingGrid"></div><button class="secondary mapping-apply" id="applyMapping" type="button">重新套用此頁簽</button></details>
+      </section>
 
       <div class="side-foot">字級依各版型固定。圖片核對忽略副檔名與 <b>-Photoroom</b>。PSD 使用合成預覽。請保留 HTML 同層的 <b>img</b> 與 <b>fonts</b> 資料夾。</div>
       </div>
     </aside>
-    <section class="preview-panel"><div class="preview-head"><div><strong>工單版型</strong><div class="muted" id="sheetCaption">依頁簽需求顯示</div></div><div class="canvas-actions"><div class="history-actions"><button type="button" class="secondary" id="undoBtn" disabled title="上一步（Ctrl / ⌘ + Z）">↶ 上一步</button><button type="button" class="secondary" id="redoBtn" disabled title="下一步（Ctrl / ⌘ + Shift + Z，或 Ctrl + Y）">↷ 下一步</button></div><div id="localSaveStatus" class="local-save-status" role="status" aria-live="polite">正在檢查本機暫存…</div></div></div><div class="placement-notice" id="placementNotice" role="status" hidden></div><div class="canvases" id="canvases"></div></section>
+    <section class="preview-panel"><div class="preview-head"><div><strong id="previewTitle">工單版型</strong><div class="muted" id="sheetCaption">依頁簽需求顯示</div></div><div class="canvas-actions"><div class="history-actions"><button type="button" class="secondary" id="undoBtn" disabled title="上一步（Ctrl / ⌘ + Z）">↶ 上一步</button><button type="button" class="secondary" id="redoBtn" disabled title="下一步（Ctrl / ⌘ + Shift + Z，或 Ctrl + Y）">↷ 下一步</button></div><div id="localSaveStatus" class="local-save-status" role="status" aria-live="polite">正在檢查本機暫存…</div></div></div><div class="placement-notice" id="placementNotice" role="status" hidden></div><div class="canvases" id="canvases"></div></section>
     <input id="replaceProductInput" type="file" accept=".psd,image/png,image/jpeg,image/webp,image/gif,image/svg+xml,image/vnd.adobe.photoshop" hidden><aside class="image-sidebar"><div class="side-head"><div class="eyebrow">IMAGE EDITOR</div><h1>圖片對應與編輯</h1><div class="image-panel-caption" id="imagePanelCaption"></div></div>
       <section class="section"><label class="guide-control" style="margin-top:0"><input type="checkbox" id="shadowMaskToggle" checked>陰影限制在白色底台</label><p class="muted" style="margin:7px 0 12px">自動辨識白／灰色底台與地面，只限制陰影，保留完整商品；商品沒站在底台上（如蝦皮直營／當日到貨背景）時，陰影照常完整顯示。</p><div id="imageActionStatus" class="muted" role="status" hidden></div><details id="imagesDetails" open><summary>圖片對應</summary><p class="muted" style="margin-top:8px">點選畫布商品可編輯、滾輪縮放與旋轉；拖到另一商品格可交換。鎖定時同頁簽、同品牌的商品跨版位連動；按版位右上鎖頭可改為獨立編輯。</p><div class="image-fields" id="imageFields"></div></details></section>
       <section class="section download-section"><button type="button" class="primary" id="downloadAllBtn">下載本頁全部圖片＋暫存檔</button><div id="downloadStatus" class="download-feedback" role="status" aria-live="polite" hidden></div></section>
     </aside>
   </main>
+  <div class="start-screen" id="startScreen" role="dialog" aria-modal="true" aria-labelledby="startTitle" hidden>
+    <div class="start-card">
+      <button type="button" class="start-close" id="startClose" aria-label="關閉，回到畫布" hidden>×</button>
+      <ol class="start-steps" aria-label="建立頁簽步驟"><li data-step="1" aria-current="step"><b>1</b>選擇背景</li><li data-step="2"><b>2</b>上傳商品圖片</li></ol>
+      <section class="start-pane" data-pane="1">
+        <h2 id="startTitle">選擇背景</h2>
+        <p class="muted">選一款背景圖庫，會建立 5 種尺寸的畫布：600×400、1200×628、1080×1080、1200×1200、960×1200。</p>
+        <div class="start-themes" id="startThemes" role="group" aria-label="背景圖庫"></div>
+      </section>
+      <section class="start-pane" data-pane="2" hidden>
+        <h2>上傳商品圖片</h2>
+        <p class="muted">前 3 張會依序放到商品圖 1～3，其餘留在圖庫可隨時更換；去背圖（PNG）效果最好，也支援 JPG、WEBP、PSD、GIF、SVG。</p>
+        <div class="start-chosen" id="startChosen"></div>
+        <input id="startFileInput" type="file" multiple accept=".psd,image/png,image/jpeg,image/webp,image/gif,image/svg+xml,image/vnd.adobe.photoshop" hidden>
+        <div class="start-drop" id="startDrop" role="button" tabindex="0" aria-label="點擊或拖曳上傳商品圖片"><svg class="upload-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 21V5m0 0-6 6m6-6 6 6M6 21v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>點擊或拖曳商品圖片到這裡</strong><small>可一次選多張</small></div>
+        <ul class="start-files" id="startFiles"></ul>
+        <div class="start-actions"><button type="button" class="secondary" id="startBack">上一步</button><span class="start-progress" id="startProgress" role="status" aria-live="polite"></span><button type="button" class="primary" id="startDone">進入畫布</button></div>
+      </section>
+      <div class="start-foot" id="startFoot">已有工單或暫存檔？<button type="button" class="link-button" id="startImportOrder">上傳工單</button><span aria-hidden="true">・</span><button type="button" class="link-button" id="startImportSnapshot">上傳暫存檔</button>
+        <input id="startOrderInput" type="file" multiple accept=".xlsx,.xlsm,.csv,.tsv,.xls,.psd,image/png,image/jpeg,image/webp,image/gif,image/svg+xml,image/vnd.adobe.photoshop" hidden><input id="startSnapshotInput" type="file" accept=".json,.zip" hidden></div>
+    </div>
+  </div>
   <script>/*!
 
 JSZip v3.10.1 - A JavaScript class for generating and reading zip files
@@ -4781,7 +4860,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   }
   function persist({record=true,group="edit",label="",merge=false}={}) {
     try {
-      const records = contexts.map(({ id, name, originalName, recoveredDate, visibility, imported, states, warnings, detected, mode, matched, visibleIds, sizeCount, originalCopy, readerWarnings }) => ({ id, name, originalName, recoveredDate, visibility, imported, states, warnings, detected, mode, matched, visibleIds, sizeCount, originalCopy, readerWarnings }));
+      const records = contexts.map(({ id, name, originalName, recoveredDate, visibility, imported, vendorTab, states, warnings, detected, mode, matched, visibleIds, sizeCount, originalCopy, readerWarnings }) => ({ id, name, originalName, recoveredDate, visibility, imported, vendorTab, states, warnings, detected, mode, matched, visibleIds, sizeCount, originalCopy, readerWarnings }));
       localStorage.setItem(storageKey, JSON.stringify({ contexts: records, currentId, activeId, bookName, sourceMeta, showGuides }));
     } catch {}
     if(editorHistory&&historyReady&&!editorHistory.isApplying){
@@ -4828,10 +4907,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       sourceMeta = saved.sourceMeta || {};
     }
     if (!contexts.length) {
-      if (typeof INITIAL_ORDER !== "undefined" && INITIAL_ORDER.sheets?.length) {
-        contexts = JSON.parse(JSON.stringify(INITIAL_ORDER.sheets));
-        bookName = INITIAL_ORDER.fileName; sourceMeta = INITIAL_ORDER.meta || {}; currentId = contexts[0].id;
-      } else {
+      // Sellers start from the start screen (background → product images); the
+      // embedded sample work order is no longer loaded on a fresh visit.
+      {
       const old = JSON.parse(localStorage.getItem("pmax-copy-editor-v1") || "{}");
       const draft = makeDraft();
       C.ORDER.forEach(id => { if (old[id]) draft.states[id] = { ...draft.states[id], ...old[id], images: draft.states[id].images }; });
@@ -4919,7 +4997,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if(source.layoutLinked===false)return targets;
     for(const target of Object.values(ctx.states)){
       if(target===source||target.layoutLinked===false||C.imageName(target.images.vendor||"",true)!==ref)continue;
-      if(!ref&&(!source.brandName||target.brandName!==source.brandName))continue;
+      if(!ref&&source.brandName&&target.brandName!==source.brandName)continue;
       targets.push(target);
     }
     return targets;
@@ -5332,7 +5410,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       item.lock.innerHTML='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/>'+(linked?'<path d="M8 10V7a4 4 0 0 1 8 0v3"':'<path d="M8 10V7a4 4 0 0 1 7.6-1.7"')+' stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 14v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
     }
     item.theme.textContent = theme.label;
-    item.origin.textContent = context().imported && !s.supplied ? "本頁簽未指定" : s.manual ? "已編輯" : context().imported ? "工單內容" : "";
+    item.origin.textContent = context().vendorTab ? (s.manual ? "已編輯" : "") : context().imported && !s.supplied ? "本頁簽未指定" : s.manual ? "已編輯" : context().imported ? "工單內容" : "";
     item.interaction = PMAXCanvasProducts.mount({board:item.board,layout,state:s,items:productItems,selectedRole:item.selectedRole,
       onSelect:role=>{item.selectedRole=role;activate(id);if(role)scrollImageTools(role);else highlightImageTools(null);},
       onPreview:role=>previewProductChange(id,role,boardContext),
@@ -5388,11 +5466,13 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   function refreshSelection() { for (const [id, item] of cards) { item.card.classList.toggle("active", id === activeId); item.tag.hidden = id !== activeId; } }
   function activate(id) { if (id === activeId) return; activeId = id; refreshSelection(); drawEditor(); persist({record:false}); }
   function checkTextOverflow(id) {
-    if (id !== activeId) return;
-    const item = cards.get(id); if (!item) return;
+    if (id !== activeId || !cards.get(id)) return;
+    const ids = copyTargets().filter(target => cards.has(target));
     for (const key of ["title", "subtitle"]) {
-      const span = item.board.querySelector(`[data-copy="${key}"] span`), note = $("#overflow-" + key);
-      if (note && span) note.hidden = span.scrollWidth <= textFrame(layoutFor(id), layoutFor(id).text[key]).width + 1;
+      const note = $("#overflow-" + key); if (!note) continue;
+      const over = ids.filter(target => { const span = cards.get(target).board.querySelector(`[data-copy="${key}"] span`); return span && span.scrollWidth > textFrame(layoutFor(target), layoutFor(target).text[key]).width + 1; });
+      note.hidden = !over.length;
+      if (over.length) note.textContent = "文案超出畫布可用寬度" + (ids.length > 1 ? "（" + over.map(target => { const l = layoutFor(target); return l.width + "×" + l.height; }).join("、") + "）" : "") + "，請縮短文案後下載，避免裁切。";
     }
   }
   function markEdited(group="edit") { state().manual = true; state().supplied = true; persist({group,merge:/^(?:copy|color):/.test(group)}); }
@@ -5471,14 +5551,22 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     const top=Math.max(0,Math.min(Math.max(0,sidebar.scrollHeight-sidebar.clientHeight),sidebar.scrollTop+target.top-pane.top-14));
     sidebar.scrollTo({top,behavior});
   }
+  // Seller tabs share one set of copy across their five sizes (unless a
+  // canvas is unlocked); work-order tabs keep per-row copy.
+  function copyTargets(){
+    const ctx=context(),s=state();
+    if(!ctx.vendorTab||s.layoutLinked===false)return [activeId];
+    return visibleIds().filter(id=>id===activeId||ctx.states[id].layoutLinked!==false);
+  }
   function drawCopyFields() {
     const fields = $("#fields"); fields.replaceChildren();
+    if (copyTargets().length > 1) { const hint = document.createElement("p"); hint.className = "muted copy-link-hint"; hint.textContent = `本頁簽 ${copyTargets().length} 個尺寸一起更新；按畫布右上鎖頭可單獨修改。`; fields.append(hint); }
     for (const [key, label] of [["title", "主標"], ["subtitle", "副標"]]) {
       const s = state()[key], card = document.createElement("div"); card.className = "field-card";
       card.innerHTML = `<label class="field-label" for="field-${key}">${label}文字</label><input type="text" class="text-input" id="field-${key}" autocomplete="off"><div class="field-bottom"><span>字級依版型固定</span><label class="color-control">字色<input type="color" aria-label="${label}字色"></label></div><div class="overflow-note" id="overflow-${key}" hidden>文案超出畫布可用寬度，請縮短文案後下載，避免裁切。</div>`;
       const input = card.querySelector('input[type="text"]'), color = card.querySelector('input[type="color"]'); input.value = s.text.replace(/[\r\n]+/g," "); color.value = s.color;
-      input.addEventListener("input", () => { state()[key].text = input.value; markEdited("copy:"+activeId+":"+key); renderBoard(activeId); });
-      color.addEventListener("input", () => { state()[key].color = color.value; markEdited("color:"+activeId+":"+key); renderBoard(activeId); }); fields.append(card);
+      input.addEventListener("input", () => { const ids = copyTargets(); for (const id of ids) { state(id)[key].text = input.value; state(id).manual = true; } markEdited("copy:"+activeId+":"+key); for (const id of ids) renderBoard(id); checkTextOverflow(activeId); });
+      color.addEventListener("input", () => { const ids = copyTargets(); for (const id of ids) { state(id)[key].color = color.value; state(id).manual = true; } markEdited("color:"+activeId+":"+key); for (const id of ids) renderBoard(id); }); fields.append(card);
     }
     checkTextOverflow(activeId);
   }
@@ -5503,6 +5591,71 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     $("#vendorWhiteLogo").disabled=$("#vendorBlackLogo").disabled=$("#vendorWhiteBg").disabled;
     drawBrandLogo();
   }
+  function fillImageOptions(select,role){
+    select.append(new Option("未指定",""));
+    const ref=state().images[role];
+    if(ref&&!assets.some(a=>a.name===ref))select.append(new Option((C.matchImage(ref,assets).asset?"工單：":"待上傳：")+ref,ref));
+    assets.forEach(asset=>select.append(new Option(asset.name,asset.name)));
+    select.value=ref;
+  }
+  function assignImage(role,value){
+    if(role.startsWith("product")){
+      const selected=C.matchImage(value,assets).asset;
+      if(selected)PMAXProducts.replace(context().states,state(),role,selected,LAYOUTS,assets);
+      else PMAXProducts.remove(context().states,state(),role,LAYOUTS,assets);
+      persist({group:"image-select:"+activeId+":"+role});for(const id of cards.keys())renderBoard(id);
+    }else{
+      const source=state();
+      if(role==="vendor"){
+        const rule=C.resolveOrderLogo(source.theme,value);source.images.vendor=rule.vendor;source.vendorLink=rule.vendorLink;source.brandLogoValue=rule.brandLogoValue;source.logoRuleVersion=rule.logoRuleVersion;source.logoPlatformOnly=rule.platformOnly;source.vendorManual=true;delete source.vendorAuto;
+        if(rule.platformOnly||source.theme!=="day")source.logo=rule.logo;
+      }else source.images[role]=value;
+      markEdited("image-select:"+role);renderBoard(activeId);drawAssetControls();
+    }
+    drawImageFields();updateStatus();
+  }
+  // Left 「商品圖片」: upload into the empty slots and swap per slot; the right
+  // panel keeps the detailed tools.
+  function drawProductSlots(){
+    const host=$("#productSlots");host.replaceChildren();
+    const has=visibleIds().length>0;$("#productDrop").setAttribute("aria-disabled",String(!has));if(!has)return;
+    const s=state(),layout=layoutFor(activeId);
+    for(const role of ["product1","product2","product3"]){
+      if(!PMAXProducts.frameFor(layout,role))continue;
+      const row=document.createElement("div");row.className="product-slot";
+      const label=document.createElement("label");label.textContent=roleLabels[role];label.htmlFor="slot-"+role+"-picker";
+      const line=document.createElement("div");line.className="product-slot-row";
+      const wrap=document.createElement("div");wrap.className="select-wrap";
+      const select=document.createElement("select");select.id="slot-"+role;fillImageOptions(select,role);
+      select.addEventListener("change",()=>assignImage(role,select.value));
+      wrap.append(select,imagePicker(select,roleLabels[role]));
+      const edit=document.createElement("button");edit.type="button";edit.className="secondary";edit.textContent="細部編輯";edit.disabled=!roleMatch(s,role).asset;
+      edit.title="在右側調整這張商品圖：編輯、陰影、旋轉、縮放";
+      edit.addEventListener("click",()=>{const item=cards.get(activeId);if(item)item.selectedRole=role;scrollImageTools(role);});
+      line.append(wrap,edit);row.append(label,line);host.append(row);
+    }
+  }
+  function uploadProductImages(files){
+    const images=Array.from(files||[]).filter(file=>/\.(png|jpe?g|webp|gif|svg|psd)$/i.test(file.name));
+    if(!images.length){if(files?.length){errorMessage="商品圖請上傳 PNG、JPG、WEBP、GIF、SVG 或 PSD 圖檔。";updateStatus();}return;}
+    if(!visibleIds().length)return;
+    const ctx=context(),stateId=activeId,drop=$("#productDrop");drop.classList.add("busy");
+    importQueue=importQueue.then(async()=>{
+      const added=[];
+      for(let i=0;i<images.length;i++){drop.textContent=`正在處理圖片 ${i+1}／${images.length}…`;try{added.push(await registerImage(images[i]));}catch(error){uploadWarnings.push(error.message);}}
+      const source=ctx.states[stateId];
+      if(source){
+        const layout=LAYOUTS[source.layoutId||String(stateId).split("__")[0]];
+        const empty=["product1","product2","product3"].filter(role=>PMAXProducts.frameFor(layout,role)&&!C.matchImage(source.images[role],assets).asset);
+        added.forEach((asset,i)=>{if(empty[i])PMAXProducts.replace(ctx.states,source,empty[i],asset,LAYOUTS,assets);});
+      }
+      autoMatchBrandLogos();errorMessage="";
+      persist({group:"product-upload:"+stateId,label:"上傳商品圖"});
+      if(context()===ctx){for(const id of cards.keys())renderBoard(id);drawEditor();}
+      updateStatus();
+    }).catch(error=>{errorMessage="商品圖上傳未完成："+error.message;updateStatus();})
+      .finally(()=>{drop.classList.remove("busy");drop.textContent="＋ 點擊或拖曳上傳商品圖（可多選）";});
+  }
   function drawImageFields() {
     const parent = $("#imageFields"); closeImagePicker(); parent.replaceChildren();
     $("#imagePanelCaption").textContent=(state().outputFile||$("#activeSize").textContent)+" · "+(state().layoutLinked===false?"獨立編輯":"跨版位連動");
@@ -5512,26 +5665,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       const label = document.createElement("label"); label.htmlFor = "image-" + role + "-picker"; label.textContent = roleLabels[role];
       const wrap = document.createElement("div"); wrap.className = "select-wrap";
       const select = document.createElement("select"); select.id = "image-" + role;
-      select.append(new Option("未指定", ""));
-      const ref = state().images[role];
-      if (ref && !assets.some(a => a.name === ref)) select.append(new Option((C.matchImage(ref, assets).asset ? "工單：" : "待上傳：") + ref, ref));
-      assets.forEach(asset => select.append(new Option(asset.name, asset.name)));
-      select.value = ref; select.addEventListener("change", () => {
-        if(role.startsWith("product")){
-          const selected=C.matchImage(select.value,assets).asset;
-          if(selected)PMAXProducts.replace(context().states,state(),role,selected,LAYOUTS,assets);
-          else PMAXProducts.remove(context().states,state(),role,LAYOUTS,assets);
-          persist({group:"image-select:"+activeId+":"+role});for(const id of cards.keys())renderBoard(id);
-        }else{
-          const source=state();
-          if(role==="vendor"){
-            const rule=C.resolveOrderLogo(source.theme,select.value);source.images.vendor=rule.vendor;source.vendorLink=rule.vendorLink;source.brandLogoValue=rule.brandLogoValue;source.logoRuleVersion=rule.logoRuleVersion;source.logoPlatformOnly=rule.platformOnly;source.vendorManual=true;delete source.vendorAuto;
-            if(rule.platformOnly||source.theme!=="day")source.logo=rule.logo;
-          }else source.images[role]=select.value;
-          markEdited("image-select:"+role);renderBoard(activeId);drawAssetControls();
-        }
-        drawImageFields();updateStatus();
-      });
+      fillImageOptions(select, role); const ref = state().images[role];
+      select.addEventListener("change", () => assignImage(role, select.value));
       wrap.append(select, imagePicker(select, roleLabels[role])); row.append(label, wrap); parent.append(row);
       if (role.startsWith("product")) {
         const targetState=state(), targetId=activeId, targetContext=currentId, asset=C.matchImage(ref,assets).asset;
@@ -5570,6 +5705,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       }
     }
     highlightImageTools(cards.get(activeId)?.selectedRole||null);
+    drawProductSlots();
   }
   function drawEditor() {
     const hasCanvas = visibleIds().length > 0;
@@ -5577,7 +5713,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     $("#activeBrand").textContent = hasCanvas ? state().brandName || "" : "";
     if (!hasCanvas) {
       $("#activeSize").textContent = "本頁沒有尺寸需求";$("#imagePanelCaption").textContent="本頁沒有尺寸需求";
-      ["#backgroundPicker", "#fields", "#imageFields", "#logoSelect"].forEach(selector => $(selector).replaceChildren());
+      ["#backgroundPicker", "#fields", "#imageFields", "#logoSelect", "#productSlots"].forEach(selector => $(selector).replaceChildren());
       $("#logoPreview").removeAttribute("src"); $("#logoRule").textContent = ""; drawBrandLogo(); return;
     }
     const l = layoutFor(activeId); $("#activeSize").textContent = `${l.width} × ${l.height} px`; drawAssetControls(); drawCopyFields(); drawImageFields();
@@ -5589,34 +5725,48 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   function drawSheetSelect() {
     const select = $("#sheetSelect"); select.replaceChildren();
     const imported = contexts.some(ctx => ctx.imported); select.disabled = !imported;
-    contexts.forEach(ctx => select.append(new Option(imported ? sheetLabel(ctx) : "尚未匯入工單", ctx.id)));
+    contexts.forEach(ctx => select.append(new Option(imported ? sheetLabel(ctx) : "尚未建立頁簽", ctx.id)));
     select.value = currentId;
-    select.title=imported?`全部頁簽（${contexts.length}）`:"尚未匯入工單";
+    select.title=imported?`全部頁簽（${contexts.length}）`:"尚未建立頁簽";
     drawSheetTabs(imported);
     updateSheetNavigation();
     const sizeCount = new Set(visibleIds().map(id => state(id).layoutId || id)).size;
-    $("#sheetCaption").textContent = `${sheetLabel(context())} · ${visibleIds().length} 筆需求，${sizeCount} 種尺寸`;
+    $("#previewTitle").textContent = context().vendorTab ? "畫布" : "工單版型";
+    $("#sheetCaption").textContent = context().vendorTab ? `${sheetLabel(context())} · ${sizeCount} 種尺寸，商品與文案跨尺寸連動` : `${sheetLabel(context())} · ${visibleIds().length} 筆需求，${sizeCount} 種尺寸`;
   }
   function drawSheetTabs(imported=contexts.some(ctx=>ctx.imported)){
     const strip=$("#sheetTabs");
     if(!imported){
-      const empty=document.createElement("span");empty.className="sheet-tabs-empty";empty.textContent="尚未匯入工單";
-      strip.replaceChildren(empty);updateSheetTabFade();return;
+      const empty=document.createElement("span");empty.className="sheet-tabs-empty";empty.textContent="尚未建立頁簽，按右側 ＋ 新增";
+      strip.replaceChildren(empty);strip.dataset.signature="";updateSheetTabFade();return;
     }
     // Rebuild only when the tab list itself changed, so switching keeps the
     // strip's scroll position and the focused tab.
-    let tabs=[...strip.querySelectorAll(".sheet-tab")];
-    const same=tabs.length===contexts.length&&tabs.every((tab,i)=>tab.dataset.sheetId===contexts[i].id&&tab.textContent===sheetLabel(contexts[i]));
-    if(!same){
-      tabs=contexts.map(ctx=>{
-        const tab=document.createElement("button"),label=sheetLabel(ctx);
-        tab.type="button";tab.className="sheet-tab";tab.setAttribute("role","tab");tab.dataset.sheetId=ctx.id;tab.textContent=label;tab.title=label;
-        return tab;
-      });
-      strip.replaceChildren(...tabs);
+    const signature=contexts.map(ctx=>[ctx.id,sheetLabel(ctx),ctx.vendorTab?1:0].join("\u0001")).join("\u0002");
+    if(strip.dataset.signature!==signature){
+      strip.replaceChildren(...contexts.map(ctx=>{
+        const wrap=document.createElement("span"),tab=document.createElement("button"),label=sheetLabel(ctx);
+        wrap.className="sheet-tab-wrap"+(ctx.vendorTab?" closable":"");
+        tab.type="button";tab.className="sheet-tab";tab.setAttribute("role","tab");tab.dataset.sheetId=ctx.id;tab.textContent=label;tab.title=label;wrap.append(tab);
+        if(ctx.vendorTab){
+          const close=document.createElement("button");close.type="button";close.className="sheet-tab-close";close.tabIndex=-1;close.dataset.closeId=ctx.id;close.textContent="×";
+          close.setAttribute("aria-label","刪除頁簽「"+label+"」");close.title="刪除頁簽（可按上一步復原）";wrap.append(close);
+        }
+        return wrap;
+      }));
+      strip.dataset.signature=signature;
     }
-    tabs.forEach(tab=>{const selected=tab.dataset.sheetId===currentId;tab.setAttribute("aria-selected",String(selected));tab.tabIndex=selected?0:-1;});
+    strip.querySelectorAll(".sheet-tab").forEach(tab=>{const selected=tab.dataset.sheetId===currentId;tab.setAttribute("aria-selected",String(selected));tab.tabIndex=selected?0:-1;tab.parentElement.classList.toggle("active",selected);});
     requestAnimationFrame(()=>{revealActiveSheetTab();updateSheetTabFade();});
+  }
+  function deleteTab(id){
+    const index=contexts.findIndex(ctx=>ctx.id===id);if(index<0||!contexts[index].vendorTab)return;
+    for(const item of cards.values())item.interaction?.flush?.();
+    const removed=contexts.splice(index,1)[0];
+    if(!contexts.length){contexts=[makeDraft()];bookName="";}
+    const next=contexts[Math.min(index,contexts.length-1)];errorMessage="";
+    showContext(next.id,{group:"delete-tab",label:"刪除頁簽："+removed.name});
+    if(!contexts.some(ctx=>ctx.imported))openStart({closable:false});
   }
   function revealActiveSheetTab(){
     const strip=$("#sheetTabs"),tab=strip?.querySelector('.sheet-tab[aria-selected="true"]');if(!tab)return;
@@ -5653,7 +5803,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     drawPlacementNotice();
     if (errorMessage) { status.textContent = errorMessage; return; }
     const summary = document.createElement("strong");
-    summary.textContent = ctx.imported ? `「${ctx.name}」已載入 ${visibleIds().length} 筆尺寸需求` : "可選取工單與多張圖片，或拖曳到上方虛線區。";
+    summary.textContent = ctx.vendorTab ? `「${ctx.name}」共 ${visibleIds().length} 個尺寸` : ctx.imported ? `「${ctx.name}」已載入 ${visibleIds().length} 筆尺寸需求` : "可匯入工單（連同圖片），或按上方 ＋ 建立頁簽。";
     status.append(summary);
     if (ctx.imported && ctx.detected?.length) { const detail = document.createElement("div"); detail.textContent = `${ctx.mode} · 已辨識：${ctx.detected.map(k => C.LABELS[k] || k).join("、")}`; status.append(detail); }
     const autoBrands = new Map();
@@ -5691,7 +5841,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     else{
       const links=visibleIds().some(id=>state(id).productNeedsFilenames);
       const title=document.createElement("b");title.textContent=`這個頁簽還有 ${slots.length} 個商品格沒有圖片；已上傳的圖片中有 ${unused} 張還沒放上任何畫布`;
-      const body=document.createElement("p");body.textContent=(links?"工單的「3個主打的曝光品」是賣場連結、不是圖片檔名，所以圖片無法自動配對。":"工單填的商品檔名和已上傳的圖片對不上。")+"請在右側「圖片對應」選圖（附縮圖），或在工單填入圖片檔名、用逗號分隔後重新匯入。";
+      const body=document.createElement("p");body.textContent=ctx.vendorTab?"可在左側「商品圖片」點縮圖指定，或再上傳圖片，會自動放進空的商品格。":(links?"工單的「3個主打的曝光品」是賣場連結、不是圖片檔名，所以圖片無法自動配對。":"工單填的商品檔名和已上傳的圖片對不上。")+"請在右側「圖片對應」選圖（附縮圖），或在工單填入圖片檔名、用逗號分隔後重新匯入。";
       const text=document.createElement("div");text.append(title,body);
       const go=document.createElement("button");go.type="button";go.className="primary";go.textContent="去選圖";go.addEventListener("click",goToEmptySlot);
       notice.replaceChildren(text,go);notice.hidden=false;
@@ -5702,7 +5852,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     const slot=emptyProductSlots()[0];if(!slot)return;
     for(const item of cards.values())item.interaction?.flush?.();
     activate(slot.id);cards.get(slot.id)?.card.scrollIntoView({block:"nearest"});scrollImageTools(slot.role,{behavior:"auto"});
-    setTimeout(()=>{const button=document.getElementById(`image-${slot.role}-picker`);if(button){button.focus();button.click();}},150);
+    setTimeout(()=>{const button=document.getElementById(`${context().vendorTab?"slot":"image"}-${slot.role}-picker`);if(button){button.scrollIntoView({block:"nearest"});button.focus();button.click();}},150);
   }
   function drawMapping() {
     const ctx = context(), details = $("#mappingDetails"), grid = $("#mappingGrid"); grid.replaceChildren(); details.hidden = !ctx.parsed || ctx.parsed.strictMS;
@@ -5775,8 +5925,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       autoMatchBrandLogos();
       showGuides=false;
       showContext(currentId,{group:"upload"});
+      if(workbooks.length&&contexts.some(ctx=>ctx.imported))closeStart();
     } catch (e) { errorMessage = "匯入未完成：" + (e.message || "無法讀取這份檔案。"); renderAll(); drawEditor(); updateStatus(); }
-    finally { button.disabled = false; button.textContent = "選擇工單與圖片"; }
+    finally { button.disabled = false; button.textContent = "上傳工單"; }
   }
   function queueFiles(files) { const batch = Array.from(files); importQueue = importQueue.then(() => handleFiles(batch)).catch(e => { errorMessage = e.message; updateStatus(); }); }
   $("#uploadBtn").addEventListener("click", () => $("#fileInput").click());
@@ -5805,9 +5956,13 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   $("#sheetSelect").addEventListener("change", event => selectSheet(event.target.value));
   $("#prevSheetBtn").addEventListener("click",()=>changeSheetBy(-1));$("#nextSheetBtn").addEventListener("click",()=>changeSheetBy(1));
   const sheetTabs=$("#sheetTabs");
-  sheetTabs.addEventListener("click",event=>{const tab=event.target.closest(".sheet-tab");if(tab)selectSheet(tab.dataset.sheetId);});
+  sheetTabs.addEventListener("click",event=>{
+    const close=event.target.closest(".sheet-tab-close");if(close){event.stopPropagation();deleteTab(close.dataset.closeId);return;}
+    const tab=event.target.closest(".sheet-tab");if(tab)selectSheet(tab.dataset.sheetId);
+  });
   sheetTabs.addEventListener("keydown",event=>{
     const tab=event.target.closest(".sheet-tab");if(!tab)return;
+    if(event.key==="Delete"&&contexts.find(ctx=>ctx.id===tab.dataset.sheetId)?.vendorTab){event.preventDefault();deleteTab(tab.dataset.sheetId);sheetTabs.querySelector('.sheet-tab[aria-selected="true"]')?.focus();return;}
     const tabs=[...sheetTabs.querySelectorAll(".sheet-tab")],i=tabs.indexOf(tab),target=tabs[{ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:tabs.length-1}[event.key]];
     if(!target)return;
     event.preventDefault();selectSheet(target.dataset.sheetId);sheetTabs.querySelector('.sheet-tab[aria-selected="true"]')?.focus();
@@ -5859,7 +6014,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     persist({group:"shadow-mask"});for(const id of cards.keys())renderBoard(id);
   });
   $("#guideToggle").addEventListener("change", event => { showGuides = event.target.checked; for (const item of cards.values()) item.board.classList.toggle("hide-guides", !showGuides); persist(); });
-  $("#resetBtn").addEventListener("click", () => { if (!visibleIds().length) return; const ctx = context(); const d = ctx.originalCopy?.[activeId] || C.defaultState(layoutFor(activeId), ctx.imported); state().title = { ...d.title }; state().subtitle = { ...d.subtitle }; markEdited(); drawCopyFields(); renderBoard(activeId); });
+  $("#resetBtn").addEventListener("click", () => { if (!visibleIds().length) return; const ctx = context(), ids = copyTargets(); for (const id of ids) { const d = ctx.originalCopy?.[id] || C.defaultState(layoutFor(id), ctx.imported); state(id).title = { ...d.title }; state(id).subtitle = { ...d.subtitle }; } markEdited(); drawCopyFields(); for (const id of ids) renderBoard(id); });
   $("#applyMapping").addEventListener("click", () => {
     const ctx = context(); if (!ctx.parsed) return;
     const map = {}; $("#columnMappings").querySelectorAll("select").forEach(select => { if (select.value !== "") map[select.dataset.field] = Number(select.value); });
@@ -5925,6 +6080,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     errorMessage="";uploadWarnings=[];
     if(!contexts.some(c=>c.id===currentId))currentId=contexts[0].id;
     showContext(currentId,{record:false});
+    if(contexts.some(c=>c.imported))closeStart();
   }
   function queueSnapshot(files){
     const file=Array.from(files||[])[0];if(!file)return;
@@ -5950,7 +6106,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   $("#undoBtn").addEventListener("click",()=>historyStep(false));$("#redoBtn").addEventListener("click",()=>historyStep(true));
   document.addEventListener("keydown",event=>{
     if(event.isComposing||event.altKey||!(event.ctrlKey||event.metaKey))return;
-    if(document.querySelector('dialog[open],.bnik-pixel-modal.open,#bnik-shadow-modal.show,#pmax-tutorial-root:not([hidden])'))return;
+    if(document.querySelector('dialog[open],.bnik-pixel-modal.open,#bnik-shadow-modal.show,#pmax-tutorial-root:not([hidden]),#startScreen:not([hidden])'))return;
     const key=event.key.toLowerCase(),redo=(key==="z"&&event.shiftKey)||key==="y";
     if(key!=="z"&&key!=="y")return;
     event.preventDefault();if(event.repeat)return;historyStep(redo);
@@ -5962,13 +6118,116 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   snapshotDrop.addEventListener("dragover",event=>{event.preventDefault();event.stopPropagation();if(event.dataTransfer)event.dataTransfer.dropEffect="copy";});
   snapshotDrop.addEventListener("dragleave",event=>{event.stopPropagation();if(--snapshotDepth<=0){snapshotDepth=0;snapshotDrop.classList.remove("drag-over");}});
   snapshotDrop.addEventListener("drop",event=>{event.preventDefault();event.stopPropagation();snapshotDepth=0;snapshotDrop.classList.remove("drag-over");queueSnapshot(event.dataTransfer.files);});
+  // ── Start screen: 1) pick a background 2) upload product images → a new
+  // seller tab with all five sizes. Opened on a fresh visit and by ＋.
+  const startScreen=$("#startScreen");let startTheme=null,startFiles=[],startBusy=false,startClosable=false;
+  const startBackground=theme=>assetPath(`${theme.prefix}PMAX1200x628背景圖.png`);
+  function vendorTabName(theme){const used=new Set(contexts.map(ctx=>ctx.name));if(!used.has(theme.label))return theme.label;let n=2;while(used.has(theme.label+" "+n))n++;return theme.label+" "+n;}
+  function createVendorContext(theme){
+    const name=vendorTabName(theme),states={};
+    for(const id of C.ORDER){const layout=LAYOUTS[id];states[id]={...C.defaultState(layout),theme:theme.id,logo:theme.defaultLogo,layoutId:id,outputFile:`${name}_${layout.width}x${layout.height}`,supplied:true};}
+    return {id:"tab-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7),name,originalName:name,visibility:"visible",imported:true,vendorTab:true,states,visibleIds:[...C.ORDER],sizeCount:C.ORDER.length,originalCopy:copyBaseline(states),warnings:[],readerWarnings:[],detected:[],mode:"廠商自訂",matched:true};
+  }
+  function setStartStep(step){
+    startScreen.querySelectorAll(".start-pane").forEach(pane=>pane.hidden=pane.dataset.pane!==String(step));
+    startScreen.querySelectorAll(".start-steps li").forEach(li=>{const n=Number(li.dataset.step);if(n===step)li.setAttribute("aria-current","step");else li.removeAttribute("aria-current");li.classList.toggle("done",n<step);});
+    if(step===1)startScreen.querySelector(".start-theme")?.focus();else{drawStartChosen();drawStartFiles();$("#startDrop").focus();}
+  }
+  function drawStartThemes(){
+    const host=$("#startThemes"),notes={all:"蝦皮購物 LOGO",mall:"蝦皮商城 LOGO",day:"可選蝦皮直營、3C 家電或當日到貨 LOGO"};host.replaceChildren();
+    for(const theme of C.THEMES){
+      const button=document.createElement("button");button.type="button";button.className="start-theme";button.dataset.theme=theme.id;
+      const img=document.createElement("img");img.src=startBackground(theme);img.alt="";
+      const name=document.createElement("b");name.textContent=theme.label;const note=document.createElement("span");note.textContent=notes[theme.id]||"";
+      button.append(img,name,note);button.addEventListener("click",()=>{startTheme=theme;setStartStep(2);});host.append(button);
+    }
+  }
+  function drawStartChosen(){
+    const host=$("#startChosen");host.replaceChildren();if(!startTheme)return;
+    const img=document.createElement("img");img.src=startBackground(startTheme);img.alt="";
+    const text=document.createElement("span");text.textContent="背景："+startTheme.label;
+    const change=document.createElement("button");change.type="button";change.className="link-button";change.textContent="換背景";change.addEventListener("click",()=>setStartStep(1));
+    host.append(img,text,change);
+  }
+  function drawStartFiles(){
+    const list=$("#startFiles");list.replaceChildren();
+    startFiles.forEach((entry,i)=>{
+      const li=document.createElement("li"),thumb=document.createElement("span");thumb.className="thumb";
+      if(entry.url){const img=document.createElement("img");img.src=entry.url;img.alt="";thumb.append(img);}else thumb.textContent=entry.file.name.split(".").pop().toUpperCase();
+      const name=document.createElement("span");name.className="name";name.textContent=entry.file.name;name.title=entry.file.name;li.append(thumb,name);
+      if(i<3){const slot=document.createElement("span");slot.className="slot";slot.textContent="商品圖 "+(i+1);li.append(slot);}
+      const remove=document.createElement("button");remove.type="button";remove.className="remove";remove.textContent="×";remove.setAttribute("aria-label","移除 "+entry.file.name);
+      remove.addEventListener("click",()=>{if(entry.url)URL.revokeObjectURL(entry.url);startFiles.splice(startFiles.indexOf(entry),1);drawStartFiles();$("#startDrop").focus();});
+      li.append(remove);list.append(li);
+    });
+    $("#startDone").textContent=startFiles.length?`進入畫布（${startFiles.length} 張圖片）`:"先進畫布，之後再上傳圖片";
+  }
+  function addStartFiles(files){
+    const all=Array.from(files||[]),images=all.filter(file=>/\.(png|jpe?g|webp|gif|svg|psd)$/i.test(file.name));
+    for(const file of images)if(!startFiles.some(entry=>entry.file.name===file.name&&entry.file.size===file.size))startFiles.push({file,url:/\.psd$/i.test(file.name)?"":URL.createObjectURL(file)});
+    $("#startProgress").textContent=all.length>images.length?`有 ${all.length-images.length} 個檔案不是圖片，已略過。`:"";
+    drawStartFiles();
+  }
+  function clearStartFiles(){for(const entry of startFiles)if(entry.url)URL.revokeObjectURL(entry.url);startFiles=[];}
+  function openStart({closable=true}={}){
+    if(startBusy)return;
+    closeImagePicker();closeBrandMenu();
+    startClosable=closable;startTheme=null;clearStartFiles();$("#startProgress").textContent="";$("#startClose").hidden=!closable;
+    drawStartThemes();startScreen.hidden=false;$(".topbar").inert=true;$(".workspace").inert=true;
+    setStartStep(1);
+  }
+  function closeStart(){
+    if(startScreen.hidden)return;
+    startScreen.hidden=true;clearStartFiles();$(".topbar").inert=false;
+    $(".workspace").inert=exporting||document.body.classList.contains("history-busy");
+    if(!contexts.some(ctx=>ctx.imported))$("#addTabBtn").focus();
+  }
+  async function finishStart(){
+    if(startBusy||!startTheme)return;
+    startBusy=true;const theme=startTheme,files=startFiles.map(entry=>entry.file),done=$("#startDone"),back=$("#startBack");done.disabled=back.disabled=true;
+    const run=importQueue.then(async()=>{
+      await editorHistory?.initialize?.().catch(()=>{});
+      const added=[];
+      for(let i=0;i<files.length;i++){$("#startProgress").textContent=`正在處理圖片 ${i+1}／${files.length}…`;try{added.push(await registerImage(files[i]));}catch(error){uploadWarnings.push(error.message);}}
+      for(const item of cards.values())item.interaction?.flush?.();
+      const ctx=createVendorContext(theme);
+      added.slice(0,3).forEach((asset,i)=>{for(const s of Object.values(ctx.states))s.images["product"+(i+1)]=asset.name;});
+      contexts=contexts.filter(item=>item.imported);contexts.push(ctx);currentId=ctx.id;activeId=ctx.visibleIds[0];errorMessage="";
+      sourceMeta={...sourceMeta,filterPolicy:"visible-only-v1"};showGuides=false;
+      startBusy=false;closeStart();
+      showContext(ctx.id,{group:"vendor-tab",label:"新增頁簽："+ctx.name});
+    });
+    importQueue=run.catch(()=>{});
+    try{await run;}catch(error){$("#startProgress").textContent="建立頁簽未完成："+error.message;}
+    finally{startBusy=false;done.disabled=back.disabled=false;}
+  }
+  $("#addTabBtn").addEventListener("click",()=>openStart({closable:true}));
+  $("#startClose").addEventListener("click",()=>{if(startClosable&&!startBusy)closeStart();});
+  $("#startBack").addEventListener("click",()=>setStartStep(1));
+  $("#startDone").addEventListener("click",finishStart);
+  startScreen.addEventListener("keydown",event=>{if(event.key==="Escape"&&startClosable&&!startBusy){event.preventDefault();closeStart();}});
+  function wireDrop(zone,input,onFiles){
+    const open=()=>{if(zone.getAttribute("aria-disabled")!=="true"&&!zone.classList.contains("busy"))input.click();};
+    zone.addEventListener("click",open);
+    zone.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();open();}});
+    input.addEventListener("change",event=>{const files=Array.from(event.target.files||[]);event.target.value="";if(files.length)onFiles(files);});
+    zone.addEventListener("dragover",event=>{event.preventDefault();event.stopPropagation();if(zone.getAttribute("aria-disabled")!=="true")zone.classList.add("drag-over");});
+    zone.addEventListener("dragleave",()=>zone.classList.remove("drag-over"));
+    zone.addEventListener("drop",event=>{event.preventDefault();event.stopPropagation();zone.classList.remove("drag-over");if(zone.getAttribute("aria-disabled")==="true"||zone.classList.contains("busy"))return;onFiles(Array.from(event.dataTransfer?.files||[]));});
+  }
+  wireDrop($("#startDrop"),$("#startFileInput"),addStartFiles);
+  wireDrop($("#productDrop"),$("#productUploadInput"),uploadProductImages);
+  $("#startImportOrder").addEventListener("click",()=>$("#startOrderInput").click());
+  $("#startOrderInput").addEventListener("change",event=>{const files=Array.from(event.target.files||[]);event.target.value="";if(files.length)queueFiles(files);});
+  $("#startImportSnapshot").addEventListener("click",()=>$("#startSnapshotInput").click());
+  $("#startSnapshotInput").addEventListener("change",event=>{const files=event.target.files;if(files?.length)queueSnapshot(files);event.target.value="";});
   new ResizeObserver(resizeBoards).observe(list);
   window.addEventListener("resize", resizeBoards);
   showContext(currentId,{record:false});
   document.body.classList.add("restoring-local");
   editorHistory=PMAXEditorHistory.create({
     capture:()=>PMAXSnapshot.create(workspaceProject(),assets),apply:applyWorkspaceSnapshot,limit:30,delay:300,
-    onChange:({canUndo,canRedo,busy})=>{$("#undoBtn").disabled=!canUndo||busy;$("#redoBtn").disabled=!canRedo||busy;document.body.classList.toggle("history-busy",busy);$(".workspace").inert=busy||exporting;},
+    onChange:({canUndo,canRedo,busy})=>{$("#undoBtn").disabled=!canUndo||busy;$("#redoBtn").disabled=!canRedo||busy;document.body.classList.toggle("history-busy",busy);$(".workspace").inert=busy||exporting||!document.getElementById("startScreen").hidden;},
     onStatus:status=>{const node=$("#localSaveStatus");node.textContent=status.message;node.classList.toggle("error",status.state==="error");}
   });
   editorHistory.initialize().then(()=>{historyReady=true;}).catch(error=>{$("#localSaveStatus").textContent="本機暫存無法使用："+error.message;}).finally(()=>{document.body.classList.remove("restoring-local");});
@@ -5983,19 +6242,19 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     const section=selector=>()=>$(selector)?.closest(".section")||null;
     const productRow=()=>$('#imageFields [data-image-role="product1"]');
     const steps=[
-      {title:"開始製作 PMAX 圖片",body:"從匯入工單、調整版位到下載 ZIP，一步步認識工具。跟著亮起的區域與動畫示範操作；教學不會修改目前的工單、圖片與文案。",demo:"welcome"},
-      {title:"匯入工單與素材",body:"可一次拖入工單與多張圖片，也支援 PSD。商品依工單曝光品檔名配對，忽略副檔名與 -Photoroom。背景、平台 LOGO 與字體請保留在 HTML 同層的 img、fonts 資料夾。",target:target("#dropZone"),demo:"upload"},
-      {title:"切換工單頁簽",body:"頁簽列在畫面上方中間，比照試算表：點選頁簽、左右按鈕或鍵盤方向鍵即可切換，目前頁簽會反白標示。頁簽多時可用滑鼠滾輪左右捲動，或從最右側「全部頁簽」清單挑選。只讀入可見頁簽，名稱與試算表頁簽完全相同，隱藏頁簽不會載入。",target:target(".sheet-switcher"),demo:"sheets"},
-      {title:"選擇要編輯的畫布",body:"本頁簽的需求版位會依序呈現，點選畫布即可切換編輯項目；左側可更換背景。預覽以 1200×628：80%、600×400：100%、其餘：90% 顯示，空間不足時自動縮小，下載仍保留原尺寸。",target:activeCanvas,demo:"canvas"},
+      {title:"開始製作 PMAX 圖片",body:"從選擇背景、放上商品圖與 LOGO、編輯文案到下載 ZIP，一步步認識工具。跟著亮起的區域與動畫示範操作；教學不會修改目前的頁簽、圖片與文案。",demo:"welcome"},
+      {title:"上傳商品圖片",body:"左側第 1 區「商品圖片」可點擊或拖曳上傳（可多選，也支援 PSD），會依序放進空的商品格，本頁簽各尺寸一起更新；點縮圖可換成其他圖片，「細部編輯」在右側。有工單時，可從左下「上傳工單」匯入，依曝光品檔名配對。",target:target("#productSection"),demo:"upload"},
+      {title:"新增與切換頁簽",body:"頁簽列在畫面上方中間，比照試算表：點選頁簽、左右按鈕或鍵盤方向鍵即可切換。按橘色「＋」會再選一款背景、上傳商品圖，建立新的頁簽（5 種尺寸）；目前頁簽右側的 × 可刪除，按上一步可復原。頁簽多時可用滑鼠滾輪左右捲動，或從最右側「全部頁簽」清單挑選。匯入工單時會改用工單的可見頁簽，名稱與試算表相同。",target:target(".sheet-switcher"),demo:"sheets"},
+      {title:"選擇要編輯的畫布",body:"本頁簽的各尺寸畫布會依序呈現，點選畫布即可切換編輯項目；左側下方可更換背景。預覽以 1200×628：80%、600×400：100%、其餘：90% 顯示，空間不足時自動縮小，下載仍保留原尺寸。",target:activeCanvas,demo:"canvas"},
       {title:"平台 LOGO 一次換整頁",body:"切換平台 LOGO，會同步更新目前頁簽的所有適用版位，包含獨立編輯版位。B2C 可選蝦皮直營、蝦皮直營 3C 家電或當日到貨；C2C、Mall 維持各自的平台 LOGO。",target:target("#logoSelect"),demo:"logo"},
-      {title:"整理品牌 LOGO",body:"平台 LOGO 下方的「品牌 LOGO」區可點擊或拖曳上傳 1 張 LOGO，會先裁去多餘邊界。按「編輯」可裁切（連動上下或左右範圍）、加圓邊和底色；按「移除」刪除。也可加白底、變白或變黑，變色只針對 LOGO 本體。同品牌的連動版位會一起更新。",target:target("#brandLogoSection"),demo:"brand"},
-      {title:"編輯主標與副標",body:"在左側單行欄位輸入文案、調整字色，畫布會立即更新。字級依版型固定；工單中的法務小字不會帶入主標或副標。",target:target("#fields"),demo:"text"},
+      {title:"整理品牌 LOGO",body:"左側第 2 區「品牌 LOGO」可點擊或拖曳上傳 1 張 LOGO，會先裁去多餘邊界。按「編輯」可裁切（連動上下或左右範圍）、加圓邊和底色；按「移除」刪除。也可加白底、變白或變黑，變色只針對 LOGO 本體。同品牌的連動版位會一起更新。",target:target("#brandLogoSection"),demo:"brand"},
+      {title:"編輯主標與副標",body:"在左側第 3 區「文案編輯」輸入文案、調整字色，畫布會立即更新；自建頁簽的 5 種尺寸文案一起連動，按畫布右上鎖頭可單獨修改。字級依版型固定；文案較長時，商品會自動讓開。",target:target("#copySection"),demo:"text"},
       {title:"更換、編輯與刪除商品圖",body:"點選畫布商品，右側會捲到對應的商品工具。可更換圖片、編輯圖片與陰影，最後方可刪除；更換圖片會保留原本的位置與縮放。尚未上傳商品時，可先看動畫示範。",target:productRow,openImages:true,demo:"products"},
       {title:"拖曳、縮放與旋轉",body:"拖曳商品可移動，四個角點與滾輪可縮放，上方控制點可旋轉；拖到另一商品格可交換。版位右上鎖頭可切換同頁簽、同品牌商品跨版位連動或獨立編輯。",target:activeCanvas,demo:"transform"},
       {title:"情境圖與人物圖",body:"情境圖會使用 img／情境圖.PNG，把商品遮入 #006600 綠色範圍，依左、中、右位置旋轉並加影子。人物圖會置中、移到其他商品前方，且不加影子。上傳商品後即可勾選。",target:()=>productRow()?.querySelector(".product-mode-options")||productRow(),openImages:true,demo:"modes"},
       {title:"讓陰影留在白色底台",body:"勾選「陰影限制在白色底台」後，會辨識白／灰色底台與地面，限制陰影範圍，同時保留完整商品。人物圖不套用陰影。",target:()=>$("#shadowMaskToggle")?.closest("label"),demo:"shadow"},
-      {title:"上一步、下一步與本機暫存",body:"用畫布右上按鈕或 Ctrl／⌘＋Z、Ctrl／⌘＋Shift＋Z、Ctrl＋Y 還原操作。編輯會即時暫存，可查看右上儲存狀態；下載的 .pmax.json 或整包 ZIP，也能按左側「上傳暫存檔」或把檔案拖到該按鈕上還原。",target:target(".canvas-actions"),demo:"history"},
-      {title:"下載全部圖片與暫存檔",body:"右側工具列最下方的固定按鈕會直接下載目前頁簽的圖片與完整暫存檔 ZIP，依工單命名。單張最高 300 MB，若工單另有較小上限則依工單；未超標保留原尺寸 PNG，超標時先處理背景，再處理文字，最後才處理 LOGO 與商品。",target:target(".download-section"),demo:"download"}
+      {title:"上一步、下一步與本機暫存",body:"用畫布右上按鈕或 Ctrl／⌘＋Z、Ctrl／⌘＋Shift＋Z、Ctrl＋Y 還原操作。編輯會即時暫存，可查看右上儲存狀態；下載的 .pmax.json 或整包 ZIP，也能按左下「上傳暫存檔」或把檔案拖到該按鈕上還原。",target:target(".canvas-actions"),demo:"history"},
+      {title:"下載全部圖片與暫存檔",body:"右側工具列最下方的固定按鈕會直接下載目前頁簽所有尺寸的圖片與完整暫存檔 ZIP，依頁簽與尺寸命名（工單則依工單命名）。單張最高 300 MB，若工單另有較小上限則依工單；未超標保留原尺寸 PNG，超標時先處理背景，再處理文字，最後才處理 LOGO 與商品。",target:target(".download-section"),demo:"download"}
     ];
     let view=null;
     function reveal(node){
@@ -6023,6 +6282,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     });
   }
   setupTutorial();
+  if (!contexts.some(ctx => ctx.imported)) openStart({ closable: false });
   if (document.fonts) Promise.allSettled([document.fonts.load("500 32px ShopeeNotoSans"), document.fonts.load("700 48px ShopeeNotoSans")]).then(() => {
     // Copy width changes once the real font arrives; re-fit product frames.
     for (const [id, item] of cards) if (copyKey(copyBoxes(item, layoutFor(id))) !== item.copyKey) renderBoard(id);
