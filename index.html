@@ -87,8 +87,10 @@
 .banword-note{margin-top:6px;padding:7px 9px;border-radius:7px;background:#eef7f2;color:#2f7a5b;font-size:10px;line-height:1.6}
 .banword-note.blocked,.banword-note.warn{background:#fff3e6;color:#a05a14}
 .banword-note .link-button{margin-left:6px;font-size:10px}
-.banword-exempt{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:10px;color:#858e98;cursor:pointer}
-.banword-exempt input{accent-color:#ee4d2d}
+.banword-exempt-hint{margin:6px 0 0;font-size:10px;line-height:1.6;color:#9aa4ae}
+.banword-exempt-hint.active{color:#2f7a5b;font-weight:600}
+.copy-menu{min-width:240px}
+.copy-menu button.checked{color:#2f7a5b;font-weight:700}
 .copy-layer.editing{pointer-events:auto;z-index:40;outline:2px dashed #ffffffd9;outline-offset:8px;border-radius:4px;box-shadow:0 0 0 9999px #00000026}
 .copy-layer.editing span{outline:none;cursor:text;user-select:text;-webkit-user-select:text;caret-color:currentColor}
 .app-toast{position:fixed;left:50%;bottom:24px;z-index:3100;max-width:min(560px,calc(100vw - 32px));padding:10px 16px;border-radius:10px;background:#303640;color:#fff;font-size:12px;line-height:1.6;box-shadow:0 10px 30px #0003;transform:translateX(-50%)}
@@ -5827,7 +5829,7 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
     if (!C.THEMES.some(t => t.id === s.theme)) s.theme = "all";
     s.logo = C.validLogo(s.theme, s.logo);
     for (const key of ["title", "subtitle"]) {
-      s[key] = { text: typeof s[key]?.text === "string" ? s[key].text : d[key].text, color: C.cleanColor(s[key]?.color, d[key].color), ...(s[key]?.numberExempt === true ? { numberExempt: true } : {}) };
+      s[key] = { text: typeof s[key]?.text === "string" ? s[key].text : d[key].text, color: C.cleanColor(s[key]?.color, d[key].color), ...(s[key]?.numberExempt === true ? { numberExempt: true } : {}), ...(Array.isArray(s[key]?.dollarExempt) && s[key].dollarExempt.length ? { dollarExempt: s[key].dollarExempt.filter(n => typeof n === "string" && /^\d+$/.test(n)).slice(0, 50) } : {}), ...(s[key]?.numeralExempt === true ? { numeralExempt: true } : {}) };
     }
     if (!s.images || typeof s.images !== "object") s.images = {};
     roles.forEach(role => { if (typeof s.images[role] !== "string") s.images[role] = ""; });
@@ -6430,6 +6432,7 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
       card.append(stage, note); list.append(card);
       cards.set(id, { card, board, stage, wrap, note, origin, theme, scale, tag, lock, messages: new Set() });
       card.addEventListener("click", () => activate(id));
+      board.addEventListener("contextmenu", event => { if (copyEdit?.id === id) return; const key = copyKeyAt(cards.get(id), event); if (!key) return; event.preventDefault(); event.stopPropagation(); if (id !== activeId) activate(id); openFieldExemptMenu(key, event.clientX, event.clientY); });
       board.addEventListener("dblclick", event => { const key = copyKeyAt(cards.get(id), event); if (!key) return; event.preventDefault(); event.stopPropagation(); startCopyEdit(id, key); });
       card.addEventListener("keydown", event => { if (event.target === card && ["Enter", " "].includes(event.key)) { event.preventDefault(); activate(id); } });
       renderBoard(id);
@@ -6549,13 +6552,14 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
     if (copyTargets().length > 1) { const hint = document.createElement("p"); hint.className = "muted copy-link-hint"; hint.textContent = `本頁簽 ${copyTargets().length} 個尺寸一起更新；按畫布右上鎖頭可單獨修改。`; fields.append(hint); }
     for (const [key, label] of [["title", "主標"], ["subtitle", "副標"]]) {
       const s = state()[key], card = document.createElement("div"); card.className = "field-card";
-      card.innerHTML = `<label class="field-label" for="field-${key}">${label}文字</label><input type="text" class="text-input" id="field-${key}" autocomplete="off"><div class="field-bottom"><span>字級依版型固定</span><label class="color-control">字色<input type="color" aria-label="${label}字色"></label></div><div class="overflow-note" id="overflow-${key}" hidden>文案超出畫布可用寬度，請縮短文案後下載，避免裁切。</div><div class="banword-note" id="banword-${key}" role="status" hidden></div><label class="banword-exempt"><input type="checkbox" id="exempt-${key}">數字保持原樣（不加 $、千分位，不轉阿拉伯數字）</label>`;
-      const input = card.querySelector('input[type="text"]'), color = card.querySelector('input[type="color"]'), exempt = card.querySelector(`#exempt-${key}`); input.value = s.text.replace(/[\r\n]+/g," "); color.value = s.color; exempt.checked = s.numberExempt === true;
+      card.innerHTML = `<label class="field-label" for="field-${key}">${label}文字</label><input type="text" class="text-input" id="field-${key}" autocomplete="off"><div class="field-bottom"><span>字級依版型固定</span><label class="color-control">字色<input type="color" aria-label="${label}字色"></label></div><div class="overflow-note" id="overflow-${key}" hidden>文案超出畫布可用寬度，請縮短文案後下載，避免裁切。</div><div class="banword-note" id="banword-${key}" role="status" hidden></div><p class="banword-exempt-hint" id="exempt-hint-${key}"></p>`;
+      const input = card.querySelector('input[type="text"]'), color = card.querySelector('input[type="color"]'), hint = card.querySelector(`#exempt-hint-${key}`); input.value = s.text.replace(/[\r\n]+/g," "); color.value = s.color; hint.textContent = exemptHint(s); hint.classList.toggle("active", hasExemption(s));
       input.addEventListener("input", () => { const ids = copyTargets(); for (const id of ids) { state(id)[key].text = input.value; state(id).manual = true; } markEdited("copy:"+activeId+":"+key); for (const id of ids) renderBoard(id); checkTextOverflow(activeId); const note = $("#banword-"+key); if (note && note.dataset.kind === "warn") note.hidden = true; });
       // 禁用語只在離開欄位或按 Enter 時檢查，打字當下不改字（比照 shopee2）。
       input.addEventListener("change", () => commitCopy(key, input.value));
       input.addEventListener("keydown", event => { if (event.key === "Enter" && !event.isComposing) { event.preventDefault(); input.blur(); } });
-      exempt.addEventListener("change", () => { const ids = copyTargets(); for (const id of ids) { state(id)[key].numberExempt = exempt.checked; state(id).manual = true; } markEdited("copy-exempt:"+activeId+":"+key); for (const id of ids) renderBoard(id); showBanwordAdvice(key); });
+      // 右鍵：暫時不加 $／千分位、不強制變阿拉伯數字（比照 shopee2）。
+      input.addEventListener("contextmenu", event => { event.preventDefault(); openFieldExemptMenu(key, event.clientX, event.clientY); });
       color.addEventListener("input", () => { const ids = copyTargets(); for (const id of ids) { state(id)[key].color = color.value; state(id).manual = true; } markEdited("color:"+activeId+":"+key); for (const id of ids) renderBoard(id); }); fields.append(card);
       showBanwordAdvice(key);
     }
@@ -6567,9 +6571,95 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
   function banwordFix(key, text, s = state()) {
     const engine = window.banwordEngine, source = String(text ?? "").replace(/[\r\n]+/g, " ");
     if (!engine) return { text: source, changed: false, blocked: false, message: "" };
-    const exempt = s?.[key]?.numberExempt === true;
-    const dollarExempt = exempt ? [...new Set((source.match(/\d[\d,]*/g) || []).map(value => value.replace(/,/g, "")))] : [];
-    return engine.transformText(source, banwordRoles[key], { dollarExempt, numeralExempt: exempt });
+    const ex = exemptionsOf(s, key);
+    const dollarExempt = ex.all ? [...new Set((source.match(/\d[\d,]*/g) || []).map(value => value.replace(/,/g, "")))] : ex.dollar;
+    return engine.transformText(source, banwordRoles[key], { dollarExempt, numeralExempt: ex.all || ex.numeral });
+  }
+  // ── 暫時解除（右鍵，比照 shopee2）──
+  // all: 整段不加 $／千分位、不強制變阿拉伯數字；dollar: 指定數字不加 $／千分位；
+  // numeral: 不強制把中文數字改成阿拉伯數字。各尺寸連動。
+  function exemptionsOf(s, key) { const copy = s?.[key] || {}; return { all: copy.numberExempt === true, dollar: Array.isArray(copy.dollarExempt) ? copy.dollarExempt : [], numeral: copy.numeralExempt === true }; }
+  const hasExemption = copy => copy?.numberExempt === true || copy?.numeralExempt === true || (Array.isArray(copy?.dollarExempt) && copy.dollarExempt.length > 0);
+  function exemptHint(copy) {
+    if (copy?.numberExempt === true) return "✓ 已暫時不加 $ 與千分位、不強制變阿拉伯數字（右鍵可取消）";
+    const parts = [];
+    if (Array.isArray(copy?.dollarExempt) && copy.dollarExempt.length) parts.push("數字 " + copy.dollarExempt.join("、") + " 不加 $ 與千分位");
+    if (copy?.numeralExempt === true) parts.push("不強制變阿拉伯數字");
+    return parts.length ? "✓ 已暫時解除：" + parts.join("；") + "（右鍵可恢復）" : "右鍵欄位或畫布上選取的文字，可暫時不加 $、千分位，或保留中文數字。";
+  }
+  function setCopyExemption(key, patch) {
+    for (const id of copyTargets()) {
+      const copy = state(id)[key]; Object.assign(copy, patch);
+      if (!copy.numberExempt) delete copy.numberExempt; if (!copy.numeralExempt) delete copy.numeralExempt;
+      if (!Array.isArray(copy.dollarExempt) || !copy.dollarExempt.length) delete copy.dollarExempt;
+      state(id).manual = true;
+    }
+    markEdited("copy-exempt:" + activeId + ":" + key);
+    const hint = $("#exempt-hint-" + key); if (hint) { hint.textContent = exemptHint(state()[key]); hint.classList.toggle("active", hasExemption(state()[key])); }
+  }
+  const stripNumberFormat = text => { let out = String(text || "").replace(/\$(?=\s*\d)/g, ""); while (/(\d),(\d{3})(?!\d)/.test(out)) out = out.replace(/(\d),(\d{3})(?!\d)/g, "$1$2"); return out; };
+  const addThousands = digits => String(digits).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  const formatDollar = digits => "$" + (digits.length >= 4 ? addThousands(digits) : digits);
+  const CN_DIGITS = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
+  const digitsToCn = text => stripNumberFormat(text).replace(/[0-9]/g, d => CN_DIGITS[Number(d)]);
+  const cnToDigits = text => String(text || "").replace(/[零一二三四五六七八九]/g, c => String(CN_DIGITS.indexOf(c)));
+  const copyMenu = document.createElement("div"); copyMenu.className = "brand-logo-menu copy-menu"; copyMenu.setAttribute("role", "menu"); copyMenu.hidden = true; document.body.append(copyMenu);
+  function closeCopyMenu() { copyMenu.hidden = true; copyMenu.replaceChildren(); }
+  function openCopyMenu(x, y, items) {
+    closeCopyMenu(); closeImagePicker(); closeBrandMenu();
+    for (const [label, action, active] of items) {
+      const button = document.createElement("button"); button.type = "button"; button.setAttribute("role", "menuitem"); button.textContent = label; if (active) button.classList.add("checked");
+      // mousedown 不搶焦點，畫布上編輯中的文字選取範圍才不會消失。
+      button.addEventListener("mousedown", event => event.preventDefault());
+      button.addEventListener("click", event => { event.stopPropagation(); closeCopyMenu(); action(); });
+      copyMenu.append(button);
+    }
+    copyMenu.hidden = false;
+    const w = copyMenu.offsetWidth, h = copyMenu.offsetHeight;
+    copyMenu.style.left = Math.max(8, Math.min(x, innerWidth - w - 8)) + "px"; copyMenu.style.top = Math.max(8, Math.min(y, innerHeight - h - 8)) + "px";
+  }
+  copyMenu.addEventListener("keydown", event => { if (event.key === "Escape") { event.preventDefault(); closeCopyMenu(); } });
+  document.addEventListener("pointerdown", event => { if (!copyMenu.hidden && !copyMenu.contains(event.target)) closeCopyMenu(); }, true);
+  document.addEventListener("scroll", event => { if (!copyMenu.hidden && !copyMenu.contains(event.target)) closeCopyMenu(); }, true);
+  window.addEventListener("resize", () => closeCopyMenu());
+  // 欄位（或畫布文字）右鍵：整段豁免切換＋重新檢查禁用語。
+  function openFieldExemptMenu(key, x, y) {
+    if (!visibleIds().length) return;
+    const ex = exemptionsOf(state(), key), on = ex.all;
+    openCopyMenu(x, y, [
+      [on ? "✓ 已豁免（點擊取消）" : "暫時不加$符號與千分位符號、不強制變阿拉伯數字", () => {
+        if (copyEdit) finishCopyEdit();
+        if (on) { setCopyExemption(key, { numberExempt: false, dollarExempt: [], numeralExempt: false }); commitCopy(key, state()[key].text); }
+        else { setCopyExemption(key, { numberExempt: true }); commitCopy(key, stripNumberFormat(state()[key].text), { silent: true }); }
+      }, on],
+      ["重新檢查禁用語", () => { if (copyEdit) finishCopyEdit(); commitCopy(key, state()[key].text); }]
+    ]);
+  }
+  // 畫布編輯中選取文字後右鍵：針對選取的數字切換（比照 shopee2 畫布選單）。
+  function replaceCopySelection(range, text) {
+    const selection = getSelection(); selection.removeAllRanges(); selection.addRange(range);
+    if (!document.execCommand("insertText", false, text)) { range.deleteContents(); range.insertNode(document.createTextNode(text)); copyEdit?.span.dispatchEvent(new Event("input", { bubbles: true })); }
+  }
+  function onCopyEditContext(event) {
+    event.preventDefault(); if (!copyEdit) return;
+    const { key, span } = copyEdit, selection = getSelection();
+    const range = selection && selection.rangeCount && !selection.isCollapsed && span.contains(selection.anchorNode) ? selection.getRangeAt(0).cloneRange() : null, text = range ? range.toString() : "";
+    if (!text.trim()) { openFieldExemptMenu(key, event.clientX, event.clientY); return; }
+    const ex = exemptionsOf(state(), key), clean = text.replace(/[$,]/g, "").trim(), isNumber = /^\d+$/.test(clean), items = [];
+    if (isNumber) {
+      if (ex.dollar.includes(clean) || !text.includes("$")) items.push(["✓ 恢復加$和千分位符號", () => { setCopyExemption(key, { dollarExempt: ex.dollar.filter(n => n !== clean) }); replaceCopySelection(range, formatDollar(clean)); }, true]);
+      else items.push(["暫時不加$和千分位符號", () => { setCopyExemption(key, { dollarExempt: [...new Set([...ex.dollar, clean])] }); replaceCopySelection(range, clean); }]);
+    } else if (ex.dollar.length) items.push(["✓ 恢復加$和千分位符號", () => setCopyExemption(key, { dollarExempt: [] }), true]);
+    else items.push(["暫時不加$和千分位符號", () => { const cleaned = stripNumberFormat(text); setCopyExemption(key, { dollarExempt: [...new Set([...ex.dollar, ...(cleaned.match(/\d+/g) || [])])] }); replaceCopySelection(range, cleaned); }]);
+    if (ex.numeral || ex.all) items.push(["✓ 恢復強制變阿拉伯數字", () => { setCopyExemption(key, { numeralExempt: false, numberExempt: false }); if (/[零一二三四五六七八九]/.test(text)) replaceCopySelection(range, cnToDigits(text)); }, true]);
+    else items.push(["不強制變阿拉伯數字", () => {
+      setCopyExemption(key, { numeralExempt: true });
+      if (!/[0-9]/.test(text)) return;
+      // 轉成中文數字時，緊貼在選取前面的 $ 也一起拿掉（避免「$一二」）。
+      const node = range.startContainer; if (node.nodeType === 3 && range.startOffset > 0 && node.textContent[range.startOffset - 1] === "$") range.setStart(node, range.startOffset - 1);
+      replaceCopySelection(range, digitsToCn(range.toString()));
+    }]);
+    openCopyMenu(event.clientX, event.clientY, items);
   }
   const needsBanwordFix = (key, s) => { const text = String(s[key].text || "").replace(/[\r\n]+/g, " ").replace(/\s{2,}/g, " ").trim(); return banwordFix(key, text, s).text !== text; };
   function showBanwordAdvice(key) {
@@ -6627,7 +6717,7 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
     try { span.contentEditable = "plaintext-only"; } catch { span.contentEditable = "true"; }
     if (span.contentEditable !== "plaintext-only") span.contentEditable = "true";
     span.addEventListener("input", onCopyEditInput); span.addEventListener("keydown", onCopyEditKey); span.addEventListener("blur", onCopyEditBlur);
-    span.addEventListener("paste", onCopyEditPaste);
+    span.addEventListener("paste", onCopyEditPaste); span.addEventListener("contextmenu", onCopyEditContext);
     span.focus({ preventScroll: true });
     const range = document.createRange(); range.selectNodeContents(span); const selection = getSelection(); selection.removeAllRanges(); selection.addRange(range);
   }
@@ -6645,7 +6735,7 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
     if (event.key === "Enter") { event.preventDefault(); finishCopyEdit(); }
     else if (event.key === "Escape") { event.preventDefault(); finishCopyEdit({ cancel: true }); }
   }
-  function onCopyEditBlur() { setTimeout(() => { if (copyEdit && document.activeElement !== copyEdit.span) finishCopyEdit(); }, 0); }
+  function onCopyEditBlur() { setTimeout(() => { if (copyEdit && document.activeElement !== copyEdit.span && copyMenu.hidden) finishCopyEdit(); }, 0); }
   function onCopyEditPaste(event) {
     event.preventDefault();
     const text = (event.clipboardData?.getData("text/plain") || "").replace(/[\r\n]+/g, " ");
@@ -6654,7 +6744,7 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
   function finishCopyEdit({ cancel = false } = {}) {
     if (!copyEdit) return;
     const { key, span, layer, original } = copyEdit; copyEdit = null;
-    span.removeEventListener("input", onCopyEditInput); span.removeEventListener("keydown", onCopyEditKey); span.removeEventListener("blur", onCopyEditBlur); span.removeEventListener("paste", onCopyEditPaste);
+    span.removeEventListener("input", onCopyEditInput); span.removeEventListener("keydown", onCopyEditKey); span.removeEventListener("blur", onCopyEditBlur); span.removeEventListener("paste", onCopyEditPaste); span.removeEventListener("contextmenu", onCopyEditContext); closeCopyMenu();
     span.contentEditable = "false"; layer.classList.remove("editing"); getSelection()?.removeAllRanges();
     if (cancel) {
       const ids = copyTargets(); for (const target of ids) state(target)[key].text = original;
@@ -7366,7 +7456,7 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
     ];
     const manualDialog=$("#manualDialog"),manualList=$("#manualList");
     const manualExtras=[
-      {title:"禁用語自動修正",body:"主標／副標在離開欄位、按 Enter，或在畫布上編輯完成時，會依同層 banwords.rules.json 自動修正（例如購物金→優惠券、數字加 $ 與千分位），並在欄位下方說明改了什麼；勾選「數字保持原樣」可保留數字寫法。"},
+      {title:"禁用語自動修正",body:"主標／副標在離開欄位、按 Enter，或在畫布上編輯完成時，會依同層 banwords.rules.json 自動修正（例如購物金→優惠券、數字加 $ 與千分位），並在欄位下方說明改了什麼。在欄位上按右鍵，可「暫時不加$符號與千分位符號、不強制變阿拉伯數字」或「重新檢查禁用語」；在畫布上雙擊編輯時，選取數字再按右鍵，可只針對那個數字暫時不加 $ 與千分位，或保留中文數字。"},
       {title:"全部重置",body:"左側最下方「全部重置」會清除這個編輯器存在瀏覽器裡的所有頁簽、圖片、編輯記錄與暫存，重新從「選擇背景」開始。清除前請先下載暫存檔備份。"}
     ];
     manualList.replaceChildren(...[...steps,...manualExtras].map(step=>{const li=document.createElement("li"),title=document.createElement("b"),body=document.createElement("span");title.textContent=step.title;body.textContent=step.body;li.append(title,body);return li;}));
