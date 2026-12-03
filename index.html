@@ -45,7 +45,8 @@
 .sheet-menu:has(select:disabled){opacity:.55;cursor:default;pointer-events:none}
 .sheet-menu:has(select:focus-visible){outline:3px solid #ffb9a9;outline-offset:2px}
 .exporting .sheet-switcher{pointer-events:none;opacity:.7}
-.sheet-add{display:grid;place-items:center;flex:none;width:30px;height:32px;padding:0;border:1px solid #ee4d2d;border-radius:8px;background:#ee4d2d;color:#fff;cursor:pointer;box-shadow:0 2px 6px #ee4d2d33}
+.sheet-add{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;min-width:96px;height:32px;padding:0 12px;border:1px solid #ee4d2d;border-radius:8px;background:#ee4d2d;color:#fff;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer;box-shadow:0 2px 6px #ee4d2d33}
+.sheet-add svg{flex:none}
 .sheet-add:hover{background:#d83e21;border-color:#d83e21}
 .sheet-tab-wrap{position:relative;flex:none;display:flex}
 .sheet-tab-wrap.closable .sheet-tab{padding-right:30px}
@@ -64,6 +65,48 @@
 .order-tools>button,.order-tools .snapshot-drop>button{width:100%;height:37px}
 .order-tools.drag-over #uploadBtn{border-color:#ee4d2d;background:#fff3ec;color:#e24b2c}
 .order-section .file-summary{margin-top:9px}
+.preview-head{padding-top:10px;padding-bottom:10px;min-height:58px}
+.preview-head .sheet-switcher{max-width:none}
+.top-actions .canvas-actions{align-items:flex-end;gap:3px}
+.top-actions .history-actions button{min-height:32px;padding:6px 14px;font-size:12px}
+.top-actions .local-save-status{max-width:220px;font-size:10px;line-height:1.3;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-divider{flex:none;width:1px;height:30px;margin:0 24px;background:#dde2e7}
+.help-actions{display:flex;align-items:center;gap:8px}
+.help-button{display:inline-flex;align-items:center;gap:6px;min-height:39px;padding:9px 14px;font-size:12px;white-space:nowrap}
+.images-details{margin-top:12px}
+.manual-dialog{width:min(680px,calc(100vw - 32px))}
+.manual-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.manual-head h2{margin:0}
+.manual-head .start-close{position:static}
+.manual-list{max-height:min(62vh,560px);overflow:auto;margin:8px 0 0;padding:0 6px 0 22px;font-size:12px;line-height:1.8;color:#4b5561}
+.manual-list li{margin:0 0 12px}
+.manual-list b{display:block;font-size:13px;color:#303640}
+@media(max-width:1100px){.top-divider{margin:0 12px}.help-button{padding:9px 10px}}
+@media(max-width:960px){.top-actions{flex-wrap:wrap;justify-content:flex-end;gap:8px}.top-divider{display:none}.top-actions .local-save-status{display:none}}
+@media(max-width:640px){.help-button svg,.tutorial-launch svg{display:none}.help-button,.tutorial-launch{padding:8px 9px;font-size:11px}.top-actions .history-actions button{padding:6px 9px;font-size:11px}}
+.banword-note{margin-top:6px;padding:7px 9px;border-radius:7px;background:#eef7f2;color:#2f7a5b;font-size:10px;line-height:1.6}
+.banword-note.blocked,.banword-note.warn{background:#fff3e6;color:#a05a14}
+.banword-note .link-button{margin-left:6px;font-size:10px}
+.banword-exempt{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:10px;color:#858e98;cursor:pointer}
+.banword-exempt input{accent-color:#ee4d2d}
+.copy-layer.editing{pointer-events:auto;z-index:40;outline:2px dashed #ffffffd9;outline-offset:8px;border-radius:4px;box-shadow:0 0 0 9999px #00000026}
+.copy-layer.editing span{outline:none;cursor:text;user-select:text;-webkit-user-select:text;caret-color:currentColor}
+.app-toast{position:fixed;left:50%;bottom:24px;z-index:3100;max-width:min(560px,calc(100vw - 32px));padding:10px 16px;border-radius:10px;background:#303640;color:#fff;font-size:12px;line-height:1.6;box-shadow:0 10px 30px #0003;transform:translateX(-50%)}
+.app-toast[data-kind=warn]{background:#b13b26}
+.reset-zone{padding:4px 22px 22px}
+.reset-all{display:block;width:100%;padding:10px;border:1px solid #f0b3a4;border-radius:8px;background:#fff;color:#c43c22;font-size:12px;font-weight:700;cursor:pointer}
+.reset-all:hover{background:#fff1ec;border-color:#e2735a}
+.reset-dialog{width:min(430px,calc(100vw - 32px));padding:24px;border:0;border-radius:16px;box-shadow:0 24px 70px #25344740;color:#303640}
+.reset-dialog::backdrop{background:#25344766;backdrop-filter:blur(2px)}
+.reset-dialog h2{margin:0 0 8px;font-size:18px}
+.reset-dialog p{margin:0;font-size:12px;line-height:1.75;color:#5d6873}
+.reset-dialog ul{margin:8px 0 10px;padding-left:18px;font-size:12px;line-height:1.85;color:#5d6873}
+.reset-dialog .reset-warning{padding:9px 11px;border-radius:8px;background:#fff1ec;color:#b13b26}
+.reset-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.danger{border:0;border-radius:8px;padding:10px 16px;background:#c43c22;color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.danger:hover{background:#a8311b}
+.danger:disabled{opacity:.7;cursor:progress}
+@media(max-width:1100px){.reset-zone{padding-left:17px;padding-right:17px}}
 .start-screen{position:fixed;inset:0;z-index:2500;display:grid;place-items:center;padding:16px;background:#25344766;backdrop-filter:blur(3px);overflow:auto}
 .start-card{position:relative;width:min(780px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:28px 30px 22px;border-radius:18px;background:#fff;box-shadow:0 24px 70px #25344740}
 .start-close{position:absolute;right:16px;top:14px;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:#f3f5f7;color:#5d6873;font-size:21px;line-height:1;cursor:pointer}
@@ -141,7 +184,7 @@
 .image-picker-option[aria-selected=true] .image-picker-thumb{border-color:#ee4d2d}
 @media(max-width:1440px){.top-meta{display:none}}
 @media(max-width:960px){.topbar{height:auto;flex-wrap:wrap;row-gap:10px;padding:11px 17px}.sheet-switcher{order:3;flex-basis:100%;max-width:none}}
-@media(max-width:640px){.topbar{gap:8px;padding:10px 14px}.topbar .brand{flex:1 1 auto;white-space:normal;gap:7px;min-width:0;font-size:12px;line-height:1.4}.topbar .brand-mark{width:26px;height:26px;flex:none;border-radius:7px}.top-actions{gap:0}.tutorial-launch{gap:5px;padding:9px 10px;font-size:11px}}
+@media(max-width:640px){.topbar{gap:8px;padding:10px 14px}.topbar .brand{flex:1 1 auto;white-space:normal;gap:7px;min-width:0;font-size:12px;line-height:1.4}.topbar .brand-mark{width:26px;height:26px;flex:none;border-radius:7px}.top-actions{gap:8px}.tutorial-launch{gap:5px;padding:9px 10px;font-size:11px}}
 #pmax-tutorial-root{--pmt-orange:#ee4d2d;--pmt-panel:#1b1b1f;--pmt-line:#3a3a44;--pmt-muted:#a9a9b4;position:fixed;inset:0;z-index:2147483500;isolation:isolate;color:#f2f2f4;font-family:ShopeeNotoSans,"Microsoft JhengHei",sans-serif;font-size:13px;line-height:1.65;overscroll-behavior:contain}
 #pmax-tutorial-root[hidden],#pmax-tutorial-root [hidden]{display:none!important}
 #pmax-tutorial-root *{box-sizing:border-box}
@@ -308,24 +351,14 @@
 </head>
 <body>
   <header class="topbar"><div class="brand"><span class="brand-mark">S</span>Seller Creative Request活動索引</div>
-    <nav class="sheet-switcher sheet-tabs-bar" aria-label="工單頁簽">
-      <button type="button" class="sheet-step" id="prevSheetBtn" aria-label="上一個工單頁簽" title="上一個工單頁簽" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div class="sheet-tabs" id="sheetTabs" role="tablist" aria-label="工單頁簽"><span class="sheet-tabs-empty">尚未匯入工單</span></div>
-      <button type="button" class="sheet-step" id="nextSheetBtn" aria-label="下一個工單頁簽" title="下一個工單頁簽" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button type="button" class="sheet-add" id="addTabBtn" aria-label="新增頁簽" title="新增頁簽：選背景、上傳商品圖"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-      <label class="sheet-menu" title="全部頁簽"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><select id="sheetSelect" aria-label="全部頁簽" disabled><option>尚未匯入工單</option></select></label>
-    </nav>
-    <div class="top-actions"><span class="top-meta">1200×628：80% · 600×400：100% · 其餘：90%</span><button type="button" class="primary tutorial-launch" id="tutorialBtn" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/><path d="m8 6.5 5 3.5-5 3.5v-7Z" fill="currentColor"/></svg>使用教學</button></div></header>
+    <div class="top-actions"><div class="canvas-actions"><div class="history-actions"><button type="button" class="secondary" id="undoBtn" disabled title="上一步（Ctrl / ⌘ + Z）">↶ 上一步</button><button type="button" class="secondary" id="redoBtn" disabled title="下一步（Ctrl / ⌘ + Shift + Z，或 Ctrl + Y）">↷ 下一步</button></div><div id="localSaveStatus" class="local-save-status" role="status" aria-live="polite">正在檢查本機暫存…</div></div><span class="top-divider" aria-hidden="true"></span>
+      <div class="help-actions" role="group" aria-label="說明"><button type="button" class="primary tutorial-launch" id="tutorialBtn" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/><path d="m8 6.5 5 3.5-5 3.5v-7Z" fill="currentColor"/></svg>使用教學</button><button type="button" class="secondary help-button" id="manualBtn" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5h9a3 3 0 0 1 3 3V20a2.5 2.5 0 0 0-2.5-2.5H5V4.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 8.5h5M8 12h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>說明書</button><button type="button" class="secondary help-button" id="videoBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="m10.5 9.5 4 2.5-4 2.5v-5Z" fill="currentColor"/></svg>教學影片</button></div></div></header>
   <main class="workspace">
     <aside class="sidebar">
       <div class="sidebar-content">
-      <div class="side-head"><div class="eyebrow">SELLER EDITOR</div><h1>素材與文案</h1><p class="muted">依序放上商品圖、LOGO，再編輯文案；完成後按右下角下載本頁全部尺寸。</p></div>
-      <section class="section"><div class="active-caption">目前編輯的畫布<b id="activeSize">600 × 400 px</b><span id="activeBrand"></span><br>點選中間其他畫布，即可切換編輯。</div></section>
       <section class="section product-section" id="productSection"><div class="row"><span class="section-title" style="margin:0">1　商品圖片</span><span class="badge">3 格</span></div>
         <input id="productUploadInput" type="file" multiple accept=".psd,image/png,image/jpeg,image/webp,image/gif,image/svg+xml,image/vnd.adobe.photoshop" hidden>
         <div class="brand-logo-drop product-drop" id="productDrop" role="button" tabindex="0" aria-label="點擊或拖曳上傳商品圖片">＋ 點擊或拖曳上傳商品圖（可多選）</div>
-        <div class="product-slots" id="productSlots"></div>
-        <p class="muted product-section-note">上傳後依序放進空的商品格，本頁簽各尺寸一起更新；點縮圖可更換，「細部編輯」在右側。</p>
       </section>
       <section class="section brand-logo-section" id="brandLogoSection"><div class="row"><span class="section-title" style="margin:0">2　品牌 LOGO</span><span class="badge">限 1 張</span></div>
         <input id="brandLogoInput" type="file" accept=".psd,image/png,image/jpeg,image/webp,image/gif,image/svg+xml,image/vnd.adobe.photoshop" hidden>
@@ -346,14 +379,35 @@
       </section>
 
       <div class="side-foot">字級依各版型固定。圖片核對忽略副檔名與 <b>-Photoroom</b>。PSD 使用合成預覽。請保留 HTML 同層的 <b>img</b> 與 <b>fonts</b> 資料夾。</div>
+      <div class="reset-zone"><button type="button" class="reset-all" id="resetAllBtn">全部重置（清除暫存與快取）</button></div>
       </div>
     </aside>
-    <section class="preview-panel"><div class="preview-head"><div><strong id="previewTitle">工單版型</strong><div class="muted" id="sheetCaption">依頁簽需求顯示</div></div><div class="canvas-actions"><div class="history-actions"><button type="button" class="secondary" id="undoBtn" disabled title="上一步（Ctrl / ⌘ + Z）">↶ 上一步</button><button type="button" class="secondary" id="redoBtn" disabled title="下一步（Ctrl / ⌘ + Shift + Z，或 Ctrl + Y）">↷ 下一步</button></div><div id="localSaveStatus" class="local-save-status" role="status" aria-live="polite">正在檢查本機暫存…</div></div></div><div class="placement-notice" id="placementNotice" role="status" hidden></div><div class="canvases" id="canvases"></div></section>
+    <section class="preview-panel"><div class="preview-head">
+    <nav class="sheet-switcher sheet-tabs-bar" aria-label="工單頁簽">
+      <button type="button" class="sheet-add" id="addTabBtn" title="新增版位：選背景、上傳商品圖，建立 5 種尺寸"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>新增版位</span></button>
+      <button type="button" class="sheet-step" id="prevSheetBtn" aria-label="上一個工單頁簽" title="上一個工單頁簽" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="sheet-tabs" id="sheetTabs" role="tablist" aria-label="工單頁簽"><span class="sheet-tabs-empty">尚未匯入工單</span></div>
+      <button type="button" class="sheet-step" id="nextSheetBtn" aria-label="下一個工單頁簽" title="下一個工單頁簽" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <label class="sheet-menu" title="全部頁簽"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><select id="sheetSelect" aria-label="全部頁簽" disabled><option>尚未匯入工單</option></select></label>
+    </nav>
+    </div><div class="placement-notice" id="placementNotice" role="status" hidden></div><div class="canvases" id="canvases"></div></section>
     <input id="replaceProductInput" type="file" accept=".psd,image/png,image/jpeg,image/webp,image/gif,image/svg+xml,image/vnd.adobe.photoshop" hidden><aside class="image-sidebar"><div class="side-head"><div class="eyebrow">IMAGE EDITOR</div><h1>圖片對應與編輯</h1><div class="image-panel-caption" id="imagePanelCaption"></div></div>
-      <section class="section"><label class="guide-control" style="margin-top:0"><input type="checkbox" id="shadowMaskToggle" checked>陰影限制在白色底台</label><p class="muted" style="margin:7px 0 12px">自動辨識白／灰色底台與地面，只限制陰影，保留完整商品；商品沒站在底台上（如蝦皮直營／當日到貨背景）時，陰影照常完整顯示。</p><div id="imageActionStatus" class="muted" role="status" hidden></div><details id="imagesDetails" open><summary>圖片對應</summary><p class="muted" style="margin-top:8px">點選畫布商品可編輯、滾輪縮放與旋轉；拖到另一商品格可交換。鎖定時同頁簽、同品牌的商品跨版位連動；按版位右上鎖頭可改為獨立編輯。</p><div class="image-fields" id="imageFields"></div></details></section>
-      <section class="section download-section"><button type="button" class="primary" id="downloadAllBtn">下載本頁全部圖片＋暫存檔</button><div id="downloadStatus" class="download-feedback" role="status" aria-live="polite" hidden></div></section>
+      <section class="section"><label class="guide-control" style="margin-top:0" title="自動辨識白／灰色底台與地面，只限制陰影，保留完整商品；商品沒站在底台上（如蝦皮直營／當日到貨背景）時，陰影照常完整顯示。"><input type="checkbox" id="shadowMaskToggle" checked>陰影限制在白色底台</label><div id="imageActionStatus" class="muted" role="status" hidden></div><div id="imagesDetails" class="images-details"><div class="image-fields" id="imageFields"></div></div></section>
+      <section class="section download-section"><button type="button" class="primary" id="downloadAllBtn" title="所有頁簽的圖片，依頁簽名稱分資料夾，另附一份完整暫存檔">下載全部版位圖片＋暫存檔</button><div id="downloadStatus" class="download-feedback" role="status" aria-live="polite" hidden></div></section>
     </aside>
   </main>
+  <dialog class="reset-dialog manual-dialog" id="manualDialog" aria-labelledby="manualTitle">
+    <div class="manual-head"><h2 id="manualTitle">使用說明書</h2><button type="button" class="start-close" id="manualClose" aria-label="關閉說明書">×</button></div>
+    <ol class="manual-list" id="manualList"></ol>
+    <div class="reset-actions"><button type="button" class="secondary" id="manualTutorial">開始互動教學</button><button type="button" class="primary" id="manualOk">關閉</button></div>
+  </dialog>
+  <dialog class="reset-dialog" id="resetDialog" aria-labelledby="resetTitle" aria-describedby="resetBody">
+    <h2 id="resetTitle">全部重置？</h2>
+    <div id="resetBody"><p>會清掉這個編輯器存在瀏覽器裡的所有資料，重新從「選擇背景」開始：</p>
+    <ul><li>所有頁簽、畫布與文案</li><li>上傳過的商品圖、LOGO 與工單</li><li>上一步／下一步記錄與本機暫存</li><li>圖片處理快取（重新載入頁面）</li></ul>
+    <p class="reset-warning">清除後無法復原。需要保留的話，請先按右下角「下載全部版位圖片＋暫存檔」。</p></div>
+    <div class="reset-actions"><button type="button" class="secondary" id="resetCancel" autofocus>取消</button><button type="button" class="danger" id="resetConfirm">全部清除</button></div>
+  </dialog>
   <div class="start-screen" id="startScreen" role="dialog" aria-modal="true" aria-labelledby="startTitle" hidden>
     <div class="start-card">
       <button type="button" class="start-close" id="startClose" aria-label="關閉，回到畫布" hidden>×</button>
@@ -2347,7 +2401,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         <span class="bnik-pixel-control-group bnik-pixel-pickbg-group">
           <button data-act="pickBg">點選顏色去背</button>
           <label>選取色 <span data-role="chip" class="bnik-pixel-chip"></span></label>
-          <label>去背容差 <input data-role="tol" type="range" min="10" max="120" value="48"></label>
+          <label>去背容差 <input data-role="tol" type="range" min="10" max="120" value="10"></label>
         </span>
         <button data-act="shadow">加 / 編輯影子</button>
         <button data-act="reset" class="danger">重作</button>
@@ -4024,27 +4078,36 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if((mime==='image/jpeg'&&/\.jpe?g$/i.test(original))||(mime==='image/webp'&&/\.webp$/i.test(original))||(mime==='image/png'&&/\.png$/i.test(original)))return original;
     return original.replace(/\.(?:png|jpe?g|webp|psd)$/i,'')+extension;
   }
-  async function build({name,ids,render,snapshot,onProgress=()=>{},onStage=()=>{},onZipProgress=()=>{}}){
-    if(!ids.length)throw new Error('目前頁簽沒有可下載的版位。');
-    const zip=new JSZip(),used=new Set(),images=[];let count=0;
-    for(const id of ids){
-      onStage('正在產生圖片 '+(count+1)+' / '+ids.length+'…');
+  // groups: [{folder, ids, prepare}] — each tab's images go into its own
+  // folder; prepare() switches the editor to that tab before rendering.
+  async function build({name,ids,groups,render,snapshot,zipName,onProgress=()=>{},onStage=()=>{},onZipProgress=()=>{}}){
+    const list=(groups||[{folder:'圖片',ids:ids||[]}]).filter(group=>group.ids?.length);
+    const total=list.reduce((sum,group)=>sum+group.ids.length,0);
+    if(!total)throw new Error('目前沒有可下載的版位。');
+    const zip=new JSZip(),folders=new Set(),images=[];let count=0;
+    for(const group of list){
+    let folder=safeName(group.folder,'版位');const base=folder;for(let n=2;folders.has(folder.normalize('NFKC').toLowerCase());n++)folder=base+' '+n;folders.add(folder.normalize('NFKC').toLowerCase());
+    if(group.prepare){onStage('正在準備「'+folder+'」…');await group.prepare();}
+    const used=new Set();
+    for(const id of group.ids){
+      onStage('正在產生「'+folder+'」圖片 '+(count+1)+' / '+total+'…');
       let timer;const rendering=Promise.resolve().then(()=>render(id));
-      let result;try{result=await Promise.race([rendering,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('圖片產生逾時，請確認背景、LOGO 與字型已載入後重試。')),30000);})]);}finally{clearTimeout(timer);}
+      let result;try{result=await Promise.race([rendering,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('圖片產生逾時，請確認背景、LOGO 與字型已載入後重試。')),30000);})]);}catch(error){if(list.length>1&&error?.message)error.message='「'+folder+'」：'+error.message;throw error;}finally{clearTimeout(timer);}
       const {blob,filename}=result,key=filename.normalize('NFKC').toLowerCase();
       const cap=Number.isSafeInteger(result.maxBytes)&&result.maxBytes>0?Math.min(300000000,result.maxBytes):300000000;
       if(!blob||!Number.isFinite(blob.size)||blob.size>cap)throw new Error('圖片「'+filename+'」超過大小上限，已停止打包，請檢查工單規範。');
-      if(used.has(key))throw new Error('工單的「檔案命名」重複：'+filename+'。請修正命名後再下載，避免圖片被覆蓋。');
-      used.add(key);zip.file('圖片/'+filename,await blob.arrayBuffer());images.push({filename,bytes:blob.size,maxBytes:cap,stage:result.stage||'original'});onProgress(++count,ids.length);
+      if(used.has(key))throw new Error('「'+folder+'」的檔案命名重複：'+filename+'。請修正命名後再下載，避免圖片被覆蓋。');
+      used.add(key);zip.file(folder+'/'+filename,await blob.arrayBuffer());images.push({folder,filename,bytes:blob.size,maxBytes:cap,stage:result.stage||'original'});onProgress(++count,total);
+    }
     }
     onStage('正在建立完整暫存檔…');
     const saved=JSON.stringify(await snapshot());
     if(new Blob([saved]).size>100*1024*1024)throw new Error('暫存檔超過 100 MB，請減少素材大小後再下載。');
-    zip.file('工單暫存.pmax.json',saved);
+    zip.file('全部版位暫存.pmax.json',saved);
     onStage('正在壓縮 ZIP，請稍候…');
     const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:3}},metadata=>onZipProgress(metadata.percent));
     if(blob.size>250*1024*1024)throw new Error('打包檔超過 250 MB，請減少素材大小後再下載。');
-    return{blob,filename:safeName(name)+'_圖片與暫存.zip',images};
+    return{blob,filename:safeName(zipName||name)+'_圖片與暫存.zip',images,folders:list.length};
   }
   root.PMAXExport={safeName,imageName,build};
 })(globalThis);
@@ -4801,10 +4864,928 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   const api={create,placeCard};root.PMAXTutorial=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(globalThis);
 </script>
+  <script>/* 禁用語引擎：與 E:\GitHub\MS\shopee2\js\banwords-engine-hbn.js 相同。 */
+(function(global){
+  'use strict';
+
+  let currentRules = [];
+
+  /* banwords.rules.json 裡把中文數字強制換成阿拉伯數字的規則（一→1 … 十→10、兩→2）。
+     右鍵豁免（numeralExempt）時要跳過的就是這一類規則，其餘一般禁用語不受影響。
+
+     判斷方式不寫死清單，而是「單一中文數字字元 + 規則是自動改成純數字」，
+     這樣以後在規則檔加「兩、零、百、千、萬」等新的數字規則，右鍵豁免會自動跟著
+     生效，不用再回來改這支程式。 */
+  const CN_NUMERAL_CHARS = '一二三四五六七八九十零兩參百千萬壹貳參肆伍陸柒捌玖拾';
+  function isChineseNumeralRule(rule){
+    const kw = String((rule && rule.keyword) || '');
+    if (kw.length !== 1 || CN_NUMERAL_CHARS.indexOf(kw) === -1) return false;
+    return /^\d+$/.test(parseReplacement(rule.rule));
+  }
+
+  function normalizeRuleRecord(rule){
+    return {
+      row: rule && rule.row != null ? rule.row : null,
+      scope: rule && rule.scope != null ? rule.scope : '出現',
+      keyword: rule && rule.keyword != null ? String(rule.keyword).trim() : '',
+      rule: rule && rule.rule != null ? String(rule.rule).trim() : '',
+      message: rule && rule.message != null ? String(rule.message).trim() : '',
+      exclude: rule && rule.exclude != null ? String(rule.exclude).trim() : ''
+    };
+  }
+
+  function setRules(nextRules){
+    currentRules = Array.isArray(nextRules)
+      ? nextRules.map(normalizeRuleRecord).filter(function(r){ return !!r.keyword; })
+      : [];
+    return currentRules;
+  }
+
+  function getRules(){
+    return currentRules;
+  }
+
+  function splitList(value){
+    if (!value) return [];
+    return String(value)
+      .split(/[\n,，、、\/]+/)
+      .map(function(s){ return s.trim(); })
+      .filter(Boolean);
+  }
+
+  function escapeRegExp(str){
+    return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function isRegexKeyword(keyword){
+    if (!keyword) return false;
+    if (keyword === '-' || keyword === '~') return false;
+
+    const raw = String(keyword);
+    if (raw.length === 1) return false;
+    if (/\\[dDsSwWbB]/.test(raw)) return true;
+    if (/^\^.*\$/.test(raw)) return true;
+    if (/[+*?]{1,}/.test(raw)) return true;
+    if (/\[[^\]]+\]/.test(raw)) return true;
+    if (/\([^\)]*\)/.test(raw)) return true;
+    if (/\|/.test(raw)) return true;
+    if (/\\./.test(raw)) return true;
+
+    return false;
+  }
+
+  function buildKeywordPattern(keyword){
+    const raw = String(keyword || '');
+    const flags = /[A-Za-z]/.test(raw) ? 'gi' : 'g';
+
+    if (raw === '-') return /\-/g;
+    if (raw === '~') return /\~/g;
+
+    if (isRegexKeyword(raw)) {
+      try {
+        return new RegExp(raw, flags);
+      } catch (err) {
+        return new RegExp(escapeRegExp(raw), flags);
+      }
+    }
+
+    return new RegExp(escapeRegExp(raw), flags);
+  }
+
+  function parseReplacement(ruleText){
+    const m = String(ruleText || '').match(/^自動改成["「]?([\s\S]+?)["」]?$/);
+    return m ? m[1] : '';
+  }
+
+  function replaceKeyword(text, keyword, replacement){
+    const pattern = buildKeywordPattern(keyword);
+    return String(text || '').replace(pattern, replacement);
+  }
+
+  function testKeyword(text, keyword){
+    const pattern = buildKeywordPattern(keyword);
+    pattern.lastIndex = 0;
+    return pattern.test(String(text || ''));
+  }
+
+  function removeKeyword(text, keyword){
+    const pattern = buildKeywordPattern(keyword);
+    return String(text || '').replace(pattern, '');
+  }
+
+  function getCellByAliases(row, aliases){
+    if (!row || typeof row !== 'object') return undefined;
+    for (let i = 0; i < aliases.length; i++) {
+      const key = aliases[i];
+      if (Object.prototype.hasOwnProperty.call(row, key) && row[key] !== '') {
+        return row[key];
+      }
+    }
+    return undefined;
+  }
+
+  function formatExcelValue(value){
+    if (value == null) return '';
+    if (typeof value === 'number') return String(value);
+    return String(value).trim();
+  }
+
+  function convertExcelRowsToRules(rows){
+    if (!Array.isArray(rows) || !rows.length) return [];
+
+    const firstRow = rows[0] || {};
+    const hasObjectHeader = typeof firstRow === 'object' && !Array.isArray(firstRow);
+
+    if (hasObjectHeader) {
+      return rows.map(function(row, idx){
+        if (!row || typeof row !== 'object') return null;
+
+        const keyword = formatExcelValue(
+          getCellByAliases(row, ['禁用語列表', '禁用語', '關鍵字', 'keyword', 'A欄'])
+        );
+        const replacement = formatExcelValue(
+          getCellByAliases(row, ['改字', '替換字', '替換內容', 'replace', 'replacement', 'B欄'])
+        );
+        const exclude = formatExcelValue(
+          getCellByAliases(row, ['排除', '排除禁用語', '排除詞', 'exclude', 'C欄'])
+        );
+        const message = formatExcelValue(
+          getCellByAliases(row, [
+            '若符合左B欄的禁字語，在報告中呈現：禁用語列表的內容加上以下內容 (紅字)',
+            '若符合左B欄的禁字語，在報告中呈現：\n禁用語列表的內容加上以下內容 (紅字)',
+            '提示文案',
+            '訊息',
+            '說明',
+            'message',
+            'D欄'
+          ])
+        );
+        const rowNo = formatExcelValue(
+          getCellByAliases(row, ['row', '列', '編號'])
+        );
+
+        if (!keyword || keyword === '禁用語列表') return null;
+
+        return normalizeRuleRecord({
+          row: rowNo || (idx + 1),
+          scope: '出現',
+          keyword: keyword,
+          rule: replacement ? ('自動改成"' + replacement + '"') : '直接無法輸入',
+          message: message || '',
+          exclude: exclude || ''
+        });
+      }).filter(Boolean);
+    }
+
+    return rows.map(function(row, idx){
+      if (!Array.isArray(row)) return null;
+
+      const keyword = formatExcelValue(row[0]);
+      const replacement = formatExcelValue(row[1]);
+      const exclude = formatExcelValue(row[2]);
+      const message = formatExcelValue(row[3]);
+
+      if (!keyword || keyword === '禁用語列表') return null;
+
+      return normalizeRuleRecord({
+        row: idx + 1,
+        scope: '出現',
+        keyword: keyword,
+        rule: replacement ? ('自動改成"' + replacement + '"') : '直接無法輸入',
+        message: message || '',
+        exclude: exclude || ''
+      });
+    }).filter(Boolean);
+  }
+
+  function loadRulesFromExcelArrayBuffer(arrayBuffer){
+    if (!global.XLSX) {
+      throw new Error('XLSX parser not found');
+    }
+
+    const workbook = global.XLSX.read(arrayBuffer, { type: 'array' });
+    const targetSheetName = workbook.SheetNames.indexOf('禁用語') !== -1
+      ? '禁用語'
+      : workbook.SheetNames[0];
+
+    const sheet = workbook.Sheets[targetSheetName];
+    const rows = global.XLSX.utils.sheet_to_json(sheet, { defval: '' });
+    const rules = convertExcelRowsToRules(rows);
+
+    setRules(rules);
+    return rules;
+  }
+
+  function getTextFromElement(el){
+    if (!el) return '';
+    const clone = el.cloneNode(true);
+    clone.querySelectorAll('.counter,.audit-tip').forEach(function(node){
+      node.remove();
+    });
+    return (clone.textContent || '').replace(/ /g, ' ').trim();
+  }
+
+  function addThousandsSeparator(digits){
+    return String(digits || '').replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function formatNumericToken(token, keepDollar){
+    let digits = String(token || '').replace(/,/g, '').replace(/^0+(?=\d)/, '');
+    if (!digits) digits = '0';
+
+    const withComma = digits.length >= 4
+      ? addThousandsSeparator(digits)
+      : digits;
+
+    return keepDollar ? ('$' + withComma) : withComma;
+  }
+
+  function makeAlphaToken(prefix, index){
+    let n = index;
+    let label = '';
+    do {
+      label = String.fromCharCode(65 + (n % 26)) + label;
+      n = Math.floor(n / 26) - 1;
+    } while (n >= 0);
+    return '\x00' + prefix + '_' + label + '\x00';
+  }
+
+  function sanitizeAllowedCharacters(text, role){
+    let out = String(text || '');
+
+    /* 品牌名（目前只有 SCBN 使用）不限特殊符號，原樣保留。 */
+    if (role === '品牌名') {
+      return out.replace(/ /g, ' ');
+    }
+
+    if (role === 'date') {
+      out = out.replace(/[~～∼˜]/g, '-');
+      out = out.replace(/[^\p{Script=Han}\p{L}\p{N}\s,$%\/\-:]/gu, '');
+    } else {
+      /* 主標／副標仍禁止一般逗號，但必須保留數字千分位中的半形逗號。
+         先把合法的 1,200／12,345,678 暫存，再做字元過濾，最後還原。 */
+      const commaMap = [];
+      out = out.replace(/\d{1,3}(?:,\d{3})+/g, function(match){
+        const token = makeAlphaToken('NUMCOMMA', commaMap.length);
+        commaMap.push({ token: token, value: match });
+        return token;
+      });
+      out = out.replace(/[^\p{Script=Han}\p{L}\p{N}\s$%\x00_]/gu, '');
+      commaMap.forEach(function(item){ out = out.split(item.token).join(item.value); });
+    }
+
+    out = out.replace(/ /g, ' ');
+
+    return out;
+  }
+
+  function applyStandardNumericRules(text, options){
+    let out = String(text || '');
+
+    // 斜線日期保護：MM/DD 及 MM/DD - MM/DD
+    const slashDateMap = [];
+    out = out.replace(/\b0*\d{1,2}\/0*\d{1,2}(?:\s*-\s*0*\d{1,2}\/0*\d{1,2})?\b/g, function(match){
+      const normalized = match.replace(/[ \t]*-[ \t]*/g, ' - ');
+      const key = makeAlphaToken('SLASHDATE', slashDateMap.length);
+      slashDateMap.push({ token: key, value: normalized });
+      return key;
+    });
+
+    // 冒號時間保護：HH:MM 前後最多2位數不加 $
+    out = out.replace(/(\d{1,2}):(\d{1,2})/g, function(match){
+      const key = makeAlphaToken('SLASHDATE', slashDateMap.length);
+      slashDateMap.push({ token: key, value: match });
+      return key;
+    });
+
+    // 百分比保護
+    const percentMap = [];
+    out = out.replace(/\b(\d{1,2})%/g, function(match){
+      const key = makeAlphaToken('PERCENT', percentMap.length);
+      percentMap.push({ token: key, value: match });
+      return key;
+    });
+
+    const protectedMap = [];
+
+    /* 蝦幣規則一定要早於一般 $ 金額，否則「蝦幣$120」中的 $120
+       會先被鎖成一般金額，後續就無法移除 $。支援前後寫法與既有千分位。 */
+    out = out.replace(/(蝦幣回饋|蝦幣)\s*\$?\s*([\d,]+)/g, function(match, keyword, digits){
+      const clean = String(digits || '').replace(/,/g, '');
+      if (!/^\d+$/.test(clean)) return match;
+      const key = makeAlphaToken('SPECIALNUM', protectedMap.length);
+      protectedMap.push({ token: key, value: keyword + formatNumericToken(clean, false) });
+      return key;
+    });
+    out = out.replace(/(^|[^\d,\x00])\$?\s*([\d,]+)\s*(蝦幣回饋|蝦幣)/g, function(match, prefix, digits, keyword){
+      const clean = String(digits || '').replace(/,/g, '');
+      if (!/^\d+$/.test(clean)) return match;
+      const key = makeAlphaToken('SPECIALNUM', protectedMap.length);
+      protectedMap.push({ token: key, value: prefix + formatNumericToken(clean, false) + keyword });
+      return key;
+    });
+
+    // 優先保護「已有 $ 前綴的數字」，同時補千分位
+    out = out.replace(/\$([\d,]+)/g, function(match, digits){
+      const clean = digits.replace(/,/g, '');
+      if (!/^\d+$/.test(clean)) return match;
+      const formatted = '$' + (clean.length >= 4 ? addThousandsSeparator(clean) : clean);
+      const key = makeAlphaToken('SPECIALNUM', protectedMap.length);
+      protectedMap.push({ token: key, value: formatted });
+      return key;
+    });
+
+    // 保護 dollarExempt 清單中的數字
+    const exemptList = (options && options.dollarExempt) || [];
+    if (exemptList.length > 0) {
+      const exemptPattern = new RegExp(
+        '(?<![\\d$])(' + exemptList.map(function(n){ return n.replace(/[.*+?^${}()|[\\]\\]/g, '\\$&'); }).join('|') + ')(?!\\d)',
+        'g'
+      );
+      out = out.replace(exemptPattern, function(match){
+        const key = makeAlphaToken('SPECIALNUM', protectedMap.length);
+        protectedMap.push({ token: key, value: match });
+        return key;
+      });
+    }
+
+    // 保護「數字+折/件/組/個/箱...」；例如「6箱」是數量，不是價格，不能自動變成「$6箱」。
+    out = out.replace(/(^|[^\d$,\x00])(\d{1,2})(?=[折件組個入盒包罐台支雙箱])/g, function(match, prefix, digits){
+      const key = makeAlphaToken('SPECIALNUM', protectedMap.length);
+      protectedMap.push({ token: key, value: prefix + digits });
+      return key;
+    });
+
+    // 保護「數字+加+數字」
+    out = out.replace(/(^|[^\d$,\x00])(\d+)(加)(\d+)/g, function(match, prefix, left, mid, right){
+      const key = makeAlphaToken('SPECIALNUM', protectedMap.length);
+      protectedMap.push({ token: key, value: prefix + left + mid + right });
+      return key;
+    });
+
+    // 保護「買數字送數字」
+    out = out.replace(/(買)(\d+)(送)(\d+)/g, function(match, buy, left, give, right){
+      const key = makeAlphaToken('SPECIALNUM', protectedMap.length);
+      protectedMap.push({ token: key, value: buy + left + give + right });
+      return key;
+    });
+
+    // 加 $ 和千分位到所有裸數字
+    out = out.replace(/(^|[^\d$,\x00])(\d[\d,]*)(?=$|[^\d,])/g, function(match, prefix, digits){
+      const clean = String(digits || '').replace(/,/g, '');
+      if (!/^\d+$/.test(clean)) return match;
+      return prefix + formatNumericToken(clean, true);
+    });
+
+    // 還原所有保護的 token
+    protectedMap.forEach(function(item){ out = out.split(item.token).join(item.value); });
+    percentMap.forEach(function(item){   out = out.split(item.token).join(item.value); });
+    slashDateMap.forEach(function(item){ out = out.split(item.token).join(item.value); });
+
+    return out;
+  }
+
+
+  function normalizeSlashDateString(text){
+    return String(text || '').replace(
+      /\b0*(\d{1,2})\/0*(\d{1,2})(?:\s*-\s*0*(\d{1,2})\/0*(\d{1,2}))?\b/g,
+      function(_, m1, d1, m2, d2){
+        const left = Number(m1) + '/' + Number(d1);
+        if (m2 && d2) {
+          return left + ' - ' + Number(m2) + '/' + Number(d2);
+        }
+        return left;
+      }
+    );
+  }
+
+  function compactDigitsToDate(token){
+    const raw = String(token || '').replace(/\D/g, '');
+    if (!/^\d{3,4}$/.test(raw)) return null;
+
+    let month, day;
+
+    if (raw.length === 3) {
+      month = Number(raw.slice(0, 1));
+      day = Number(raw.slice(1));
+    } else {
+      const mm1 = Number(raw.slice(0, 1));
+      const dd1 = Number(raw.slice(1));
+      const mm2 = Number(raw.slice(0, 2));
+      const dd2 = Number(raw.slice(2));
+
+      const valid1 = mm1 >= 1 && mm1 <= 9 && dd1 >= 1 && dd1 <= 31;
+      const valid2 = mm2 >= 1 && mm2 <= 12 && dd2 >= 1 && dd2 <= 31;
+
+      if (valid2) {
+        month = mm2;
+        day = dd2;
+      } else if (valid1) {
+        month = mm1;
+        day = dd1;
+      } else {
+        return null;
+      }
+    }
+
+    if (!(month >= 1 && month <= 12 && day >= 1 && day <= 31)) return null;
+    return month + '/' + day;
+  }
+
+  function normalizeCompactDateInput(text){
+    let out = String(text || '').trim();
+
+    out = out.replace(
+      /^\s*(\d{3,4})\s*-\s*(\d{3,4})\s*$/,
+      function(_, a, b){
+        const da = compactDigitsToDate(a);
+        const db = compactDigitsToDate(b);
+        if (da && db) return da + ' - ' + db;
+        return _;
+      }
+    );
+
+    out = out.replace(
+      /^\s*(\d{3,4})\s*$/,
+      function(_, a){
+        const da = compactDigitsToDate(a);
+        return da || _;
+      }
+    );
+
+    return out;
+  }
+
+  function normalizeLeadingDateForDateRole(text){
+    let out = String(text || '').trim();
+
+    out = normalizeCompactDateInput(out);
+    out = normalizeSlashDateString(out);
+
+    const leadingDatePattern = /^(0*\d{1,2}\/0*\d{1,2}(?:\s*-\s*0*\d{1,2}\/0*\d{1,2})?)(\s*)([\s\S]*)$/;
+    const match = out.match(leadingDatePattern);
+
+    if (!match) return out;
+
+    const datePart = normalizeSlashDateString(match[1]).replace(/\s*-\s*/g, ' - ');
+    const rest = match[3] || '';
+
+    if (rest) return datePart + ' ' + rest.replace(/^\s+/, '');
+    return datePart;
+  }
+
+  function applyNumericRules(text, role, options){
+    let out = String(text || '');
+
+    if (role === 'date') {
+      out = normalizeLeadingDateForDateRole(out);
+
+      const match = out.match(/^(0*\d{1,2}\/0*\d{1,2}(?:\s*-\s*0*\d{1,2}\/0*\d{1,2})?)(\s*)([\s\S]*)$/);
+
+      if (!match) {
+        return applyStandardNumericRules(out, options);
+      }
+
+      const datePart = match[1];
+      const spacer = match[2] || '';
+      const rest = match[3] || '';
+
+      if (!rest) return datePart;
+
+      return datePart + spacer + applyStandardNumericRules(rest, options);
+    }
+
+    return applyStandardNumericRules(out, options);
+  }
+
+  function makeToken(prefix, index){
+    return '__' + prefix + '_' + index + '__';
+  }
+
+  function protectExcludedSegments(text, excludeText){
+    let out = String(text || '');
+    const protectedMap = [];
+
+    const excludes = splitList(excludeText);
+    excludes.forEach(function(ex){
+      if (!ex) return;
+
+      const pattern = new RegExp(escapeRegExp(ex), 'g');
+      out = out.replace(pattern, function(match){
+        const token = makeToken('EXCLUDE', protectedMap.length);
+        protectedMap.push({
+          token: token,
+          value: match
+        });
+        return token;
+      });
+    });
+
+    return {
+      text: out,
+      protectedMap: protectedMap
+    };
+  }
+
+  function restoreExcludedSegments(text, protectedMap){
+    let out = String(text || '');
+    (protectedMap || []).forEach(function(item){
+      out = out.replace(item.token, item.value);
+    });
+    return out;
+  }
+
+  function calcUnits(str){
+    let units = 0;
+    const chars = String(str || '');
+    for (let i = 0; i < chars.length; i++) {
+      const ch = chars[i];
+      if (ch === ',') units += 1;
+      else if (/\p{Script=Han}/u.test(ch)) units += 1;
+      else units += 0.5;
+    }
+    return units;
+  }
+
+  function trimTextToLimit(str, limit){
+    if (!limit || !isFinite(limit)) return String(str || '');
+
+    let out = '';
+    let units = 0;
+    const chars = String(str || '');
+
+    for (let i = 0; i < chars.length; i++) {
+      const ch = chars[i];
+      const next = (ch === ',') ? 1 : (/\p{Script=Han}/u.test(ch) ? 1 : 0.5);
+      if (units + next > limit) break;
+      out += ch;
+      units += next;
+    }
+
+    return out;
+  }
+
+  /*
+   * 蝦幣金額必須先於 banwords.rules.json 規則保護。
+   * 規則檔內有「\$\d+\s*蝦幣 -> 蝦幣」等規則；若直接執行，
+   * `$2000蝦幣` 會整段被替換成「蝦幣」，連 2000 都消失。
+   * 這裡只針對「蝦幣＋數字」或「數字＋蝦幣」完整片段建立暫存 token，
+   * 正規化為不含 $ 的千分位格式，再讓其他禁用語繼續處理。
+   */
+  function protectShopeeCoinAmounts(text){
+    let out = String(text || '');
+    const protectedMap = [];
+
+    function keep(value){
+      const token = makeAlphaToken('COINAMOUNT', protectedMap.length);
+      protectedMap.push({ token: token, value: value });
+      return token;
+    }
+
+    /* 蝦幣$2000／蝦幣 2,000／蝦幣回饋$2000 */
+    out = out.replace(/(蝦幣回饋|蝦幣)\s*\$?\s*([\d,]+)/g, function(match, keyword, digits){
+      const clean = String(digits || '').replace(/,/g, '');
+      if (!/^\d+$/.test(clean)) return match;
+      return keep(keyword + formatNumericToken(clean, false));
+    });
+
+    /* $2000蝦幣／2,000 蝦幣／$2000蝦幣回饋 */
+    out = out.replace(/\$?\s*([\d,]+)\s*(蝦幣回饋|蝦幣)/g, function(match, digits, keyword){
+      const clean = String(digits || '').replace(/,/g, '');
+      if (!/^\d+$/.test(clean)) return match;
+      return keep(formatNumericToken(clean, false) + keyword);
+    });
+
+    return { text: out, protectedMap: protectedMap };
+  }
+
+  function restoreProtectedMap(text, protectedMap){
+    let out = String(text || '');
+    (protectedMap || []).forEach(function(item){
+      out = out.split(item.token).join(item.value);
+    });
+    return out;
+  }
+
+  /*
+   * 全域「永遠保留」清單：不論規則的排除欄（exclude）怎麼設定，
+   * 這裡列出的詞一律會在所有禁用語規則套用前被保護起來，
+   * 處理完畢後再還原，確保像「百搭」這種詞不會被「百」這類
+   * 單字禁用語誤傷。可用 banwordEngine.setAlwaysAllowedTerms()
+   * 動態調整清單。
+   */
+  let alwaysAllowedTerms = ['百搭'];
+
+  function getAlwaysAllowedTerms(){
+    return alwaysAllowedTerms.slice();
+  }
+
+  function setAlwaysAllowedTerms(terms){
+    alwaysAllowedTerms = Array.isArray(terms)
+      ? terms.map(function(t){ return String(t || '').trim(); }).filter(Boolean)
+      : [];
+    return alwaysAllowedTerms.slice();
+  }
+
+  function protectAlwaysAllowedTerms(text){
+    let out = String(text || '');
+    const protectedMap = [];
+
+    alwaysAllowedTerms.forEach(function(term){
+      if (!term) return;
+      const pattern = new RegExp(escapeRegExp(term), 'g');
+      out = out.replace(pattern, function(match){
+        const token = makeAlphaToken('ALWAYSOK', protectedMap.length);
+        protectedMap.push({ token: token, value: match });
+        return token;
+      });
+    });
+
+    return { text: out, protectedMap: protectedMap };
+  }
+
+  function transformText(text, role, options){
+    const original = String(text || '');
+    let out = original;
+    const messages = [];
+    let changed = false;
+    let blocked = false;
+
+    const sanitizedBeforeRules = sanitizeAllowedCharacters(out, role);
+    if (sanitizedBeforeRules !== out) {
+      out = sanitizedBeforeRules;
+      changed = true;
+    }
+
+    /* 先保護蝦幣金額，避免規則的正規式替換把數字整段吃掉。 */
+    const shopeeCoinProtected = protectShopeeCoinAmounts(out);
+    out = shopeeCoinProtected.text;
+
+    /* 再保護全域永遠允許的詞（例如「百搭」），避免被單字禁用語誤傷。 */
+    const alwaysAllowedProtected = protectAlwaysAllowedTerms(out);
+    out = alwaysAllowedProtected.text;
+
+    getRules().forEach(function(rule){
+      if (!rule.keyword) return;
+      if (options && options.numeralExempt && isChineseNumeralRule(rule)) return;
+      /* 品牌名不限特殊符號：banwords.rules.json 裡純符號的規則（! ? . " =+ ~）不套用，
+         含文字的一般禁用語照常檢查。 */
+      if (role === '品牌名' && !/[\p{Script=Han}\p{L}\p{N}]/u.test(String(rule.keyword))) return;
+
+      const protectedResult = protectExcludedSegments(out, rule.exclude);
+      let workingText = protectedResult.text;
+      const protectedMap = protectedResult.protectedMap;
+
+      if (!testKeyword(workingText, rule.keyword)) {
+        out = restoreExcludedSegments(workingText, protectedMap);
+        return;
+      }
+
+      const replacement = parseReplacement(rule.rule);
+
+      if (String(rule.rule || '').indexOf('自動改成') === 0 && replacement) {
+        const next = replaceKeyword(workingText, rule.keyword, replacement);
+        if (next !== workingText) {
+          workingText = next;
+          changed = true;
+          if (rule.message) messages.push(rule.message);
+        }
+      } else if (rule.rule === '直接無法輸入') {
+        const next = removeKeyword(workingText, rule.keyword);
+        if (next !== workingText) {
+          workingText = next;
+          changed = true;
+          blocked = true;
+          if (rule.message) messages.push(rule.message);
+        }
+      }
+
+      out = restoreExcludedSegments(workingText, protectedMap);
+    });
+
+    /* 還原全域永遠允許的詞。 */
+    out = restoreProtectedMap(out, alwaysAllowedProtected.protectedMap);
+
+    /* 還原已正規化的蝦幣金額，再執行其他一般數字規則。 */
+    out = restoreProtectedMap(out, shopeeCoinProtected.protectedMap);
+
+    /* 品牌名不套數字規則（不加 $、不加千分位），避免 7-ELEVEN 變成 $7-ELEVEN。 */
+    const adjusted = role === '品牌名' ? out : applyNumericRules(out, role, options);
+    if (adjusted !== out) {
+      out = adjusted;
+      changed = true;
+    }
+
+    const sanitizedAfterRules = sanitizeAllowedCharacters(out, role);
+    if (sanitizedAfterRules !== out) {
+      out = sanitizedAfterRules;
+      changed = true;
+    }
+
+    // - 左右補空格：清掉 - 周圍任意空白後補成 ' - '（不含字串開頭的負號）
+    if (role !== '品牌名') out = out.replace(/(?<=.)[ \t]*-[ \t]*(?=\S)/g, ' - ');
+
+    out = out.replace(/\s{2,}/g, ' ').trim();
+
+    const uniqueMessages = Array.from(new Set(messages));
+    return {
+      text: out,
+      changed: changed || out !== original,
+      blocked: blocked,
+      message: uniqueMessages.join('；'),
+      messages: uniqueMessages,
+      duration: 4000
+    };
+  }
+
+  function applyToElement(el, options){
+    options = options || {};
+
+    // Blur-only safety guard:
+    // Do not format while the user is actively typing.
+    // Blur callers must pass { force: true }.
+    if (
+      el &&
+      el.isContentEditable &&
+      global.document &&
+      document.activeElement === el &&
+      !options.force
+    ) {
+      const currentText = (options.getText || getTextFromElement)(el);
+      return {
+        text: currentText,
+        changed: false,
+        blocked: false,
+        message: '',
+        messages: [],
+        duration: 0,
+        skipped: 'active-editing'
+      };
+    }
+
+    const role = options.role || (el && el.dataset ? el.dataset.role : '');
+    const getText = options.getText || getTextFromElement;
+    const before = getText(el);
+    let dollarExempt = [];
+    if (el && el.dataset && el.dataset.dollarExempt) {
+      try { dollarExempt = JSON.parse(el.dataset.dollarExempt); } catch(_) {}
+    }
+    const numeralExempt = !!(el && el.dataset && el.dataset.numeralExempt === '1');
+    const result = transformText(before, role, { dollarExempt: dollarExempt, numeralExempt: numeralExempt });
+
+    if (el && result.text !== before) {
+      const counter = el.querySelector('.counter');
+      el.textContent = result.text;
+      if (counter) el.appendChild(counter);
+    }
+
+    if (el) {
+      if (result.blocked) el.classList.add('audit-error');
+      else el.classList.remove('audit-error');
+    }
+
+    return result;
+  }
+
+  function getEditablePlainText(el){
+    if (!el) return '';
+    const clone = el.cloneNode(true);
+    clone.querySelectorAll('.counter,.audit-tip').forEach(function(node){
+      node.remove();
+    });
+    return (clone.textContent || '').replace(/ /g, ' ');
+  }
+
+  function setEditableText(el, text){
+    if (!el) return;
+    const counter = el.querySelector('.counter');
+    el.textContent = text;
+    if (counter) el.appendChild(counter);
+  }
+
+  function installLiveInputGuards(){
+    if (!global.document || !document.querySelectorAll) return;
+
+    document.querySelectorAll('[contenteditable="true"]').forEach(function(el){
+      if (el.dataset.banwordLiveGuardBound === '1') return;
+      el.dataset.banwordLiveGuardBound = '1';
+
+      const role = el.dataset.role || '';
+      const limit = parseFloat(el.dataset.limit || '');
+
+      el.addEventListener('beforeinput', function(e){
+        if (e.inputType === 'insertParagraph' || e.inputType === 'insertLineBreak') {
+          e.preventDefault();
+          return;
+        }
+
+        if (typeof e.data === 'string' && e.data) {
+          const sanitizedIncoming = sanitizeAllowedCharacters(e.data, role);
+          if (!sanitizedIncoming) {
+            e.preventDefault();
+            return;
+          }
+        }
+      });
+
+      function normalizeLiveEditable(){
+        if (global.document && document.activeElement === el) return;
+
+        const raw = getEditablePlainText(el);
+        let dollarExempt = [];
+        if (el.dataset && el.dataset.dollarExempt) {
+          try { dollarExempt = JSON.parse(el.dataset.dollarExempt); } catch(_) {}
+        }
+        const numeralExempt = !!(el.dataset && el.dataset.numeralExempt === '1');
+        const result = transformText(raw, role, { dollarExempt: dollarExempt, numeralExempt: numeralExempt });
+
+        if (result.text !== raw) {
+          setEditableText(el, result.text);
+        }
+
+        if (result.blocked) el.classList.add('audit-error');
+        else el.classList.remove('audit-error');
+      }
+
+      // Only normalize after the user leaves the editing area.
+      // This prevents JS from rewriting text while the user is typing.
+      el.addEventListener('blur', function(){
+        // Use setTimeout to ensure activeElement has updated before we check.
+        setTimeout(normalizeLiveEditable, 0);
+      });
+
+      el.addEventListener('paste', function(e){
+        const text = (e.clipboardData && e.clipboardData.getData('text/plain')) || '';
+        const sanitized = sanitizeAllowedCharacters(text, role);
+        if (text !== sanitized) {
+          e.preventDefault();
+          try {
+            document.execCommand('insertText', false, sanitized);
+          } catch (err) {
+            setEditableText(el, sanitizeAllowedCharacters(getEditablePlainText(el) + sanitized, role));
+          }
+        }
+      });
+    });
+  }
+
+  if (global.document) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', installLiveInputGuards);
+    } else {
+      installLiveInputGuards();
+    }
+  }
+
+  global.__BANWORD_ENGINE_READY = true;
+  console.log('[banword] engine ready: blur-only combined');
+
+  global.banwordEngine = {
+    rules: currentRules,
+    getRules: getRules,
+    setRules: function(rules){
+      this.rules = setRules(rules);
+      return this.rules;
+    },
+    convertExcelRowsToRules: convertExcelRowsToRules,
+    loadRulesFromExcelArrayBuffer: function(arrayBuffer){
+      this.rules = loadRulesFromExcelArrayBuffer(arrayBuffer);
+      return this.rules;
+    },
+    getTextFromElement: getTextFromElement,
+    transformText: transformText,
+    applyToElement: applyToElement,
+    sanitizeAllowedCharacters: sanitizeAllowedCharacters,
+    calcUnits: calcUnits,
+    trimTextToLimit: trimTextToLimit,
+    getAlwaysAllowedTerms: getAlwaysAllowedTerms,
+    setAlwaysAllowedTerms: setAlwaysAllowedTerms
+  };
+})(window);
+</script>
+  <script>/* 內建禁用語規則（與 banwords.rules.json 相同）；以網頁方式開啟時會改讀同層的 banwords.rules.json。 */
+window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自動改成\"灑\"","message":"","exclude":""},{"row":2,"scope":"出現","keyword":"購物金","rule":"自動改成\"優惠券\"","message":"","exclude":""},{"row":3,"scope":"出現","keyword":"抵用券","rule":"自動改成\"優惠券\"","message":"","exclude":""},{"row":4,"scope":"出現","keyword":"折價券","rule":"自動改成\"優惠券\"","message":"","exclude":""},{"row":5,"scope":"出現","keyword":"蝦皮券","rule":"自動改成\"優惠券\"","message":"","exclude":""},{"row":6,"scope":"出現","keyword":"蝦幣券","rule":"自動改成\"優惠券\"","message":"","exclude":""},{"row":7,"scope":"出現","keyword":"折扣券","rule":"自動改成\"優惠券\"","message":"","exclude":""},{"row":8,"scope":"出現","keyword":"$蝦幣","rule":"自動改成\"蝦幣\"","message":"","exclude":""},{"row":9,"scope":"出現","keyword":"蝦幣$","rule":"自動改成\"蝦幣\"","message":"","exclude":""},{"row":10,"scope":"出現","keyword":"\\$\\d+\\s*蝦幣","rule":"自動改成\"蝦幣\"","message":"","exclude":""},{"row":11,"scope":"出現","keyword":"元","rule":"直接無法輸入","message":"","exclude":"萬元、百元、千元，元祖"},{"row":12,"scope":"出現","keyword":"蝦幣*元","rule":"直接無法輸入","message":"","exclude":""},{"row":13,"scope":"出現","keyword":"*元蝦幣","rule":"直接無法輸入","message":"","exclude":""},{"row":14,"scope":"出現","keyword":"*倍蝦幣","rule":"直接無法輸入","message":"","exclude":""},{"row":15,"scope":"出現","keyword":"賺","rule":"直接無法輸入","message":"","exclude":"賺錢、賺到、賺翻、賺爛"},{"row":16,"scope":"出現","keyword":"賺取","rule":"直接無法輸入","message":"","exclude":""},{"row":17,"scope":"出現","keyword":"賣蝦幣","rule":"直接無法輸入","message":"","exclude":""},{"row":18,"scope":"出現","keyword":"up","rule":"自動改成\"起\"","message":"","exclude":""},{"row":19,"scope":"出現","keyword":"商城狂購節","rule":"直接無法輸入","message":"","exclude":""},{"row":20,"scope":"出現","keyword":"蝦皮吃貨節","rule":"直接無法輸入","message":"","exclude":""},{"row":21,"scope":"出現","keyword":"蝦皮中元節","rule":"直接無法輸入","message":"","exclude":""},{"row":22,"scope":"出現","keyword":"蝦皮時尚週","rule":"直接無法輸入","message":"","exclude":""},{"row":23,"scope":"出現","keyword":"18號","rule":"直接無法輸入","message":"","exclude":""},{"row":24,"scope":"出現","keyword":"25號","rule":"直接無法輸入","message":"","exclude":""},{"row":25,"scope":"出現","keyword":"18節","rule":"直接無法輸入","message":"","exclude":""},{"row":26,"scope":"出現","keyword":"25節","rule":"直接無法輸入","message":"","exclude":""},{"row":27,"scope":"出現","keyword":"最強","rule":"自動改成\"超\"","message":"","exclude":""},{"row":28,"scope":"出現","keyword":"最便宜","rule":"自動改成\"超\"","message":"","exclude":""},{"row":29,"scope":"出現","keyword":"最低價","rule":"自動改成\"超\"","message":"","exclude":""},{"row":30,"scope":"出現","keyword":"最優惠","rule":"自動改成\"超\"","message":"","exclude":""},{"row":31,"scope":"出現","keyword":"最大牌","rule":"自動改成\"超\"","message":"","exclude":""},{"row":32,"scope":"出現","keyword":"最佳","rule":"直接無法輸入","message":"","exclude":""},{"row":33,"scope":"出現","keyword":"最大品牌","rule":"自動改成\"超\"","message":"","exclude":""},{"row":34,"scope":"出現","keyword":"效果最好","rule":"自動改成\"超\"","message":"","exclude":""},{"row":35,"scope":"出現","keyword":"年度最強","rule":"自動改成\"超\"","message":"","exclude":""},{"row":36,"scope":"出現","keyword":"最划算","rule":"自動改成\"超\"","message":"","exclude":""},{"row":37,"scope":"出現","keyword":"競網最便宜","rule":"自動改成\"超\"","message":"","exclude":""},{"row":38,"scope":"出現","keyword":"獨家","rule":"自動改成\"限定\"","message":"","exclude":""},{"row":39,"scope":"出現","keyword":"第一","rule":"直接無法輸入","message":"","exclude":""},{"row":40,"scope":"出現","keyword":"No1","rule":"直接無法輸入","message":"","exclude":""},{"row":41,"scope":"出現","keyword":"No.1","rule":"直接無法輸入","message":"","exclude":""},{"row":42,"scope":"出現","keyword":"No,1","rule":"直接無法輸入","message":"","exclude":""},{"row":43,"scope":"出現","keyword":"專屬","rule":"自動改成\"限定\"","message":"","exclude":""},{"row":44,"scope":"出現","keyword":"VIP","rule":"自動改成\"限定\"","message":"","exclude":""},{"row":45,"scope":"出現","keyword":"拚","rule":"自動改成\"拼\"","message":"","exclude":""},{"row":46,"scope":"出現","keyword":"卷","rule":"自動改成\"券\"","message":"","exclude":""},{"row":47,"scope":"出現","keyword":"周","rule":"自動改成\"週\"","message":"","exclude":"周邊"},{"row":48,"scope":"出現","keyword":"千","rule":"直接無法輸入","message":"","exclude":"滿千、折千、千萬"},{"row":49,"scope":"出現","keyword":"仟","rule":"直接無法輸入","message":"","exclude":"滿仟、折仟"},{"row":50,"scope":"出現","keyword":"百","rule":"直接無法輸入","message":"","exclude":"德國百靈、百萬、滿百、折百、百元"},{"row":51,"scope":"出現","keyword":"~","rule":"自動改成\"-\"","message":"","exclude":""},{"row":52,"scope":"出現","keyword":"!","rule":"直接無法輸入","message":"","exclude":""},{"row":53,"scope":"出現","keyword":"?","rule":"直接無法輸入","message":"","exclude":""},{"row":54,"scope":"出現","keyword":"=+","rule":"直接無法輸入","message":"","exclude":""},{"row":55,"scope":"出現","keyword":".","rule":"直接無法輸入","message":"","exclude":""},{"row":56,"scope":"出現","keyword":"\"","rule":"直接無法輸入","message":"","exclude":""},{"row":57,"scope":"出現","keyword":"一","rule":"自動改成\"1\"","message":"","exclude":"一級、一站搞定、一級節能、一級能效、均一價、一日限定、星期一、一日、一鍵、一次、一代"},{"row":58,"scope":"出現","keyword":"二","rule":"自動改成\"2\"","message":"","exclude":"星期二、二代、不二"},{"row":59,"scope":"出現","keyword":"三","rule":"自動改成\"3\"","message":"","exclude":"三星、三麗鷗、三得利、三槍牌、三菱、星期三、三代"},{"row":60,"scope":"出現","keyword":"四","rule":"自動改成\"4\"","message":"","exclude":"星期四、四季、四代"},{"row":61,"scope":"出現","keyword":"五","rule":"自動改成\"5\"","message":"","exclude":"黑五、星期五、五代、五木"},{"row":62,"scope":"出現","keyword":"六","rule":"自動改成\"6\"","message":"","exclude":"星期六、六代"},{"row":63,"scope":"出現","keyword":"七","rule":"自動改成\"7\"","message":"","exclude":"七星、七代、七夕"},{"row":64,"scope":"出現","keyword":"八","rule":"自動改成\"8\"","message":"","exclude":"八代"},{"row":65,"scope":"出現","keyword":"九","rule":"自動改成\"9\"","message":"","exclude":"九代"},{"row":66,"scope":"出現","keyword":"十","rule":"自動改成\"10\"","message":"","exclude":"十全、十美、十代"},{"row":67,"scope":"出現","keyword":"劵","rule":"自動改成\"券\"","message":"","exclude":""},{"row":68,"scope":"出現","keyword":"兩","rule":"自動改成\"2\"","message":"","exclude":"兩用、2兩"}];
+</script>
   <script>(function() {
   "use strict";
   const C = PMAXCore, $ = selector => document.querySelector(selector);
   const storageKey = "pmax-order-editor-v3", roles = ["product1", "product2", "product3", "person", "vendor"];
+  // 全部重置 clears only this editor's data (Live Server origins are shared
+  // with other projects): pmax-* localStorage keys, the local IndexedDB and
+  // any pmax Cache Storage. It runs again on the next load so a save that was
+  // still in flight when the page reloaded cannot bring old data back.
+  const LOCAL_DB = "pmax-editor-local-v1", RESET_FLAG = "pmax-reset-pending";
+  // 說明書／教學影片網址：填入後按鈕直接開新分頁；說明書留空時顯示內建說明（與「使用教學」同步）。
+  const HELP_LINKS = { manual: "", video: "" };
+  let resetting = false;
+  function wipeLocalData() {
+    try { for (let i = localStorage.length - 1; i >= 0; i--) { const key = localStorage.key(i); if (key && /^pmax-/.test(key)) localStorage.removeItem(key); } } catch {}
+    const jobs = [];
+    try { if (window.indexedDB) jobs.push(new Promise(resolve => { const request = indexedDB.deleteDatabase(LOCAL_DB); request.onsuccess = request.onerror = request.onblocked = () => resolve(); })); } catch {}
+    try { if (window.caches) jobs.push(caches.keys().then(keys => Promise.all(keys.filter(key => /^pmax/i.test(key)).map(key => caches.delete(key)))).catch(() => {})); } catch {}
+    return Promise.all(jobs);
+  }
+  try { if (sessionStorage.getItem(RESET_FLAG)) { sessionStorage.removeItem(RESET_FLAG); wipeLocalData(); } } catch {}
   const roleLabels = { product1: "商品圖 1", product2: "商品圖 2", product3: "商品圖 3", person: "人物圖", vendor: "廠商 LOGO" };
   const list = $("#canvases"), cards = new Map(), assets = [];
   let contexts = [], currentId = "draft", activeId = C.ORDER[0], bookName = "", sourceMeta = {}, showGuides = false, importQueue = Promise.resolve(), uploadWarnings = [], errorMessage = "";
@@ -4846,7 +5827,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if (!C.THEMES.some(t => t.id === s.theme)) s.theme = "all";
     s.logo = C.validLogo(s.theme, s.logo);
     for (const key of ["title", "subtitle"]) {
-      s[key] = { text: typeof s[key]?.text === "string" ? s[key].text : d[key].text, color: C.cleanColor(s[key]?.color, d[key].color) };
+      s[key] = { text: typeof s[key]?.text === "string" ? s[key].text : d[key].text, color: C.cleanColor(s[key]?.color, d[key].color), ...(s[key]?.numberExempt === true ? { numberExempt: true } : {}) };
     }
     if (!s.images || typeof s.images !== "object") s.images = {};
     roles.forEach(role => { if (typeof s.images[role] !== "string") s.images[role] = ""; });
@@ -4859,6 +5840,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     return s;
   }
   function persist({record=true,group="edit",label="",merge=false}={}) {
+    if (resetting) return;
     try {
       const records = contexts.map(({ id, name, originalName, recoveredDate, visibility, imported, vendorTab, states, warnings, detected, mode, matched, visibleIds, sizeCount, originalCopy, readerWarnings }) => ({ id, name, originalName, recoveredDate, visibility, imported, vendorTab, states, warnings, detected, mode, matched, visibleIds, sizeCount, originalCopy, readerWarnings }));
       localStorage.setItem(storageKey, JSON.stringify({ contexts: records, currentId, activeId, bookName, sourceMeta, showGuides }));
@@ -5260,7 +6242,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if(item.productErrors?.length)throw new Error(item.productErrors.join("；"));
     if(item.logoError)throw new Error("LOGO 尚未完整載入，請確認平台與品牌圖檔。");
     const images=Array.from(item.board.querySelectorAll("img"));
-    for(const img of images){try{await img.decode();}catch{throw new Error("圖片尚未完整載入："+img.alt+"。請確認同層 img 資料夾與上傳素材。");}}
+    // A fully loaded image draws fine without decode(); Chrome can hold decode()
+    // forever while the page is not painting (background tab), so skip it.
+    for(const img of images){if(img.complete&&img.naturalWidth>0)continue;try{await img.decode();}catch{throw new Error("圖片尚未完整載入："+img.alt+"。請確認同層 img 資料夾與上傳素材。");}}
     for(const key of ["title","subtitle"]){const span=item.board.querySelector(`[data-copy="${key}"] span`);if(span.scrollWidth>textFrame(layout,layout.text[key]).width+1)throw new Error("主標或副標超出畫布寬度，請縮短文案後下載。");}
     images.sort((a,b)=>Number(getComputedStyle(a).zIndex||0)-Number(getComputedStyle(b).zIndex||0));
     function surface(){const canvas=document.createElement("canvas");canvas.width=layout.width;canvas.height=layout.height;return canvas;}
@@ -5355,6 +6339,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       const span = document.createElement("span"); span.textContent = s[key].text.replace(/[\r\n]+/g, " "); el.append(span); item.board.append(el);
     }
     const copy=copyBoxes(item,layout);item.copyKey=copyKey(copy);
+    for(const key of ["title","subtitle"])if(needsBanwordFix(key,s))setNote(id,`${banwordRoles[key]}含禁用語或格式需調整，可在左側「文案編輯」按「套用修正」。`);
     const promotedPerson=["product1","product2","product3"].some(role=>{const asset=roleMatch(s,role).asset;return asset&&PMAXProducts.mode(s,role,asset)==="person";});
     item.productErrors=[];item.productItems=productItems;
     for(const subject of layout.subjects){
@@ -5445,6 +6430,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       card.append(stage, note); list.append(card);
       cards.set(id, { card, board, stage, wrap, note, origin, theme, scale, tag, lock, messages: new Set() });
       card.addEventListener("click", () => activate(id));
+      board.addEventListener("dblclick", event => { const key = copyKeyAt(cards.get(id), event); if (!key) return; event.preventDefault(); event.stopPropagation(); startCopyEdit(id, key); });
       card.addEventListener("keydown", event => { if (event.target === card && ["Enter", " "].includes(event.key)) { event.preventDefault(); activate(id); } });
       renderBoard(id);
     }
@@ -5563,12 +6549,119 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if (copyTargets().length > 1) { const hint = document.createElement("p"); hint.className = "muted copy-link-hint"; hint.textContent = `本頁簽 ${copyTargets().length} 個尺寸一起更新；按畫布右上鎖頭可單獨修改。`; fields.append(hint); }
     for (const [key, label] of [["title", "主標"], ["subtitle", "副標"]]) {
       const s = state()[key], card = document.createElement("div"); card.className = "field-card";
-      card.innerHTML = `<label class="field-label" for="field-${key}">${label}文字</label><input type="text" class="text-input" id="field-${key}" autocomplete="off"><div class="field-bottom"><span>字級依版型固定</span><label class="color-control">字色<input type="color" aria-label="${label}字色"></label></div><div class="overflow-note" id="overflow-${key}" hidden>文案超出畫布可用寬度，請縮短文案後下載，避免裁切。</div>`;
-      const input = card.querySelector('input[type="text"]'), color = card.querySelector('input[type="color"]'); input.value = s.text.replace(/[\r\n]+/g," "); color.value = s.color;
-      input.addEventListener("input", () => { const ids = copyTargets(); for (const id of ids) { state(id)[key].text = input.value; state(id).manual = true; } markEdited("copy:"+activeId+":"+key); for (const id of ids) renderBoard(id); checkTextOverflow(activeId); });
+      card.innerHTML = `<label class="field-label" for="field-${key}">${label}文字</label><input type="text" class="text-input" id="field-${key}" autocomplete="off"><div class="field-bottom"><span>字級依版型固定</span><label class="color-control">字色<input type="color" aria-label="${label}字色"></label></div><div class="overflow-note" id="overflow-${key}" hidden>文案超出畫布可用寬度，請縮短文案後下載，避免裁切。</div><div class="banword-note" id="banword-${key}" role="status" hidden></div><label class="banword-exempt"><input type="checkbox" id="exempt-${key}">數字保持原樣（不加 $、千分位，不轉阿拉伯數字）</label>`;
+      const input = card.querySelector('input[type="text"]'), color = card.querySelector('input[type="color"]'), exempt = card.querySelector(`#exempt-${key}`); input.value = s.text.replace(/[\r\n]+/g," "); color.value = s.color; exempt.checked = s.numberExempt === true;
+      input.addEventListener("input", () => { const ids = copyTargets(); for (const id of ids) { state(id)[key].text = input.value; state(id).manual = true; } markEdited("copy:"+activeId+":"+key); for (const id of ids) renderBoard(id); checkTextOverflow(activeId); const note = $("#banword-"+key); if (note && note.dataset.kind === "warn") note.hidden = true; });
+      // 禁用語只在離開欄位或按 Enter 時檢查，打字當下不改字（比照 shopee2）。
+      input.addEventListener("change", () => commitCopy(key, input.value));
+      input.addEventListener("keydown", event => { if (event.key === "Enter" && !event.isComposing) { event.preventDefault(); input.blur(); } });
+      exempt.addEventListener("change", () => { const ids = copyTargets(); for (const id of ids) { state(id)[key].numberExempt = exempt.checked; state(id).manual = true; } markEdited("copy-exempt:"+activeId+":"+key); for (const id of ids) renderBoard(id); showBanwordAdvice(key); });
       color.addEventListener("input", () => { const ids = copyTargets(); for (const id of ids) { state(id)[key].color = color.value; state(id).manual = true; } markEdited("color:"+activeId+":"+key); for (const id of ids) renderBoard(id); }); fields.append(card);
+      showBanwordAdvice(key);
     }
+    const canvasHint = document.createElement("p"); canvasHint.className = "muted copy-link-hint"; canvasHint.textContent = "也可以在畫布上雙擊主標或副標直接修改，按 Enter 完成、Esc 取消。"; fields.append(canvasHint);
     checkTextOverflow(activeId);
+  }
+  // ── 禁用語：與 shopee2 相同的引擎與 banwords.rules.json ──
+  const banwordRoles = { title: "主標", subtitle: "副標" };
+  function banwordFix(key, text, s = state()) {
+    const engine = window.banwordEngine, source = String(text ?? "").replace(/[\r\n]+/g, " ");
+    if (!engine) return { text: source, changed: false, blocked: false, message: "" };
+    const exempt = s?.[key]?.numberExempt === true;
+    const dollarExempt = exempt ? [...new Set((source.match(/\d[\d,]*/g) || []).map(value => value.replace(/,/g, "")))] : [];
+    return engine.transformText(source, banwordRoles[key], { dollarExempt, numeralExempt: exempt });
+  }
+  const needsBanwordFix = (key, s) => { const text = String(s[key].text || "").replace(/[\r\n]+/g, " ").replace(/\s{2,}/g, " ").trim(); return banwordFix(key, text, s).text !== text; };
+  function showBanwordAdvice(key) {
+    const note = $("#banword-" + key); if (!note || !visibleIds().length) return;
+    const s = state(), text = String(s[key].text || "").replace(/[\r\n]+/g, " ").replace(/\s{2,}/g, " ").trim(), fix = banwordFix(key, text, s);
+    if (fix.text === text) { if (note.dataset.kind === "warn") note.hidden = true; return; }
+    note.dataset.kind = "warn"; note.className = "banword-note warn"; note.replaceChildren();
+    const message = document.createElement("span"); message.textContent = `含禁用語或格式需調整，建議改成「${fix.text}」` + (fix.message ? "（" + fix.message + "）" : "") + "。";
+    const apply = document.createElement("button"); apply.type = "button"; apply.className = "link-button"; apply.textContent = "套用修正";
+    apply.addEventListener("click", () => commitCopy(key, state()[key].text));
+    note.append(message, apply); note.hidden = false;
+  }
+  let toastTimer = null;
+  function toast(message, kind = "info") {
+    let node = $("#appToast");
+    if (!node) { node = document.createElement("div"); node.id = "appToast"; node.className = "app-toast"; node.setAttribute("role", "status"); document.body.append(node); }
+    node.textContent = message; node.dataset.kind = kind; node.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { node.hidden = true; }, 4500);
+  }
+  // Apply the banned-word rules to a finished edit, update every linked size,
+  // and say what changed (field note + toast).
+  function commitCopy(key, value, { silent = false } = {}) {
+    if (!visibleIds().length) return null;
+    const before = String(value ?? "").replace(/[\r\n]+/g, " "), result = banwordFix(key, before), ids = copyTargets();
+    for (const id of ids) { state(id)[key].text = result.text; state(id).manual = true; }
+    markEdited("copy:" + activeId + ":" + key);
+    for (const id of ids) renderBoard(id);
+    const input = $("#field-" + key); if (input && input.value !== result.text) input.value = result.text;
+    const note = $("#banword-" + key), label = banwordRoles[key];
+    if (result.text !== before.replace(/\s{2,}/g, " ").trim()) {
+      const summary = `${label}已依禁用語規則修正：「${before.trim()}」→「${result.text}」` + (result.message ? "（" + result.message + "）" : "");
+      if (note) { note.dataset.kind = "done"; note.className = "banword-note" + (result.blocked ? " blocked" : ""); note.textContent = summary; note.hidden = false; }
+      if (!silent) toast(summary, result.blocked ? "warn" : "info");
+    } else if (note) note.hidden = true;
+    checkTextOverflow(activeId);
+    return result;
+  }
+  // ── 在畫布上直接編輯主／副標：雙擊文字，Enter 完成、Esc 取消 ──
+  let copyEdit = null;
+  function copyKeyAt(item, event) {
+    for (const key of ["subtitle", "title"]) {
+      const span = item.board.querySelector(`[data-copy="${key}"] span`); if (!span) continue;
+      const r = span.getBoundingClientRect(), pad = 8;
+      if (event.clientX >= r.left - pad && event.clientX <= r.right + pad && event.clientY >= r.top - pad && event.clientY <= r.bottom + pad) return key;
+    }
+    return null;
+  }
+  function startCopyEdit(id, key) {
+    if (copyEdit) finishCopyEdit();
+    if (id !== activeId) activate(id);
+    const item = cards.get(id), layer = item?.board.querySelector(`[data-copy="${key}"]`), span = layer?.querySelector("span"); if (!span) return;
+    for (const other of cards.values()) other.interaction?.flush?.();
+    copyEdit = { id, key, span, layer, original: state(id)[key].text };
+    layer.classList.add("editing"); span.spellcheck = false;
+    try { span.contentEditable = "plaintext-only"; } catch { span.contentEditable = "true"; }
+    if (span.contentEditable !== "plaintext-only") span.contentEditable = "true";
+    span.addEventListener("input", onCopyEditInput); span.addEventListener("keydown", onCopyEditKey); span.addEventListener("blur", onCopyEditBlur);
+    span.addEventListener("paste", onCopyEditPaste);
+    span.focus({ preventScroll: true });
+    const range = document.createRange(); range.selectNodeContents(span); const selection = getSelection(); selection.removeAllRanges(); selection.addRange(range);
+  }
+  function onCopyEditInput() {
+    if (!copyEdit) return;
+    const { id, key, span } = copyEdit, value = span.textContent.replace(/[\r\n]+/g, " ");
+    const ids = copyTargets(); for (const target of ids) { state(target)[key].text = value; state(target).manual = true; }
+    markEdited("copy:" + id + ":" + key);
+    for (const target of ids) if (target !== id) renderBoard(target);
+    const input = $("#field-" + key); if (input) input.value = value;
+    checkTextOverflow(activeId);
+  }
+  function onCopyEditKey(event) {
+    if (event.isComposing) return;
+    if (event.key === "Enter") { event.preventDefault(); finishCopyEdit(); }
+    else if (event.key === "Escape") { event.preventDefault(); finishCopyEdit({ cancel: true }); }
+  }
+  function onCopyEditBlur() { setTimeout(() => { if (copyEdit && document.activeElement !== copyEdit.span) finishCopyEdit(); }, 0); }
+  function onCopyEditPaste(event) {
+    event.preventDefault();
+    const text = (event.clipboardData?.getData("text/plain") || "").replace(/[\r\n]+/g, " ");
+    document.execCommand("insertText", false, text);
+  }
+  function finishCopyEdit({ cancel = false } = {}) {
+    if (!copyEdit) return;
+    const { key, span, layer, original } = copyEdit; copyEdit = null;
+    span.removeEventListener("input", onCopyEditInput); span.removeEventListener("keydown", onCopyEditKey); span.removeEventListener("blur", onCopyEditBlur); span.removeEventListener("paste", onCopyEditPaste);
+    span.contentEditable = "false"; layer.classList.remove("editing"); getSelection()?.removeAllRanges();
+    if (cancel) {
+      const ids = copyTargets(); for (const target of ids) state(target)[key].text = original;
+      markEdited("copy:" + activeId + ":" + key); for (const target of ids) renderBoard(target);
+      const input = $("#field-" + key); if (input) input.value = original; showBanwordAdvice(key); checkTextOverflow(activeId); return;
+    }
+    commitCopy(key, span.textContent);
   }
   function drawAssetControls() {
     const s = state(), picker = $("#backgroundPicker"); picker.replaceChildren();
@@ -5616,25 +6709,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   }
   // Left 「商品圖片」: upload into the empty slots and swap per slot; the right
   // panel keeps the detailed tools.
-  function drawProductSlots(){
-    const host=$("#productSlots");host.replaceChildren();
-    const has=visibleIds().length>0;$("#productDrop").setAttribute("aria-disabled",String(!has));if(!has)return;
-    const s=state(),layout=layoutFor(activeId);
-    for(const role of ["product1","product2","product3"]){
-      if(!PMAXProducts.frameFor(layout,role))continue;
-      const row=document.createElement("div");row.className="product-slot";
-      const label=document.createElement("label");label.textContent=roleLabels[role];label.htmlFor="slot-"+role+"-picker";
-      const line=document.createElement("div");line.className="product-slot-row";
-      const wrap=document.createElement("div");wrap.className="select-wrap";
-      const select=document.createElement("select");select.id="slot-"+role;fillImageOptions(select,role);
-      select.addEventListener("change",()=>assignImage(role,select.value));
-      wrap.append(select,imagePicker(select,roleLabels[role]));
-      const edit=document.createElement("button");edit.type="button";edit.className="secondary";edit.textContent="細部編輯";edit.disabled=!roleMatch(s,role).asset;
-      edit.title="在右側調整這張商品圖：編輯、陰影、旋轉、縮放";
-      edit.addEventListener("click",()=>{const item=cards.get(activeId);if(item)item.selectedRole=role;scrollImageTools(role);});
-      line.append(wrap,edit);row.append(label,line);host.append(row);
-    }
-  }
+  function drawProductSlots(){$("#productDrop").setAttribute("aria-disabled",String(!visibleIds().length));}
   function uploadProductImages(files){
     const images=Array.from(files||[]).filter(file=>/\.(png|jpe?g|webp|gif|svg|psd)$/i.test(file.name));
     if(!images.length){if(files?.length){errorMessage="商品圖請上傳 PNG、JPG、WEBP、GIF、SVG 或 PSD 圖檔。";updateStatus();}return;}
@@ -5658,7 +6733,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   }
   function drawImageFields() {
     const parent = $("#imageFields"); closeImagePicker(); parent.replaceChildren();
-    $("#imagePanelCaption").textContent=(state().outputFile||$("#activeSize").textContent)+" · "+(state().layoutLinked===false?"獨立編輯":"跨版位連動");
+    $("#imagePanelCaption").textContent=(state().outputFile||`${layoutFor(activeId).width} × ${layoutFor(activeId).height} px`)+" · "+(state().layoutLinked===false?"獨立編輯":"跨版位連動");
     $("#shadowMaskToggle").checked=state().shadowMaskEnabled!==false;
     for (const role of roles) {
       const row = document.createElement("div"); row.className = "image-field";row.dataset.imageRole=role;
@@ -5710,13 +6785,13 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   function drawEditor() {
     const hasCanvas = visibleIds().length > 0;
     $("#shadowMaskToggle").disabled=!hasCanvas;$("#vendorWhiteBg").disabled=!hasCanvas;$("#vendorWhiteLogo").disabled=$("#vendorBlackLogo").disabled=!hasCanvas;$("#resetBtn").disabled = !hasCanvas; $("#logoSelect").disabled = !hasCanvas;
-    $("#activeBrand").textContent = hasCanvas ? state().brandName || "" : "";
+    
     if (!hasCanvas) {
-      $("#activeSize").textContent = "本頁沒有尺寸需求";$("#imagePanelCaption").textContent="本頁沒有尺寸需求";
-      ["#backgroundPicker", "#fields", "#imageFields", "#logoSelect", "#productSlots"].forEach(selector => $(selector).replaceChildren());
+      $("#imagePanelCaption").textContent="本頁沒有尺寸需求";
+      ["#backgroundPicker", "#fields", "#imageFields", "#logoSelect"].forEach(selector => $(selector).replaceChildren());
       $("#logoPreview").removeAttribute("src"); $("#logoRule").textContent = ""; drawBrandLogo(); return;
     }
-    const l = layoutFor(activeId); $("#activeSize").textContent = `${l.width} × ${l.height} px`; drawAssetControls(); drawCopyFields(); drawImageFields();
+    drawAssetControls(); drawCopyFields(); drawImageFields();
   }
   function copyBaseline(states) { return Object.fromEntries(Object.keys(states).map(id => [id, JSON.parse(JSON.stringify({ title: states[id].title, subtitle: states[id].subtitle }))])); }
   // Tabs show the worksheet's own name exactly as written in the workbook
@@ -5731,13 +6806,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     drawSheetTabs(imported);
     updateSheetNavigation();
     const sizeCount = new Set(visibleIds().map(id => state(id).layoutId || id)).size;
-    $("#previewTitle").textContent = context().vendorTab ? "畫布" : "工單版型";
-    $("#sheetCaption").textContent = context().vendorTab ? `${sheetLabel(context())} · ${sizeCount} 種尺寸，商品與文案跨尺寸連動` : `${sheetLabel(context())} · ${visibleIds().length} 筆需求，${sizeCount} 種尺寸`;
+    $("#sheetTabs").title = context().vendorTab ? `${sheetLabel(context())} · ${sizeCount} 種尺寸，商品與文案跨尺寸連動` : `${sheetLabel(context())} · ${visibleIds().length} 筆需求，${sizeCount} 種尺寸`;
   }
   function drawSheetTabs(imported=contexts.some(ctx=>ctx.imported)){
     const strip=$("#sheetTabs");
     if(!imported){
-      const empty=document.createElement("span");empty.className="sheet-tabs-empty";empty.textContent="尚未建立頁簽，按右側 ＋ 新增";
+      const empty=document.createElement("span");empty.className="sheet-tabs-empty";empty.textContent="尚未建立版位，按左側「新增版位」開始";
       strip.replaceChildren(empty);strip.dataset.signature="";updateSheetTabFade();return;
     }
     // Rebuild only when the tab list itself changed, so switching keeps the
@@ -5803,7 +6877,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     drawPlacementNotice();
     if (errorMessage) { status.textContent = errorMessage; return; }
     const summary = document.createElement("strong");
-    summary.textContent = ctx.vendorTab ? `「${ctx.name}」共 ${visibleIds().length} 個尺寸` : ctx.imported ? `「${ctx.name}」已載入 ${visibleIds().length} 筆尺寸需求` : "可匯入工單（連同圖片），或按上方 ＋ 建立頁簽。";
+    summary.textContent = ctx.vendorTab ? `「${ctx.name}」共 ${visibleIds().length} 個尺寸` : ctx.imported ? `「${ctx.name}」已載入 ${visibleIds().length} 筆尺寸需求` : "可按上方「新增版位」開始，或從下方匯入工單（連同圖片）。";
     status.append(summary);
     if (ctx.imported && ctx.detected?.length) { const detail = document.createElement("div"); detail.textContent = `${ctx.mode} · 已辨識：${ctx.detected.map(k => C.LABELS[k] || k).join("、")}`; status.append(detail); }
     const autoBrands = new Map();
@@ -5841,7 +6915,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     else{
       const links=visibleIds().some(id=>state(id).productNeedsFilenames);
       const title=document.createElement("b");title.textContent=`這個頁簽還有 ${slots.length} 個商品格沒有圖片；已上傳的圖片中有 ${unused} 張還沒放上任何畫布`;
-      const body=document.createElement("p");body.textContent=ctx.vendorTab?"可在左側「商品圖片」點縮圖指定，或再上傳圖片，會自動放進空的商品格。":(links?"工單的「3個主打的曝光品」是賣場連結、不是圖片檔名，所以圖片無法自動配對。":"工單填的商品檔名和已上傳的圖片對不上。")+"請在右側「圖片對應」選圖（附縮圖），或在工單填入圖片檔名、用逗號分隔後重新匯入。";
+      const body=document.createElement("p");body.textContent=ctx.vendorTab?"可在右側「圖片對應」點縮圖指定，或從左側「商品圖片」再上傳，會自動放進空的商品格。":(links?"工單的「3個主打的曝光品」是賣場連結、不是圖片檔名，所以圖片無法自動配對。":"工單填的商品檔名和已上傳的圖片對不上。")+"請在右側「圖片對應」選圖（附縮圖），或在工單填入圖片檔名、用逗號分隔後重新匯入。";
       const text=document.createElement("div");text.append(title,body);
       const go=document.createElement("button");go.type="button";go.className="primary";go.textContent="去選圖";go.addEventListener("click",goToEmptySlot);
       notice.replaceChildren(text,go);notice.hidden=false;
@@ -5852,7 +6926,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     const slot=emptyProductSlots()[0];if(!slot)return;
     for(const item of cards.values())item.interaction?.flush?.();
     activate(slot.id);cards.get(slot.id)?.card.scrollIntoView({block:"nearest"});scrollImageTools(slot.role,{behavior:"auto"});
-    setTimeout(()=>{const button=document.getElementById(`${context().vendorTab?"slot":"image"}-${slot.role}-picker`);if(button){button.scrollIntoView({block:"nearest"});button.focus();button.click();}},150);
+    setTimeout(()=>{const button=document.getElementById(`image-${slot.role}-picker`);if(button){button.scrollIntoView({block:"nearest"});button.focus();button.click();}},150);
   }
   function drawMapping() {
     const ctx = context(), details = $("#mappingDetails"), grid = $("#mappingGrid"); grid.replaceChildren(); details.hidden = !ctx.parsed || ctx.parsed.strictMS;
@@ -6029,26 +7103,38 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   function downloadStatus(message,error=false){const status=$("#downloadStatus");status.hidden=false;status.textContent=message;status.classList.toggle("error",error);}
   function requiredStaticFiles(){return [...new Set(visibleIds().flatMap(id=>{const source=state(id),files=[backgroundFile(id,themeFor(source)),logoFor(source).file];if(["product1","product2","product3"].some(role=>PMAXProducts.mode(source,role,roleMatch(source,role).asset)==="scene"))files.push("情境圖.PNG");return files;}))];}
   let exporting=false;
+  function idsFor(ctx){return ctx.visibleIds||(ctx.imported?Object.keys(ctx.states).filter(id=>ctx.states[id].supplied):C.ORDER);}
   async function downloadAll(){
     if(exporting)return;
-    exporting=true;const button=$("#downloadAllBtn");button.disabled=true;button.textContent="正在準備下載…";document.body.classList.add("exporting");errorMessage="";updateStatus();downloadStatus("正在確認素材與工單…");
+    exporting=true;const button=$("#downloadAllBtn"),original={currentId,activeId};button.disabled=true;button.textContent="正在準備下載…";document.body.classList.add("exporting");errorMessage="";updateStatus();downloadStatus("正在確認素材與工單…");
     try{
       await importQueue;
       await PMAXStaticAssets.ensure(requiredStaticFiles());
       for(const item of [...cards.values()])item.interaction?.flush?.();
       for(const ctx of contexts)for(const s of Object.values(ctx.states))for(const role of ["product1","product2","product3"]){const asset=C.matchImage(s.images[role],assets).asset;if(asset?.product&&PMAXProducts.entry(s,role,asset).busy)throw new Error("圖片仍在處理中，請完成編輯後再下載。");}
       for(const id of cards.keys())renderBoard(id);persist({record:false});
-      const ids=[...visibleIds()];
-      const result=await PMAXExport.build({name:context().name,ids,render:renderBoardFile,
-        snapshot:()=>PMAXSnapshot.create(workspaceProject(),assets),
+      // Every tab goes into the ZIP, each in a folder named after the tab.
+      const tabs=(contexts.some(ctx=>ctx.imported)?contexts.filter(ctx=>ctx.imported):contexts).map(ctx=>({ctx,ids:idsFor(ctx)})).filter(tab=>tab.ids.length);
+      const groups=tabs.map(({ctx,ids})=>({folder:sheetLabel(ctx),ids,prepare:async()=>{
+        if(currentId===ctx.id)return;
+        for(const item of cards.values())item.interaction?.flush?.();
+        currentId=ctx.id;if(!ids.includes(activeId))activeId=ids[0];
+        drawSheetSelect();renderAll();drawEditor();
+      }}));
+      const total=groups.reduce((sum,group)=>sum+group.ids.length,0),stamp=new Date().toISOString().slice(0,10).replace(/-/g,"");
+      const result=await PMAXExport.build({name:"全部版位",zipName:"全部版位_"+stamp,groups,render:renderBoardFile,
+        snapshot:()=>{currentId=original.currentId;activeId=original.activeId;return PMAXSnapshot.create(workspaceProject(),assets);},
         onStage:message=>downloadStatus(message),
         onZipProgress:percent=>{button.textContent=`正在壓縮 ZIP ${Math.round(percent)}%…`;},
-        onProgress:(count,total)=>{button.textContent=`正在產生圖片 ${count} / ${total} 張…`;}
+        onProgress:(count,all)=>{button.textContent=`正在產生圖片 ${count} / ${all} 張…`;}
       });
       downloadBlob(result.blob,result.filename);
-      downloadStatus("打包完成，共 "+ids.length+" 張圖片與一份完整暫存檔。");
+      downloadStatus(`打包完成：${groups.length} 個頁簽（各自一個資料夾）、${total} 張圖片與一份完整暫存檔。`);
     }catch(error){const message=error?.name==="SecurityError"?"瀏覽器限制匯出本機素材，請以網頁方式開啟工具，或使用已內嵌背景與 LOGO 的版本。":error.message;errorMessage="下載未完成："+message;downloadStatus(errorMessage,true);updateStatus();}
-    finally{exporting=false;button.disabled=false;button.textContent="下載本頁全部圖片＋暫存檔";document.body.classList.remove("exporting");}
+    finally{
+      exporting=false;button.disabled=false;button.textContent="下載全部版位圖片＋暫存檔";document.body.classList.remove("exporting");
+      if(contexts.some(ctx=>ctx.id===original.currentId)&&(currentId!==original.currentId||activeId!==original.activeId||!cards.size)){currentId=original.currentId;activeId=original.activeId;showContext(currentId,{record:false});}
+    }
   }
   async function restoreSnapshot(file){
     if(!file)return;const archive=/\.zip$/i.test(file.name),fileLimit=(archive?250:100)*1024*1024;
@@ -6202,6 +7288,20 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     finally{startBusy=false;done.disabled=back.disabled=false;}
   }
   $("#addTabBtn").addEventListener("click",()=>openStart({closable:true}));
+  const resetDialog=$("#resetDialog");
+  $("#resetAllBtn").addEventListener("click",()=>{closeImagePicker();closeBrandMenu();resetDialog.showModal();$("#resetCancel").focus();});
+  $("#resetCancel").addEventListener("click",()=>resetDialog.close());
+  resetDialog.addEventListener("click",event=>{if(event.target===resetDialog&&!resetting)resetDialog.close();});
+  resetDialog.addEventListener("cancel",event=>{if(resetting)event.preventDefault();});
+  $("#resetConfirm").addEventListener("click",async()=>{
+    if(resetting)return;
+    const confirm=$("#resetConfirm");confirm.disabled=true;$("#resetCancel").disabled=true;confirm.textContent="正在清除…";
+    resetting=true;editorHistory?.dispose?.();
+    try{sessionStorage.setItem(RESET_FLAG,"1");}catch{}
+    for(const asset of assets)if(asset.url?.startsWith("blob:"))URL.revokeObjectURL(asset.url);
+    await wipeLocalData();
+    location.reload();
+  });
   $("#startClose").addEventListener("click",()=>{if(startClosable&&!startBusy)closeStart();});
   $("#startBack").addEventListener("click",()=>setStartStep(1));
   $("#startDone").addEventListener("click",finishStart);
@@ -6221,6 +7321,14 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   $("#startOrderInput").addEventListener("change",event=>{const files=Array.from(event.target.files||[]);event.target.value="";if(files.length)queueFiles(files);});
   $("#startImportSnapshot").addEventListener("click",()=>$("#startSnapshotInput").click());
   $("#startSnapshotInput").addEventListener("change",event=>{const files=event.target.files;if(files?.length)queueSnapshot(files);event.target.value="";});
+  if (window.banwordEngine) {
+    banwordEngine.setRules(window.PMAX_BANWORD_RULES || []);
+    if (location.protocol !== "file:") fetch("banwords.rules.json", { cache: "no-cache" }).then(response => response.ok ? response.json() : null).then(rules => {
+      if (!Array.isArray(rules) || !rules.length) return;
+      banwordEngine.setRules(rules);
+      if (visibleIds().length) { drawCopyFields(); for (const id of cards.keys()) renderBoard(id); }
+    }).catch(() => {});
+  }
   new ResizeObserver(resizeBoards).observe(list);
   window.addEventListener("resize", resizeBoards);
   showContext(currentId,{record:false});
@@ -6231,7 +7339,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     onStatus:status=>{const node=$("#localSaveStatus");node.textContent=status.message;node.classList.toggle("error",status.state==="error");}
   });
   editorHistory.initialize().then(()=>{historyReady=true;}).catch(error=>{$("#localSaveStatus").textContent="本機暫存無法使用："+error.message;}).finally(()=>{document.body.classList.remove("restoring-local");});
-  function flushLocal(){if(historyReady){editorHistory.record({group:"final"});editorHistory.flush().catch(()=>{});}}
+  function flushLocal(){if(historyReady&&!resetting){editorHistory.record({group:"final"});editorHistory.flush().catch(()=>{});}}
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flushLocal();});
   window.addEventListener("pagehide",flushLocal);
   function setupTutorial(){
@@ -6243,8 +7351,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     const productRow=()=>$('#imageFields [data-image-role="product1"]');
     const steps=[
       {title:"開始製作 PMAX 圖片",body:"從選擇背景、放上商品圖與 LOGO、編輯文案到下載 ZIP，一步步認識工具。跟著亮起的區域與動畫示範操作；教學不會修改目前的頁簽、圖片與文案。",demo:"welcome"},
-      {title:"上傳商品圖片",body:"左側第 1 區「商品圖片」可點擊或拖曳上傳（可多選，也支援 PSD），會依序放進空的商品格，本頁簽各尺寸一起更新；點縮圖可換成其他圖片，「細部編輯」在右側。有工單時，可從左下「上傳工單」匯入，依曝光品檔名配對。",target:target("#productSection"),demo:"upload"},
-      {title:"新增與切換頁簽",body:"頁簽列在畫面上方中間，比照試算表：點選頁簽、左右按鈕或鍵盤方向鍵即可切換。按橘色「＋」會再選一款背景、上傳商品圖，建立新的頁簽（5 種尺寸）；目前頁簽右側的 × 可刪除，按上一步可復原。頁簽多時可用滑鼠滾輪左右捲動，或從最右側「全部頁簽」清單挑選。匯入工單時會改用工單的可見頁簽，名稱與試算表相同。",target:target(".sheet-switcher"),demo:"sheets"},
+      {title:"上傳商品圖片",body:"左側第 1 區「商品圖片」可點擊或拖曳上傳（可多選，也支援 PSD），會依序放進空的商品格，本頁簽各尺寸一起更新；要更換或細部編輯，請到右側「圖片對應」。有工單時，可從左下「上傳工單」匯入，依曝光品檔名配對。",target:target("#productSection"),demo:"upload"},
+      {title:"新增與切換頁簽",body:"頁簽列在畫布區最上方，比照試算表：點選頁簽、左右按鈕或鍵盤方向鍵即可切換。按左側橘色「＋ 新增版位」會再選一款背景、上傳商品圖，建立新的頁簽（5 種尺寸）；目前頁簽右側的 × 可刪除，按上一步可復原。頁簽多時可用滑鼠滾輪左右捲動，或從最右側「全部頁簽」清單挑選。匯入工單時會改用工單的可見頁簽，名稱與試算表相同。",target:target(".sheet-switcher"),demo:"sheets"},
       {title:"選擇要編輯的畫布",body:"本頁簽的各尺寸畫布會依序呈現，點選畫布即可切換編輯項目；左側下方可更換背景。預覽以 1200×628：80%、600×400：100%、其餘：90% 顯示，空間不足時自動縮小，下載仍保留原尺寸。",target:activeCanvas,demo:"canvas"},
       {title:"平台 LOGO 一次換整頁",body:"切換平台 LOGO，會同步更新目前頁簽的所有適用版位，包含獨立編輯版位。B2C 可選蝦皮直營、蝦皮直營 3C 家電或當日到貨；C2C、Mall 維持各自的平台 LOGO。",target:target("#logoSelect"),demo:"logo"},
       {title:"整理品牌 LOGO",body:"左側第 2 區「品牌 LOGO」可點擊或拖曳上傳 1 張 LOGO，會先裁去多餘邊界。按「編輯」可裁切（連動上下或左右範圍）、加圓邊和底色；按「移除」刪除。也可加白底、變白或變黑，變色只針對 LOGO 本體。同品牌的連動版位會一起更新。",target:target("#brandLogoSection"),demo:"brand"},
@@ -6253,9 +7361,20 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       {title:"拖曳、縮放與旋轉",body:"拖曳商品可移動，四個角點與滾輪可縮放，上方控制點可旋轉；拖到另一商品格可交換。版位右上鎖頭可切換同頁簽、同品牌商品跨版位連動或獨立編輯。",target:activeCanvas,demo:"transform"},
       {title:"情境圖與人物圖",body:"情境圖會使用 img／情境圖.PNG，把商品遮入 #006600 綠色範圍，依左、中、右位置旋轉並加影子。人物圖會置中、移到其他商品前方，且不加影子。上傳商品後即可勾選。",target:()=>productRow()?.querySelector(".product-mode-options")||productRow(),openImages:true,demo:"modes"},
       {title:"讓陰影留在白色底台",body:"勾選「陰影限制在白色底台」後，會辨識白／灰色底台與地面，限制陰影範圍，同時保留完整商品。人物圖不套用陰影。",target:()=>$("#shadowMaskToggle")?.closest("label"),demo:"shadow"},
-      {title:"上一步、下一步與本機暫存",body:"用畫布右上按鈕或 Ctrl／⌘＋Z、Ctrl／⌘＋Shift＋Z、Ctrl＋Y 還原操作。編輯會即時暫存，可查看右上儲存狀態；下載的 .pmax.json 或整包 ZIP，也能按左下「上傳暫存檔」或把檔案拖到該按鈕上還原。",target:target(".canvas-actions"),demo:"history"},
-      {title:"下載全部圖片與暫存檔",body:"右側工具列最下方的固定按鈕會直接下載目前頁簽所有尺寸的圖片與完整暫存檔 ZIP，依頁簽與尺寸命名（工單則依工單命名）。單張最高 300 MB，若工單另有較小上限則依工單；未超標保留原尺寸 PNG，超標時先處理背景，再處理文字，最後才處理 LOGO 與商品。",target:target(".download-section"),demo:"download"}
+      {title:"上一步、下一步與本機暫存",body:"用畫面右上「上一步／下一步」或 Ctrl／⌘＋Z、Ctrl／⌘＋Shift＋Z、Ctrl＋Y 還原操作。編輯會即時暫存，可查看右上儲存狀態；下載的 .pmax.json 或整包 ZIP，也能按左下「上傳暫存檔」或把檔案拖到該按鈕上還原。",target:target(".canvas-actions"),demo:"history"},
+      {title:"下載全部圖片與暫存檔",body:"右側工具列最下方的固定按鈕會下載所有頁簽的圖片（每個頁簽一個資料夾，以頁簽名稱命名）與一份完整暫存檔 ZIP；圖片依頁簽與尺寸命名（工單則依工單命名）。單張最高 300 MB，若工單另有較小上限則依工單；未超標保留原尺寸 PNG，超標時先處理背景，再處理文字，最後才處理 LOGO 與商品。",target:target(".download-section"),demo:"download"}
     ];
+    const manualDialog=$("#manualDialog"),manualList=$("#manualList");
+    const manualExtras=[
+      {title:"禁用語自動修正",body:"主標／副標在離開欄位、按 Enter，或在畫布上編輯完成時，會依同層 banwords.rules.json 自動修正（例如購物金→優惠券、數字加 $ 與千分位），並在欄位下方說明改了什麼；勾選「數字保持原樣」可保留數字寫法。"},
+      {title:"全部重置",body:"左側最下方「全部重置」會清除這個編輯器存在瀏覽器裡的所有頁簽、圖片、編輯記錄與暫存，重新從「選擇背景」開始。清除前請先下載暫存檔備份。"}
+    ];
+    manualList.replaceChildren(...[...steps,...manualExtras].map(step=>{const li=document.createElement("li"),title=document.createElement("b"),body=document.createElement("span");title.textContent=step.title;body.textContent=step.body;li.append(title,body);return li;}));
+    $("#manualBtn").addEventListener("click",()=>{if(HELP_LINKS.manual){window.open(HELP_LINKS.manual,"_blank","noopener");return;}closeImagePicker();closeBrandMenu();manualDialog.showModal();manualList.scrollTop=0;$("#manualOk").focus();});
+    $("#manualClose").addEventListener("click",()=>manualDialog.close());$("#manualOk").addEventListener("click",()=>manualDialog.close());
+    manualDialog.addEventListener("click",event=>{if(event.target===manualDialog)manualDialog.close();});
+    $("#manualTutorial").addEventListener("click",()=>{manualDialog.close();launch.click();});
+    $("#videoBtn").addEventListener("click",()=>{if(HELP_LINKS.video)window.open(HELP_LINKS.video,"_blank","noopener");else toast("教學影片尚未提供連結；可先使用「使用教學」互動導覽或「說明書」。");});
     let view=null;
     function reveal(node){
       if(!node)return;
