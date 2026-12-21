@@ -174,11 +174,17 @@
 .order-tools>button,.order-tools .snapshot-drop>button{width:100%;height:37px}
 .order-tools.drag-over #uploadBtn{border-color:#ee4d2d;background:#fff3ec;color:#e24b2c}
 .order-section .file-summary{margin-top:9px}
-.stage-toggle{position:absolute;z-index:30;display:grid;place-items:center;width:26px;height:26px;padding:0;border:2px solid #fff;border-radius:50%;background:#ee4d2d;color:#fff;font-size:17px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 2px 8px #25344740;transition:opacity .15s,transform .15s}
-.stage-toggle:hover{transform:scale(1.12);background:#d83e21}
-.stage-toggle.off{background:#2f7a5b}
-.stage-toggle.off:hover{background:#25634a}
-.canvas-card:not(.active):not(:hover) .stage-toggle{opacity:0;pointer-events:none}
+.stage-toggle{position:absolute;z-index:30;display:flex;align-items:center;justify-content:center;gap:8px;width:67px;height:44px;margin:0;padding:8px 10px;border:1px solid #fff;border-radius:10px;background:#fff9f6;color:#c9472d;cursor:pointer;box-shadow:0 3px 9px #a9472526;opacity:.55;transition:opacity .16s ease;-webkit-tap-highlight-color:transparent}
+.stage-toggle[data-side="right"]{flex-direction:row-reverse}
+.stage-toggle .stage-cue{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.stage-toggle .stage-sign{display:grid;place-items:center;width:15px;height:22px;flex:none;transition:transform .16s ease}
+.stage-toggle .stage-sign svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+.stage-toggle:is(:focus-visible,:active){opacity:1}
+.stage-toggle:active .stage-sign{transform:scale(.94)}
+@media(hover:hover) and (pointer:fine){.stage-toggle:hover{opacity:1}.stage-toggle:hover .stage-sign{transform:scale(1.08)}.stage-toggle:active .stage-sign{transform:scale(.94)}}
+@media(hover:none),(pointer:coarse){.stage-toggle{opacity:1}}
+@media(pointer:coarse){.stage-toggle{height:48px}}
+@media(prefers-reduced-motion:reduce){.stage-toggle,.stage-toggle .stage-sign{transition:none}}
 .exporting .stage-toggle{display:none}
 .vendor-image.logo-manipulable{cursor:grab;touch-action:none}
 .vendor-image.logo-manipulable:active{cursor:grabbing}
@@ -188,19 +194,9 @@
 .logo-toolbar button{padding:6px 9px;border:1px solid #dce2e7;border-radius:7px;background:#fff;color:#37414c;font-size:11px;cursor:pointer;white-space:nowrap}
 .logo-toolbar button:hover{border-color:#ee4d2d;color:#e24b2c;background:#fff6f2}
 .logo-toolbar-scale{padding:0 6px;font-size:11px;color:#7b8590}
-.logo-toolbar .brand-plate-color{margin:0;padding-left:6px;border-left:1px solid #e6e9ed}
-.brand-plate-color{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:11px;color:#5d6873}
-.brand-plate-color label{display:flex;align-items:center;gap:6px}
-.brand-plate-color input[type=color]{width:30px;height:28px;padding:2px;border:1px solid #dce2e7;border-radius:6px;background:#fff;cursor:pointer}
-.brand-plate-color button{padding:5px 9px;font-size:11px}
 .brand-logo-canvas-tip{margin-top:8px}
 .scene-zoom-toggle{display:block;width:100%;margin-top:10px;min-height:38px;border:0;border-radius:8px;background:#ee4d2d;color:#fff;font-size:12px;font-weight:700;box-shadow:0 3px 9px #ee4d2d33}
 .scene-zoom-toggle:hover{background:#d83e21}
-.scene-zoom-toggle[aria-expanded=true]{background:#c43c22}
-.scene-zoom-panel{margin-top:8px;padding:10px;border:1px solid #f3cabe;border-radius:8px;background:#fff7f3}
-.scene-zoom-panel input[type=range]{width:100%;accent-color:#ee4d2d}
-.scene-zoom-panel .product-transform-row{margin-top:8px}
-.scene-zoom-reset{width:100%;margin-top:8px}
 .top-actions .canvas-actions{align-items:flex-end;gap:3px}
 .top-actions .history-actions button{min-height:32px;padding:6px 14px;font-size:12px}
 .top-actions .local-save-status{max-width:220px;font-size:10px;line-height:1.3;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -353,6 +349,7 @@
 .brand-logo-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
 .brand-logo-name{display:block;font-size:11px;line-height:1.5;color:#37414c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .brand-logo-actions{display:flex;gap:6px}
+.brand-logo-item .brand-logo-edit{border-color:#f1c2b6;background:#fff5f1;color:#bd4126}
 .brand-logo-item button{flex:none;padding:5px 11px;font-size:11px}
 .brand-logo-note{margin:8px 0 0}
 .brand-logo-menu{position:fixed;z-index:3000;min-width:150px;padding:5px;background:#fff;border:1px solid #dce2e7;border-radius:10px;box-shadow:0 12px 32px #25344726}
@@ -550,6 +547,14 @@
 @keyframes pmt-swap-b{0%,43%,100%{transform:translateX(0)}53%,82%{transform:translateX(-126px)}}
 @keyframes pmt-swap-cursor{0%,15%,100%{transform:translateX(0)}43%,55%{transform:translateX(126px)}65%,82%{transform:translate(138px,14px)}}
 @keyframes pmt-swap-target{0%,27%,53%,100%{opacity:0}28%,52%{opacity:1}}
+#pmax-tutorial-root .pmt-frame-window{position:absolute;inset:6px 16px;padding:8px 12px;border:1px solid #627080;border-radius:10px;background:#17202a;display:grid;justify-items:center;gap:5px;color:#fff}
+#pmax-tutorial-root .pmt-frame-window>b{font-size:11px;justify-self:start}#pmax-tutorial-root .pmt-frame-window small{font-size:9px;color:#c8d0d8;justify-self:start}#pmax-tutorial-root .pmt-frame-window em{position:absolute;right:8px;bottom:8px;border-radius:4px;background:#ee4d2d;padding:4px 7px;font-size:9px;font-style:normal}
+#pmax-tutorial-root .pmt-frame-photo{position:relative;width:110px;height:60px;border:5px solid #f6f1e5;border-bottom-width:10px;overflow:hidden;background:#dbe8e3}
+#pmax-tutorial-root .pmt-frame-photo>.pmt-demo-appliance{position:absolute;inset:5px 38px;transform-origin:50% 50%;animation:pmt-frame-adjust 5s ease-in-out infinite}
+#pmax-tutorial-root .pmt-frame-logo .pmt-frame-photo{display:grid;place-items:center;background:#fff;border:0;width:138px;height:56px;border-radius:28px;animation:pmt-logo-shape 5s ease-in-out infinite}
+#pmax-tutorial-root .pmt-frame-logo strong{font-size:12px;letter-spacing:1px;color:#315849;animation:pmt-frame-adjust 5s ease-in-out infinite}
+@keyframes pmt-frame-adjust{0%,15%,100%{transform:scale(1)}45%,65%{transform:translate(8px,-2px) scale(1.3)}80%,90%{transform:scale(1.1)}}
+@keyframes pmt-logo-shape{0%,20%,100%{width:70px;border-radius:6px}40%,60%{width:138px;border-radius:6px}75%,90%{width:138px;border-radius:28px}}
 @media(prefers-reduced-motion:reduce){#pmax-tutorial-root .pmt-demo-tab-canvas b:first-child{opacity:1}#pmax-tutorial-root .pmt-demo-swap-target{opacity:1}}
 
 @keyframes pmt-focus-pulse{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:1;transform:scale(1.005)}}
@@ -667,7 +672,7 @@ body.tutorial-demo .pmt-upload-samples img{width:calc((100% - 12px)/3);height:78
       <div class="canvases" id="canvases" role="tabpanel" tabindex="0" aria-label="畫布預覽"></div>
     </section>
     <input id="replaceProductInput" type="file" accept=".psd,image/png,image/jpeg,image/webp,image/gif,image/svg+xml,image/vnd.adobe.photoshop" hidden><aside class="image-sidebar"><div class="side-head" id="imageEditorHead" hidden><div class="eyebrow">IMAGE EDITOR</div><h1>圖片對應與編輯</h1><div class="image-panel-caption" id="imagePanelCaption"></div></div>
-      <section class="section" id="imageEditorSection" hidden><label class="guide-control" style="margin-top:0" title="自動辨識白／灰色底台與地面，只限制陰影，保留完整商品；商品沒站在底台上（如蝦皮直營／當日到貨背景）時，陰影照常完整顯示。"><input type="checkbox" id="shadowMaskToggle" checked>陰影限制在白色底台</label><div id="imageActionStatus" class="muted" role="status" hidden></div><div id="imagesDetails" class="images-details"><div class="image-fields" id="imageFields"></div></div></section>
+      <section class="section" id="imageEditorSection" hidden><label class="guide-control" style="margin-top:0" title="全站與商城背景的影子只落在檯面與地板，避開檯子側面；加減檯子會同步更新範圍，保留完整商品。當日到貨背景的影子照常顯示。"><input type="checkbox" id="shadowMaskToggle" checked>影子只落在檯面與地板</label><div id="imageActionStatus" class="muted" role="status" hidden></div><div id="imagesDetails" class="images-details"><div class="image-fields" id="imageFields"></div></div></section>
       <section class="section download-section"><div class="snapshot-drop" id="snapshotDropZone"><button type="button" class="secondary" id="snapshotUploadBtn" title="支援 .pmax.json 或下載的整包 ZIP，還原頁簽、圖片與編輯狀態；也可把暫存檔拖到這個按鈕上">上傳暫存檔</button></div><button type="button" class="primary" id="downloadAllBtn" hidden title="所有頁簽的圖片，依頁簽名稱分資料夾，另附一份完整暫存檔">下載全部版位圖片＋暫存檔</button><div id="downloadStatus" class="download-feedback" role="status" aria-live="polite" hidden></div></section>
     </aside>
   </main>
@@ -3744,6 +3749,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       if(previousMode!=='product'){s.productModes||={};s.productModes[r]={ref,mode:previousMode};}else if(s.productModes)delete s.productModes[r];
       if(backups){s.productModeTransforms[r]={...backups,ref};for(const kind of ['product','scene','person'])if(backups[kind])s.productModeTransforms[r][kind]=placement(backups[kind]);}
       else if(s.productModeTransforms)delete s.productModeTransforms[r];
+      if(s.sceneViews)delete s.sceneViews[r];
       const record=slots.get(s);if(record)delete record[r];
       if(newAsset.product)entry(s,r,newAsset);
       s.manual=true;
@@ -3757,6 +3763,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       const s=target.state,r=target.role;s.images[r]='';
       if(s.productTransforms)delete s.productTransforms[r];
       if(s.productModes)delete s.productModes[r];if(s.productModeTransforms)delete s.productModeTransforms[r];
+      if(s.sceneViews)delete s.sceneViews[r];
       const record=slots.get(s);if(record)delete record[r];s.manual=true;
     }
     // Retain original assets for undo and for other independent layouts.
@@ -3768,7 +3775,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     const cache=slots.get(state);if(cache)[cache[a],cache[b]]=[cache[b],cache[a]];
     const transforms=state.productTransforms;
     if(transforms){[transforms[a],transforms[b]]=[transforms[b],transforms[a]];for(const role of [a,b])if(transforms[role]){transforms[role].x=0;transforms[role].y=0;}}
-    for(const key of ['productModes','productModeTransforms'])if(state[key])[state[key][a],state[key][b]]=[state[key][b],state[key][a]];
+    for(const key of ['productModes','productModeTransforms','sceneViews'])if(state[key])[state[key][a],state[key][b]]=[state[key][b],state[key][a]];
   }
   function link(states,sourceState,role,layouts,assets,detail={}){
     if(sourceState.layoutLinked===false)return;
@@ -3858,7 +3865,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if(options.onMode&&asset.product){
       const area=group('圖片呈現','mode'),modes=document.createElement('div');modes.className='product-mode-options';
       modes.setAttribute('role','radiogroup');modes.setAttribute('aria-label','圖片呈現');
-      const descriptions={product:'保留商品外觀，可搭配陰影。',scene:'套入情境相框，依版位自動傾斜；可用「放大縮小情境圖」調整相框內的商品。',person:'人物置中、放在最前方，不加陰影。'};
+      const descriptions={product:'保留商品外觀，可搭配陰影。',scene:'套入情境相框，依版位自動傾斜；可用「調整情境圖」調整相框內的商品。',person:'人物置中、放在最前方，不加陰影。'};
       const note=document.createElement('p');note.className='product-mode-note';note.id=uid+'-mode-note';note.textContent=descriptions[mode(state,role,asset)];
       modes.setAttribute('aria-describedby',note.id);
       // 人物圖已不提供；只有原本就是人物圖的畫布才顯示，方便切回。
@@ -3882,30 +3889,15 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         });
       }
       area.append(modes,note);
-      if(mode(state,role,asset)==='scene'&&options.onSceneView){
-        const view={zoom:1,x:0,y:0,...(options.sceneView||{})},open=options.sceneZoomOpen===true;
-        const toggle=document.createElement('button');toggle.type='button';toggle.className='primary scene-zoom-toggle';toggle.dataset.productAction='scene-zoom';
-        toggle.textContent='放大縮小情境圖';toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-controls',uid+'-scene');toggle.disabled=e.busy;
-        const panel=document.createElement('div');panel.className='scene-zoom-panel';panel.id=uid+'-scene';panel.hidden=!open;
-        const head=document.createElement('label');head.className='product-zoom-head';head.htmlFor=uid+'-scene-range';
-        const caption=document.createElement('span');caption.textContent='相框內商品大小';const output=document.createElement('output');output.textContent=Math.round(view.zoom*100)+'%';head.append(caption,output);
-        const range=document.createElement('input');range.type='range';range.id=uid+'-scene-range';range.min='50';range.max='300';range.step='5';range.value=String(Math.round(view.zoom*100));range.setAttribute('aria-label','相框內商品大小');
-        let timer=null;const send=(next,commit)=>{clearTimeout(timer);if(commit)options.onSceneView(next);else timer=setTimeout(()=>options.onSceneView(next),280);};
-        range.addEventListener('input',()=>{output.textContent=range.value+'%';send({...view,zoom:Number(range.value)/100},false);});
-        range.addEventListener('change',()=>send({...view,zoom:Number(range.value)/100},true));
-        const moveRow=document.createElement('div');moveRow.className='product-transform-row';
-        const moveTitle=document.createElement('span');moveTitle.className='product-transform-label';moveTitle.textContent='相框內移動';
-        const nudges=document.createElement('div');nudges.className='product-nudge';nudges.setAttribute('role','group');nudges.setAttribute('aria-label','移動相框內的商品');
-        for(const [key,label,dx,dy]of [['left','相框內向左',-.05,0],['up','相框內向上',0,-.05],['down','相框內向下',0,.05],['right','相框內向右',.05,0]]){
-          const b=document.createElement('button');b.type='button';b.className='secondary';b.innerHTML=controlIcon(key);b.setAttribute('aria-label',label);b.title=label;b.dataset.productAction='scene-'+key;b.disabled=e.busy;
-          b.addEventListener('click',()=>send({...view,x:Math.max(-1,Math.min(1,Math.round((view.x+dx)*100)/100)),y:Math.max(-1,Math.min(1,Math.round((view.y+dy)*100)/100))},true));nudges.append(b);
-        }
-        moveRow.append(moveTitle,nudges);
-        const reset=document.createElement('button');reset.type='button';reset.className='secondary scene-zoom-reset';reset.textContent='重設（填滿相框）';reset.dataset.productAction='scene-reset';reset.disabled=e.busy;
-        reset.addEventListener('click',()=>send({zoom:1,x:0,y:0},true));
-        panel.append(head,range,moveRow,reset);
-        toggle.addEventListener('click',()=>{const next=panel.hidden;panel.hidden=!next;toggle.setAttribute('aria-expanded',String(next));options.onSceneZoomToggle?.(next);if(next)range.focus();});
-        area.append(toggle,panel);
+      if(mode(state,role,asset)==='scene'&&options.onSceneEdit){
+        const toggle=document.createElement('button');toggle.type='button';toggle.className='primary scene-zoom-toggle';toggle.dataset.productAction='scene-edit';
+        toggle.textContent='調整情境圖';toggle.setAttribute('aria-haspopup','dialog');toggle.title='滾輪縮放、拖曳裁切，確認後套用';toggle.disabled=e.busy;
+        toggle.addEventListener('click',async()=>{
+          if(e.busy||modeBusy)return;modeBusy=true;toggle.disabled=true;
+          try{await options.onSceneEdit();}catch(error){errorMessage(error);}
+          finally{modeBusy=false;toggle.disabled=false;(toggle.isConnected?toggle:currentControl('scene-edit'))?.focus({preventScroll:true});}
+        });
+        area.append(toggle);
       }
     }
     const actions=document.createElement('div');actions.className='product-actions';box.append(actions);
@@ -3968,9 +3960,17 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   <script>(function(root){
   'use strict';
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-  function hitTarget(items,sourceRole,point){
-    return Object.entries(items).filter(([role,item])=>role!==sourceRole&&!item.loading&&!item.unavailable&&point.x>=item.frame.x&&point.x<=item.frame.x+item.frame.width&&point.y>=item.frame.y&&point.y<=item.frame.y+item.frame.height)
-      .sort(([,a],[,b])=>distance(a.frame,point)-distance(b.frame,point))[0]?.[0]||null;
+  // Swap only when the pointer is over the target's current product body,
+  // using exactly the same bounds as its selection handles (no shadow/padding).
+  function hitTarget(items,sourceRole,point,getBounds){
+    let target=null,nearest=Infinity;
+    for(const [role,item]of Object.entries(items)){
+      if(role===sourceRole||item.loading||item.unavailable)continue;
+      const body=getBounds?.(role);if(!body||body.width<=0||body.height<=0)continue;
+      if(point.x<body.x||point.x>body.x+body.width||point.y<body.y||point.y>body.y+body.height)continue;
+      const score=distance(body,point);if(score<nearest){nearest=score;target=role;}
+    }
+    return target;
   }
   function distance(f,p){return Math.hypot((p.x-f.x-f.width/2)/f.width,(p.y-f.y-f.height/2)/f.height);}
   function mount(options){
@@ -3978,7 +3978,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     const doc=board.ownerDocument;
     if(!doc.getElementById('pmax-canvas-products-style')){
       const style=doc.createElement('style');style.id='pmax-canvas-products-style';
-      style.textContent=`.pmax-product-selection{position:absolute;z-index:25;border:2px solid #ee4d2d;pointer-events:none;box-sizing:border-box;transform-origin:center}.pmax-product-resize{position:absolute;z-index:29;width:18px;height:18px;border:2px solid #fff;border-radius:50%;background:#ee4d2d;box-shadow:0 1px 5px #0005;pointer-events:auto;touch-action:none;box-sizing:border-box}.pmax-product-resize[data-side=top-left],.pmax-product-resize[data-side=bottom-right]{cursor:nwse-resize}.pmax-product-resize[data-side=top-right],.pmax-product-resize[data-side=bottom-left]{cursor:nesw-resize}.pmax-product-rotate{position:absolute;z-index:28;display:grid;place-items:center;width:30px;height:30px;border:2px solid white;border-radius:50%;background:#ee4d2d;color:white;box-shadow:0 1px 6px #0004;font:22px sans-serif;cursor:crosshair;touch-action:none;user-select:none}.pmax-product-swap{position:absolute;z-index:27;outline:4px solid #ffb02e;background:#ffb02e30;pointer-events:none;box-sizing:border-box}.pmax-product-swap-label{position:absolute;z-index:30;max-width:calc(100% - 12px);padding:8px 12px;background:#ee4d2d;color:white;border-radius:7px;font:600 17px sans-serif;box-shadow:0 2px 8px #0003;pointer-events:none;white-space:nowrap}.pmax-product-manipulable{pointer-events:auto!important;touch-action:none;cursor:grab}.pmax-product-manipulable:active{cursor:grabbing}`;
+      style.textContent=`.pmax-product-selection{position:absolute;z-index:25;border:2px solid #ee4d2d;pointer-events:none;box-sizing:border-box;transform-origin:center}.pmax-product-resize{position:absolute;z-index:29;width:18px;height:18px;border:2px solid #fff;border-radius:50%;background:#ee4d2d;box-shadow:0 1px 5px #0005;pointer-events:auto;touch-action:none;box-sizing:border-box}.pmax-product-resize[data-side=top-left],.pmax-product-resize[data-side=bottom-right]{cursor:nwse-resize}.pmax-product-resize[data-side=top-right],.pmax-product-resize[data-side=bottom-left]{cursor:nesw-resize}.pmax-product-rotate{position:absolute;z-index:28;display:grid;place-items:center;width:30px;height:30px;border:2px solid white;border-radius:50%;background:#ee4d2d;color:white;box-shadow:0 1px 6px #0004;font:22px sans-serif;cursor:crosshair;touch-action:none;user-select:none}.pmax-product-swap{position:absolute;z-index:27;border:2px solid #ffb02e;background:#ffb02e30;pointer-events:none;box-sizing:border-box}.pmax-product-swap-label{position:absolute;z-index:30;max-width:calc(100% - 12px);padding:8px 12px;background:#ee4d2d;color:white;border-radius:7px;font:600 17px sans-serif;box-shadow:0 2px 8px #0003;pointer-events:none;white-space:nowrap}.pmax-product-manipulable{pointer-events:auto!important;touch-action:none;cursor:grab}.pmax-product-manipulable:active{cursor:grabbing}`;
       doc.head.append(style);
     }
     let selected=items[options.selectedRole]?options.selectedRole:null,gesture=null,disposed=false,wheelTimer=null,wheelDirty=false,busy=false;
@@ -4017,9 +4017,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     function select(role){if(disposed)return;selected=ready(role)?role:null;paintSelection();onSelect(selected);}
     function clearSwap(){swapBox.hidden=swapLabel.hidden=true;}
     function showSwap(role,source){
-      if(!role){clearSwap();return;}const f=items[role].frame;place(swapBox,f);swapBox.hidden=swapLabel.hidden=false;
+      if(!role){clearSwap();return;}const f=bodyRect(role);place(swapBox,f);swapBox.hidden=swapLabel.hidden=false;
       swapLabel.textContent=`放開交換商品 ${source.replace('product','')} ↔ 商品 ${role.replace('product','')}`;
-      swapLabel.style.left=clamp(f.x,6,Math.max(6,layout.width-360))+'px';swapLabel.style.top=clamp(f.y+8,6,layout.height-48)+'px';
+      swapLabel.style.left=clamp(f.x+f.width/2-swapLabel.offsetWidth/2,6,Math.max(6,layout.width-swapLabel.offsetWidth-6))+'px';swapLabel.style.top=clamp(f.y-swapLabel.offsetHeight-8,6,layout.height-swapLabel.offsetHeight-6)+'px';
     }
     function commit(role,detail){if(disposed)return;wheelDirty=false;if(wheelTimer){clearTimeout(wheelTimer);wheelTimer=null;}onCommit(role,detail);}
     function zoom(role,factor){if(!ready(role)||busy||product(role).busy)return;const t=transform(role),before=overlap(bodyRect(role)),previous=t.scale;t.scale=clamp(t.scale*factor,.2,3);if(overlap(bodyRect(role))>before+.5){t.scale=previous;return;}paint(role);onPreview(role);}
@@ -4076,7 +4076,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         const from=bodyRect(g.role),fits=(x,y)=>{t.x=x;t.y=y;const to=bodyRect(g.role),left=Math.min(from.x,to.x),top=Math.min(from.y,to.y);return overlap({x:left,y:top,width:Math.max(from.x+from.width,to.x+to.width)-left,height:Math.max(from.y+from.height,to.y+to.height)-top})<=before+.5;};
         if(!fits(nx,ny)&&!fits(nx,prev.y)&&!fits(prev.x,ny)){t.x=prev.x;t.y=prev.y;}
         paint(g.role);onPreview(g.role);
-        g.target=hitTarget(items,g.role,p);showSwap(g.target,g.role);
+        g.target=hitTarget(items,g.role,p,bodyRect);showSwap(g.target,g.role);
       }else if(g.type.startsWith('resize-')){
         if(!g.moved)return;resizeCorner(g.role,g.type.slice(7),g.original,g.body,dx,dy);
       }else{
@@ -4094,6 +4094,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       if(cancelled){Object.assign(transform(g.role),g.original);items[g.role].img.style.transform='';if(items[g.role].shadowImg)items[g.role].shadowImg.style.transform='';selection.style.transform='';paint(g.role);onPreview(g.role);if(g.hadWheel)commit(g.role,{type:'transform'});return;}
       if(g.type==='rotate'){items[g.role].img.style.transform='';if(items[g.role].shadowImg)items[g.role].shadowImg.style.transform='';selection.style.transform='';if(Math.abs(g.delta)>.5)rotate(g.role,g.angle+g.delta);else if(g.hadWheel)commit(g.role,{type:'transform'});return;}
       if(g.type.startsWith('resize-')){if(g.moved||g.hadWheel)commit(g.role,{type:'transform'});return;}
+      if(g.moved&&Number.isFinite(e.clientX)&&Number.isFinite(e.clientY))g.target=hitTarget(items,g.role,point(e),bodyRect);
       if(g.moved&&g.target){
         Object.assign(transform(g.role),g.original);onPreview(g.role);
         PMAXProducts.swap(state,g.role,g.target);commit(g.target,{type:'swap',sourceRole:g.role,targetRole:g.target});
@@ -4103,7 +4104,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     listen(board,'lostpointercapture',e=>{if(gesture&&e.pointerId===gesture.id)finish(e,true);});
     listen(board,'click',e=>{if(e.target.closest?.('.pmax-product-manipulable,.pmax-product-resize,.pmax-product-rotate'))e.stopPropagation();});
     paintSelection();
-    return{select,flush(){if(disposed)return;if(gesture){finish({pointerId:gesture.id,preventDefault(){},stopPropagation(){}},false);}else if(wheelDirty&&selected)commit(selected,{type:'transform'});},refresh(){if(disposed)return;Object.keys(items).forEach(role=>paint(role));paintSelection();},dispose(){
+    return{select,bounds:role=>ready(role)?bodyRect(role):null,flush(){if(disposed)return;if(gesture){finish({pointerId:gesture.id,preventDefault(){},stopPropagation(){}},false);}else if(wheelDirty&&selected)commit(selected,{type:'transform'});},refresh(){if(disposed)return;Object.keys(items).forEach(role=>paint(role));paintSelection();},dispose(){
       if(disposed)return;disposed=true;if(wheelTimer)clearTimeout(wheelTimer);
       if(gesture){Object.assign(transform(gesture.role),gesture.original);onPreview(gesture.role);try{if(board.hasPointerCapture(gesture.id))board.releasePointerCapture(gesture.id);}catch{}gesture=null;}
       listeners.forEach(remove=>remove());[selection,...Object.values(resizeHandles),rotateHandle,swapBox,swapLabel].forEach(n=>n.remove());
@@ -4174,7 +4175,13 @@ globalThis.PMAXImageCache = class extends Map {
     const width=Math.round(options.width),height=Math.round(options.height);
     if(!Number.isFinite(width)||!Number.isFinite(height)||width<1||height<1||width*height>24000000)throw new Error('底台遮罩尺寸超出可用範圍。');
     const polygons=options.polygons?normalizePolygons(options.polygons):null;
-    const key=(typeof source==='string'?source:source?.currentSrc||source?.src||'')+'|'+JSON.stringify([width,height,polygons,options.maxChroma,options.minLuminance]);
+    let surfaces=null;
+    if(options.surfaces){
+      const input=options.surfaces;
+      if(!Number.isFinite(input.floorTop)||!Array.isArray(input.stages)||input.stages.length>8)throw new Error('檯面與地板的遮罩資料不正確。');
+      surfaces={floorTop:clamp(input.floorTop,0,1),stages:input.stages.map(stage=>({top:normalizePolygons([stage.top])[0],body:normalizePolygons([stage.body])[0]}))};
+    }
+    const key=(typeof source==='string'?source:source?.currentSrc||source?.src||'')+'|'+JSON.stringify([width,height,polygons,surfaces,options.maxChroma,options.minLuminance]);
     if(masks.has(key))return masks.get(key);
     const job=(async()=>{
       const canvas=maskCanvas(width,height),ctx=canvas.getContext('2d',{willReadFrequently:true});
@@ -4189,8 +4196,22 @@ globalThis.PMAXImageCache = class extends Map {
         let image;
         try{image=ctx.getImageData(0,0,width,height);}catch(cause){const error=new Error('瀏覽器無法讀取本機底圖像素；請透過 Live Server 開啟，或上傳原始背景圖後使用白色底台陰影遮罩。');error.code='MASK_ORIGIN';error.cause=cause;throw error;}
         const pixels=neutralMask(image.data,width,height,options);image.data.set(pixels);ctx.putImageData(image,0,0);
+        if(surfaces){
+          // Neutral pixels distinguish the floor from colored artwork, but
+          // cannot distinguish a white table top from its vertical faces.
+          const planes=maskCanvas(width,height),pc=planes.getContext('2d');
+          if(!pc)throw new Error('瀏覽器無法建立檯面遮罩。');
+          const fill=points=>{pc.beginPath();pc.moveTo(points[0].x*width,points[0].y*height);for(const point of points.slice(1))pc.lineTo(point.x*width,point.y*height);pc.closePath();pc.fill();};
+          try{
+            pc.fillStyle='#ffffff';pc.fillRect(0,surfaces.floorTop*height,width,height);
+            // Paint back to front: a foreground top may overlap the rear
+            // table's face. Erase each full solid, then restore only its top.
+            for(const stage of surfaces.stages){pc.globalCompositeOperation='destination-out';fill(stage.body);pc.globalCompositeOperation='source-over';fill(stage.top);}
+            ctx.globalCompositeOperation='destination-in';ctx.drawImage(planes,0,0);ctx.globalCompositeOperation='source-over';
+          }finally{planes.width=planes.height=0;}
+        }
       }
-      return {src:canvas.toDataURL('image/png'),width,height,kind:polygons?'polygon':'neutral',canvas};
+      return {src:canvas.toDataURL('image/png'),width,height,kind:surfaces?'surfaces':polygons?'polygon':'neutral',canvas};
     })();
     masks.set(key,job);try{return await job;}catch(error){masks.delete(key);throw error;}
   }
@@ -4225,15 +4246,93 @@ globalThis.PMAXImageCache = class extends Map {
 </script>
   <script>(function(root){
   'use strict';
-  const selected=new Map();
-  const normalize=name=>String(name||'').replace(/\\/g,'/').split('/').pop().normalize('NFKC').toLowerCase().trim();
-  const SCENE_FILE='情境圖.PNG';
-  const known=new Map();
-  for(const theme of root.PMAXCore.THEMES)for(const id of root.PMAXCore.ORDER){
-    const size=id.match(/^PMAX(\d+)x(\d+)$/);if(size){const name=`${theme.prefix}PMAX${size[1]}x${size[2]}背景圖.png`;known.set(normalize(name),name);}
+  // Paths are relative to this project's img/ directory, including the theme
+  // folder: 全站 and 商城 deliberately contain identical basenames.
+  const names={
+    '600x400':{both:'PMAX_C2C_600x400_.jpg',left:'PMAX_C2C_600x400_左檯.jpg',right:'PMAX_C2C_右檯.jpg',empty:'PMAX_C2C_2P(空).jpg'},
+    '1200x628':{both:'C2C_1200x628_.jpg',left:'C2C_1200x628_左檯.jpg',right:'C2C_1200x628_右檯.jpg',empty:'C2C_1200x628_空.jpg'},
+    '1080x1080':{both:'C2C_1080x1080_.jpg',left:'C2C_1080x1080_左檯.jpg',right:'C2C_1080x1080_右檯.jpg',empty:'C2C_1080x1080_空.jpg'},
+    '1200x1200':{both:'C2C_1200x1200_.jpg',left:'C2C_1200x1200_左檯.jpg',right:'C2C_1200x1200_右檯.jpg',empty:'C2C_1200x1200_空.jpg'},
+    // Verified native dimensions are 960 × 1200 despite this existing filename.
+    '960x1200':{both:'PMAX_C2C_1200x628_.jpg',left:'PMAX_C2C_1200x628_左檯.jpg',right:'PMAX_C2C_1200x628_右檯.jpg',empty:'PMAX_C2C_1200x628_空.jpg'}
+  };
+  const folders={all:'全站',mall:'商城',day:'當日到貨'};
+  // Bounds of the authored tables in the default artwork. These JPEGs are
+  // complete opaque backgrounds, so alpha bounds cannot identify the tables.
+  const bounds={
+    '600x400':[[52,305,316,76],[258,280,290,75]],
+    '1200x628':[[537,439,416,92],[808,354,378,128]],
+    '1080x1080':[[46,875,642,142],[464,745,582,195]],
+    '1200x1200':[[42,970,722,160],[514,825,657,220]],
+    '960x1200':[[36,951,579,134],[411,834,525,177]]
+  };
+  // Pixel coordinates calibrated against each authored JPEG variant.
+  // Single-table artwork can move a table; do not reuse the both-table outline.
+  // Each stage stores its horizontal top and complete occluding silhouette.
+  const surfacePlanes={
+    all:{
+      "600x400":{"both":[{"top":[[259.0,291.37],[397.0,281.0],[546.0,291.48],[394.38,308.66]],"body":[[257.03,291.05],[396.75,279.02],[547.97,291.17],[547.98,335.28],[399.94,356.0],[257.02,335.28]]},{"top":[[52.0,321.9],[205.0,310.0],[368.0,322.26],[201.48,341.42]],"body":[[50.02,321.65],[204.76,308.01],[369.98,322.02],[369.99,360.22],[207.96,382.0],[50.01,358.2]]}],"left":[{"top":[[52.0,317.66],[205.0,306.0],[368.0,318.13],[199.97,337.56]],"body":[[50.02,317.4],[204.76,304.01],[369.98,317.88],[369.99,356.23],[207.96,378.0],[50.01,354.2]]}],"right":[{"top":[[258.0,311.8],[413.0,300.0],[567.0,313.05],[406.62,331.33]],"body":[[256.02,311.54],[413.02,298.0],[568.98,312.79],[568.98,353.26],[413.02,373.0],[256.01,348.2]]}]},
+      "1200x628":{"both":[{"top":[[808.0,368.44],[993.0,355.0],[1186.0,369.52],[989.43,391.95]],"body":[[806.06,367.97],[992.9,353.0],[1187.95,369.06],[1187.95,457.44],[994.97,484.0],[806.04,455.42]]},{"top":[[537.0,454.63],[739.0,439.0],[953.0,455.06],[736.35,480.45]],"body":[[535.02,454.38],[738.78,437.01],[954.98,454.82],[954.99,505.23],[742.97,533.0],[535.01,502.2]]}],"left":[{"top":[[537.0,454.63],[739.0,439.0],[953.0,455.06],[736.35,480.45]],"body":[[535.02,454.38],[738.78,437.01],[954.98,454.82],[954.99,505.23],[742.97,533.0],[535.01,502.2]]}],"right":[{"top":[[808,384.75],[992,371],[1186,385.75],[995,408.75]],"body":[[806,385],[992,369],[1188,386],[1188,474],[995,500],[806,472]]}]},
+      "1080x1080":{"both":[{"top":[[464.0,766.79],[748.0,745.0],[1046.0,767.75],[751.81,803.31]],"body":[[462.06,766.32],[747.89,743.0],[1047.95,767.29],[1047.95,904.45],[749.94,942.0],[462.04,899.42]]},{"top":[[46.0,900.31],[358.0,875.0],[688.0,900.13],[362.16,940.75]],"body":[[44.02,900.06],[357.8,873.01],[689.98,899.89],[689.99,976.22],[361.93,1019.0],[44.01,972.2]]}],"left":[{"top":[[46.0,900.31],[358.0,875.0],[688.0,900.13],[362.16,940.75]],"body":[[44.02,900.06],[357.8,873.01],[689.98,899.89],[689.99,976.22],[361.93,1019.0],[44.01,972.2]]}],"right":[{"top":[[464.0,766.79],[748.0,745.0],[1046.0,767.75],[751.81,803.31]],"body":[[462.06,766.32],[747.89,743.0],[1047.95,767.29],[1047.95,904.45],[749.94,942.0],[462.04,899.42]]}]},
+      "1200x1200":{"both":[{"top":[[514.0,849.87],[834.0,825.0],[1171.0,850.94],[838.12,890.85]],"body":[[512.06,849.4],[833.88,823.0],[1172.95,850.48],[1172.95,1003.44],[837.96,1048.0],[512.04,999.42]]},{"top":[[42.0,999.89],[394.0,971.0],[765.0,999.44],[397.85,1045.62]],"body":[[40.02,999.65],[393.81,969.01],[766.98,999.2],[766.99,1084.22],[398.95,1133.0],[40.01,1082.21]]}],"left":[{"top":[[42.0,999.89],[394.0,971.0],[765.0,999.44],[397.85,1045.62]],"body":[[40.02,999.65],[393.81,969.01],[766.98,999.2],[766.99,1084.22],[398.95,1133.0],[40.01,1082.21]]}],"right":[{"top":[[514.0,849.93],[834.0,825.0],[1171.0,850.94],[838.12,890.85]],"body":[[512.06,849.46],[833.88,823.0],[1172.95,850.48],[1172.95,1003.44],[837.96,1048.0],[512.04,999.42]]}]},
+      "960x1200":{"both":[{"top":[[412.0,853.35],[667.0,834.0],[936.0,854.58],[670.61,886.14]],"body":[[410.06,852.87],[666.87,832.0],[937.95,854.12],[937.95,978.45],[670.97,1013.0],[410.05,974.42]]},{"top":[[36.0,973.48],[317.0,951.0],[615.0,973.78],[318.62,1009.75]],"body":[[34.02,973.22],[316.78,949.01],[616.98,973.53],[616.99,1044.23],[321.96,1082.0],[34.01,1040.2]]}],"left":[{"top":[[36.0,971.51],[317.0,951.0],[615.0,971.53],[316.49,1007.93]],"body":[[34.02,971.24],[316.78,949.01],[616.98,971.28],[616.99,1044.23],[321.96,1082.0],[34.01,1040.21]]}],"right":[{"top":[[412.0,853.15],[667.0,834.0],[936.0,854.7],[671.77,886.21]],"body":[[410.06,852.67],[666.87,832.0],[937.95,854.23],[937.95,978.45],[670.97,1013.0],[410.05,974.42]]}]}
+    },
+    mall:{
+      "600x400":{"both":[{"top":[[259.0,291.43],[397.0,281.0],[546.0,291.48],[393.56,308.64]],"body":[[257.03,291.11],[396.75,279.02],[547.97,291.16],[547.98,335.28],[399.94,356.0],[257.02,335.28]]},{"top":[[52.0,321.8],[205.0,310.0],[368.0,322.26],[200.81,341.5]],"body":[[50.02,321.55],[204.76,308.01],[369.98,322.02],[369.99,360.22],[207.96,382.0],[50.01,358.2]]}],"left":[{"top":[[56.0,322.62],[208.0,311.0],[368.0,322.58],[202.93,342.08]],"body":[[54.02,322.36],[207.8,309.01],[369.98,322.32],[369.99,361.23],[210.99,383.0],[54.01,359.21]]}],"right":[{"top":[[263.0,311.66],[417.0,300.0],[568.0,312.71],[408.54,330.95]],"body":[[261.02,311.39],[417.06,298.0],[569.98,312.45],[569.98,353.26],[417.05,373.0],[261.01,348.2]]}]},
+      "1200x628":{"both":[{"top":[[808.0,368.52],[993.0,355.0],[1186.0,369.52],[989.99,391.89]],"body":[[806.06,368.04],[992.9,353.0],[1187.95,369.06],[1187.95,457.44],[994.97,484.0],[806.04,455.42]]},{"top":[[537.0,454.64],[739.0,439.0],[953.0,455.06],[736.36,480.45]],"body":[[535.02,454.38],[738.78,437.01],[954.98,454.82],[954.99,505.23],[742.97,533.0],[535.01,502.2]]}],"left":[{"top":[[537.0,454.64],[739.0,439.0],[953.0,455.06],[736.36,480.45]],"body":[[535.02,454.38],[738.78,437.01],[954.98,454.82],[954.99,505.23],[742.97,533.0],[535.01,502.2]]}],"right":[{"top":[[808,384.75],[992,371],[1186,385.75],[995,408.75]],"body":[[806,385],[992,369],[1188,386],[1188,474],[995,500],[806,472]]}]},
+      "1080x1080":{"both":[{"top":[[464.0,766.76],[748.0,745.0],[1046.0,767.75],[751.61,803.34]],"body":[[462.06,766.29],[747.89,743.0],[1047.95,767.29],[1047.95,904.45],[749.94,942.0],[462.04,899.42]]},{"top":[[46.0,900.36],[358.0,875.0],[688.0,900.13],[362.3,940.74]],"body":[[44.02,900.11],[357.8,873.01],[689.98,899.89],[689.99,976.22],[361.93,1019.0],[44.01,972.2]]}],"left":[{"top":[[46.0,900.36],[358.0,875.0],[688.0,900.13],[362.3,940.74]],"body":[[44.02,900.11],[357.8,873.01],[689.98,899.89],[689.99,976.22],[361.93,1019.0],[44.01,972.2]]}],"right":[{"top":[[464.0,766.76],[748.0,745.0],[1046.0,767.75],[751.61,803.34]],"body":[[462.06,766.29],[747.89,743.0],[1047.95,767.29],[1047.95,904.45],[749.94,942.0],[462.04,899.42]]}]},
+      "1200x1200":{"both":[{"top":[[514.0,849.87],[834.0,825.0],[1171.0,850.94],[838.12,890.85]],"body":[[512.06,849.4],[833.88,823.0],[1172.95,850.48],[1172.95,1003.44],[837.96,1048.0],[512.04,999.42]]},{"top":[[42.0,1000.07],[394.0,971.0],[765.0,999.44],[399.17,1045.46]],"body":[[40.02,999.82],[393.81,969.01],[766.98,999.2],[766.99,1084.22],[398.95,1133.0],[40.01,1082.21]]}],"left":[{"top":[[42.0,1000.07],[394.0,971.0],[765.0,999.44],[399.17,1045.46]],"body":[[40.02,999.82],[393.81,969.01],[766.98,999.2],[766.99,1084.22],[398.95,1133.0],[40.01,1082.21]]}],"right":[{"top":[[514.0,849.93],[834.0,825.0],[1171.0,850.94],[838.12,890.85]],"body":[[512.06,849.46],[833.88,823.0],[1172.95,850.48],[1172.95,1003.44],[837.96,1048.0],[512.04,999.42]]}]},
+      "960x1200":{"both":[{"top":[[412.0,853.34],[667.0,834.0],[936.0,854.58],[670.52,886.15]],"body":[[410.06,852.86],[666.87,832.0],[937.95,854.12],[937.95,978.45],[670.97,1013.0],[410.05,974.42]]},{"top":[[36.0,973.39],[317.0,951.0],[615.0,973.78],[318.41,1009.78]],"body":[[34.02,973.13],[316.78,949.01],[616.98,973.53],[616.99,1044.23],[321.96,1082.0],[34.01,1040.21]]}],"left":[{"top":[[36.0,970.46],[317.0,951.0],[615.0,970.42],[316.11,1007.06]],"body":[[34.02,970.2],[316.78,949.01],[616.98,970.15],[616.99,1044.24],[321.96,1082.0],[34.01,1040.21]]}],"right":[{"top":[[410.0,849.49],[665.0,830.0],[934.0,850.51],[664.93,882.02]],"body":[[408.06,849.01],[664.87,828.0],[935.95,850.05],[935.95,974.45],[668.97,1009.0],[408.05,970.42]]}]}
+    }
+  };
+  const sizeOf=layout=>layout.width+'x'+layout.height;
+  function variants(theme,layout){
+    const size=sizeOf(layout),folder=folders[theme];
+    if(!folder||!names[size])throw new Error('找不到此尺寸的背景：'+theme+' '+size);
+    if(theme==='day')return {both:folder+'/當日到貨PMAX'+size+'背景圖.png'};
+    return Object.fromEntries(Object.entries(names[size]).map(([key,name])=>[key,folder+'/'+name]));
   }
-  for(const logo of root.PMAXCore.LOGOS)known.set(normalize(logo.file),logo.file);
-  known.set(normalize(SCENE_FILE),SCENE_FILE);
+  function variant(off={}){return off?.left===true?(off?.right===true?'empty':'right'):(off?.right===true?'left':'both');}
+  function file(theme,layout,off){const files=variants(theme,layout);return files[variant(off)]||files.both;}
+  function geometry(theme,layout){
+    if(theme==='day'||!folders[theme])return null;
+    const pair=bounds[sizeOf(layout)];if(!pair)return null;
+    return Object.fromEntries(['left','right'].map((side,i)=>{const [x,y,width,height]=pair[i];return [side,{x,y,width,height}];}));
+  }
+  function shadowSurfaces(theme,layout,off){
+    const size=sizeOf(layout),presets=surfacePlanes[theme]?.[size];if(!presets)return null;
+    const normalized=points=>points.map(([x,y])=>({x:x/layout.width,y:y/layout.height}));
+    return {floorTop:Math.max(0,(Math.min(...bounds[size].map(b=>b[1]))-8)/layout.height),stages:(presets[variant(off)]||[]).map(stage=>({top:normalized(stage.top),body:normalized(stage.body)}))};
+  }
+  const files=[],aliases={};
+  for(const theme of root.PMAXCore.THEMES)for(const id of root.PMAXCore.ORDER){
+    const match=id.match(/^PMAX(\d+)x(\d+)$/),layout={width:Number(match[1]),height:Number(match[2])};
+    files.push(...Object.values(variants(theme.id,layout)));
+    aliases[theme.prefix+id+'背景圖.png']=file(theme.id,layout);
+  }
+  root.PMAXBackgrounds={file,variant,variants,geometry,shadowSurfaces,files:Object.freeze(files),aliases:Object.freeze(aliases)};
+})(globalThis);
+</script>
+  <script>(function(root){
+  'use strict';
+  const selected=new Map();
+  const normalize=name=>String(name||'').replace(/\\/g,'/').normalize('NFKC').toLowerCase().trim();
+  const SCENE_FILE='情境圖.PNG',known=new Map(),aliases=new Map(),basenames=new Map();
+  for(const name of [...root.PMAXBackgrounds.files,...root.PMAXCore.LOGOS.map(logo=>logo.file),SCENE_FILE]){
+    const key=normalize(name);known.set(key,name);
+    const base=key.split('/').pop();if(!basenames.has(base))basenames.set(base,[]);basenames.get(base).push(key);
+  }
+  for(const [oldName,name]of Object.entries(root.PMAXBackgrounds.aliases))aliases.set(normalize(oldName),normalize(name));
+  function identify(file){
+    const path=normalize(typeof file==='string'?file:file.webkitRelativePath||file.name);
+    if(known.has(path))return path;if(aliases.has(path))return aliases.get(path);
+    for(const key of known.keys())if(path.endsWith('/'+key))return key;
+    const base=path.split('/').pop();if(aliases.has(base))return aliases.get(base);
+    const matches=basenames.get(base);return matches?.length===1?matches[0]:null;
+  }
+  function isKnownFile(file){return !!identify(file)||basenames.has(normalize(file.name||file).split('/').pop());}
+  function requireKey(name){const key=identify(name);if(!key)throw new Error('靜態素材無法對應或檔名重複：'+(name.name||name)+'。全站與商城背景請保留子資料夾路徑。');return key;}
+  const localURL=name=>'img/'+name.split('/').map(encodeURIComponent).join('/');
   function imageData(value){
     if(typeof value!=='string')throw new Error('靜態素材資料不正確。');
     const match=value.match(/^data:image\/(?:png|jpeg|webp|gif);base64,([A-Za-z0-9+/]+={0,2})$/i);
@@ -4244,8 +4343,8 @@ globalThis.PMAXImageCache = class extends Map {
     if(!map||typeof map!=='object'||Array.isArray(map))throw new Error('靜態素材暫存資料不正確。');
     const result=new Map();
     for(const [name,value]of Object.entries(map)){
-      const key=normalize(name);
-      if(!known.has(key)||result.has(key))throw new Error('靜態素材檔名無法對應：'+name);
+      const key=requireKey(name);
+      if(result.has(key))throw new Error('靜態素材檔名無法對應：'+name);
       result.set(key,imageData(value));
     }
     return result;
@@ -4253,13 +4352,13 @@ globalThis.PMAXImageCache = class extends Map {
   function validate(map){entries(map);return true;}
   function restore(map){const next=entries(map);selected.clear();for(const [key,value]of next)selected.set(key,value);return selected.size;}
   function serialize(){return Object.fromEntries(selected);}
-  function url(file){const key=normalize(file);return selected.get(key)||'img/'+encodeURIComponent(known.get(key)||file);}
-  function missing(files){const result=[],seen=new Set();for(const name of files){const key=normalize(name);if(!selected.has(key)&&!seen.has(key)){seen.add(key);result.push(String(name));}}return result;}
+  function url(file){const key=requireKey(file);return selected.get(key)||localURL(known.get(key));}
+  function missing(files){const result=[],seen=new Set();for(const name of files){const key=requireKey(name);if(!selected.has(key)&&!seen.has(key)){seen.add(key);result.push(String(name));}}return result;}
   async function readFile(file,name=file.name||'圖片'){
     if(Number(file.size)>30*1024*1024)throw new Error('素材「'+name+'」超過 30 MB，請先縮小。');
     const type=String(file.type||'').toLowerCase();
     if(type&&!/^image\/(?:png|jpeg|webp|gif)$/.test(type))throw new Error('素材「'+name+'」不是可用的圖片格式。');
-    const source=type?file:file.slice(0,file.size,'image/png');
+    const source=type?file:file.slice(0,file.size,/\.jpe?g$/i.test(name)?'image/jpeg':'image/png');
     const data=await new Promise((resolve,reject)=>{
       const reader=new FileReader();
       reader.onload=()=>resolve(reader.result);
@@ -4272,7 +4371,7 @@ globalThis.PMAXImageCache = class extends Map {
   async function load(files){
     const candidates=new Map();
     for(const file of Array.from(files||[])){
-      const key=normalize(file.name);if(!known.has(key))continue;
+      if(!isKnownFile(file))continue;const key=requireKey(file);
       if(candidates.has(key))throw new Error('資料夾內有重複的靜態素材：'+file.name);
       candidates.set(key,file);
     }
@@ -4285,7 +4384,7 @@ globalThis.PMAXImageCache = class extends Map {
   async function ensure(files){
     const candidates=new Map();
     for(const name of Array.from(files||[])){
-      const key=normalize(name);if(!known.has(key))throw new Error('靜態素材檔名無法對應：'+name);
+      const key=requireKey(name);
       if(!selected.has(key))candidates.set(key,known.get(key));
     }
     // Local-file images cannot be read without browser authorization. Never open a picker.
@@ -4295,7 +4394,7 @@ globalThis.PMAXImageCache = class extends Map {
       const timer=controller?root.setTimeout(()=>controller.abort(),20000):null;
       try{
         const options={credentials:'same-origin',redirect:'error',...(controller?{signal:controller.signal}:{})};
-        let response=await root.fetch('img/'+encodeURIComponent(name),options);
+        let response=await root.fetch(localURL(name),options);
         // This one known template is referenced with both extension cases.
         // Retry only its 404; background/LOGO requests and other errors retain
         // their original paths and never trigger broader filename probing.
@@ -4309,7 +4408,7 @@ globalThis.PMAXImageCache = class extends Map {
     for(const [key,value]of results)selected.set(key,value);
     return results.length;
   }
-  root.PMAXStaticAssets={url,missing,load,ensure,serialize,restore,validate,clear:()=>selected.clear(),knownFiles:Object.freeze(Array.from(known.values()))};
+  root.PMAXStaticAssets={url,missing,load,ensure,serialize,restore,validate,isKnownFile,clear:()=>selected.clear(),knownFiles:Object.freeze(Array.from(known.values()))};
 })(globalThis);
 </script>
   <script>(function(root){
@@ -4385,6 +4484,8 @@ globalThis.PMAXImageCache = class extends Map {
         for(const key of ['vendorManual','vendorAuto'])if(s[key]!==undefined&&typeof s[key]!=='boolean')fail('品牌 LOGO 配對設定不正確。');
         if(s.productModes!==undefined){if(!object(s.productModes))fail('圖片呈現方式資料不正確。');for(const [role,m]of Object.entries(s.productModes)){if(!ROLES.includes(role)||!object(m)||!['scene','person'].includes(m.mode))fail('圖片呈現方式不正確。');string(m.ref,'圖片呈現方式對應');}}
         if(s.productModeTransforms!==undefined){if(!object(s.productModeTransforms))fail('圖片模式位置資料不正確。');for(const [role,record]of Object.entries(s.productModeTransforms)){if(!ROLES.includes(role)||!object(record))fail('圖片模式位置對應不正確。');string(record.ref,'圖片模式位置對應');for(const [mode,t]of Object.entries(record)){if(mode==='ref')continue;if(!['product','scene','person'].includes(mode)||!object(t))fail('圖片模式位置格式不正確。');numeric(t.scale,'圖片模式縮放',.01,20);numeric(t.x,'圖片模式位置');numeric(t.y,'圖片模式位置');}}}
+        if(s.vendorFrame!==undefined&&s.vendorFrame!==null){const f=s.vendorFrame;if(!object(f)||!['square','horizontal'].includes(f.shape)||typeof f.plate!=='boolean'||!/^#[0-9a-f]{6}$/i.test(f.plateColor||''))fail('品牌 LOGO 外框設定不正確。');string(f.ref,'品牌 LOGO 外框對應');if(!object(f.editorPosition))fail('品牌 LOGO 編輯位置不正確。');numeric(f.editorPosition.zoom,'品牌 LOGO 框內縮放',.001,20);numeric(f.editorPosition.offsetX,'品牌 LOGO 框內位置');numeric(f.editorPosition.offsetY,'品牌 LOGO 框內位置');}
+        if(s.sceneViews!==undefined){if(!object(s.sceneViews))fail('情境圖裁切設定不正確。');for(const [role,v]of Object.entries(s.sceneViews)){if(!ROLES.includes(role)||!object(v))fail('情境圖對應不正確。');string(v.ref,'情境圖圖片對應');numeric(v.zoom,'情境圖縮放',.5,3);numeric(v.x,'情境圖水平位置',-1,1);numeric(v.y,'情境圖垂直位置',-1,1);}}
         if(s.vendorCrop!==undefined&&s.vendorCrop!==null){const c=s.vendorCrop;if(!object(c))fail('品牌 LOGO 裁切資料不正確。');string(c.ref,'品牌 LOGO 裁切對應');if(c.basis!==undefined&&!['alpha','auto'].includes(c.basis))fail('品牌 LOGO 裁切來源不正確。');for(const k of ['x','y'])numeric(c[k],'品牌 LOGO 裁切位置',0,1);for(const k of ['width','height'])numeric(c[k],'品牌 LOGO 裁切大小',.00000001,1);if(c.x+c.width>1.00000001||c.y+c.height>1.00000001)fail('品牌 LOGO 裁切超出圖片範圍。');}
         if(!object(s.images))fail('圖片對應資料不完整。');for(const role of [...ROLES,'person','vendor'])if(s.images[role]!==undefined)string(s.images[role],'圖片檔名');
         for(const role of ['title','subtitle']){if(!object(s[role])||typeof s[role].text!=='string')fail('主副標資料不完整。');if(s[role].text.length>10000)fail('文案過長。');}
@@ -4716,157 +4817,630 @@ globalThis.PMAXImageCache = class extends Map {
   if(typeof module!=='undefined'&&module.exports)module.exports=root.PMAXLogoLayout;
 })(globalThis);
 </script>
-  <script>(function(root){
-  'use strict';
-  const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
-  const finite=value=>typeof value==='number'&&Number.isFinite(value);
-  function normalizeRect(rect){
-    if(!rect||!['x','y','width','height'].every(key=>finite(rect[key])))return {x:0,y:0,width:1,height:1};
-    const left=clamp(Math.min(rect.x,rect.x+rect.width),0,1),top=clamp(Math.min(rect.y,rect.y+rect.height),0,1);
-    const right=clamp(Math.max(rect.x,rect.x+rect.width),0,1),bottom=clamp(Math.max(rect.y,rect.y+rect.height),0,1);
-    return {x:left,y:top,width:right-left,height:bottom-top};
+  <script>
+/* LOGO detection and floating controls ported from MS/shopee2; original image retained. */
+/*!
+ * Logo Auto Trim Plugin v1
+ * ─────────────────────────────────────────────────────────────
+ * 用途：logo 上傳後自動把上下左右多餘的留白（純色底或透明底）切掉，
+ *       讓 logo 在版位上不會因為原圖留白太多而顯得特別小。
+ *
+ * 為什麼不直接沿用 bn-editor-plugin.js 裡給商品圖用的 autoTrim()：
+ *   那一版會無條件把「接近純白」的像素當成留白，商品圖沒問題，
+ *   但 logo 常常本身就是白色（白色蝦皮 logo、白字 logo 疊在透明底上），
+ *   套下去整張圖會被判定成空白、直接被切爛。
+ *   所以這裡改成「先判斷圖有沒有透明通道」再決定用哪一套判斷：
+ *     有透明底 → 只看 alpha，完全不看顏色（白色 logo 也安全）
+ *     沒透明底 → 取四角當底色，色差在容許值內才算留白
+ *
+ * 安全機制（寧可不切，也不要切爛）：
+ *   1. 四角顏色差異太大（>40）→ 判定不是單色留白（可能是照片或漸層底），不動作
+ *   2. 算出來的內容範圍小於原圖面積 1% → 判定誤判，不動作
+ *   3. 省下的面積不到 2% → 沒必要重新編碼，維持原圖（避免 jpg 轉 png 白白變大）
+ *   4. 任何 canvas / 讀圖錯誤 → 一律回傳原圖，不讓上傳流程中斷
+ *
+ * API：
+ *   window.BNLogoTrim.trim(src, opts) -> Promise<{
+ *     src,        // 裁好的 dataURL（沒裁就是原本的 src）
+ *     trimmed,    // true = 有裁；false = 保持原圖
+ *     reason,     // 沒裁的原因：no-box / too-small / no-gain / error
+ *     box,        // {x,y,width,height} 原圖座標
+ *     ratio       // 裁完的寬高比
+ *   }>
+ *
+ *   window.BNLogoTrim.findBox(imgEl, opts) -> {x,y,width,height,...} | null
+ *     給 CropperJS 用：直接回傳原圖座標系的邊界框，可餵給 cropper.setData()
+ *
+ *   opts：
+ *     tolerance      純色底的色差容許值，預設 12（越大切越兇，掃描圖建議 25~30）
+ *     alphaThreshold 透明底的 alpha 門檻，預設 10
+ *     padRatio       裁完四周保留的邊距比例，預設 0.02（2%）
+ *     scanMax        掃描用的縮圖最長邊，預設 1000（只影響找邊界的速度，不影響輸出畫質）
+ *     minGain        至少要省下多少面積才真的裁，預設 0.02
+ * ─────────────────────────────────────────────────────────────
+ */
+/* Upload-time policy override (2026-08): trim() only auto-crops an opaque
+   white/near-white background. Transparent, colored, gradient, and photo
+   backgrounds keep the original upload. findBox() remains background-agnostic
+   so the explicit manual crop tool can still assist with any image. */
+(function (global) {
+  if (global.__BN_LOGO_AUTOTRIM_PLUGIN__) return;
+  global.__BN_LOGO_AUTOTRIM_PLUGIN__ = true;
+
+  var DEFAULTS = {
+    tolerance: 12,
+    alphaThreshold: 10,
+    whiteThreshold: 230,
+    padRatio: 0.02,
+    scanMax: 1000,
+    minGain: 0.02,
+    minAreaRatio: 0.01,
+    cornerSpreadMax: 50
+  };
+
+  function opt(o, k) {
+    o = o || {};
+    return o[k] == null ? DEFAULTS[k] : o[k];
   }
-  function fromPoints(start,end){return normalizeRect({x:start.x,y:start.y,width:end.x-start.x,height:end.y-start.y});}
-  function pointFromClient(event,rect){return {x:clamp((event.clientX-rect.left)/Math.max(1,rect.width),0,1),y:clamp((event.clientY-rect.top)/Math.max(1,rect.height),0,1)};}
-  function resizeRect(rect,edge,point,options={}){
-    const r=normalizeRect(rect),minWidth=clamp(options.minWidth||.001,0,1),minHeight=clamp(options.minHeight||.001,0,1);
-    let left=r.x,right=r.x+r.width,top=r.y,bottom=r.y+r.height;
-    if(edge.includes('w')||edge.includes('e')){
-      if(options.linkHorizontal){const center=(left+right)/2,maxHalf=Math.min(center,1-center),half=clamp(edge.includes('w')?center-point.x:point.x-center,Math.min(minWidth/2,maxHalf),maxHalf);left=center-half;right=center+half;}
-      else if(edge.includes('w'))left=clamp(point.x,0,Math.max(0,right-minWidth));
-      else right=clamp(point.x,Math.min(1,left+minWidth),1);
-    }
-    if(edge.includes('n')||edge.includes('s')){
-      if(options.linkVertical){const center=(top+bottom)/2,maxHalf=Math.min(center,1-center),half=clamp(edge.includes('n')?center-point.y:point.y-center,Math.min(minHeight/2,maxHalf),maxHalf);top=center-half;bottom=center+half;}
-      else if(edge.includes('n'))top=clamp(point.y,0,Math.max(0,bottom-minHeight));
-      else bottom=clamp(point.y,Math.min(1,top+minHeight),1);
-    }
-    return {x:left,y:top,width:right-left,height:bottom-top};
-  }
-  function moveRect(rect,dx,dy){const r=normalizeRect(rect);return {...r,x:clamp(r.x+dx,0,1-r.width),y:clamp(r.y+dy,0,1-r.height)};}
-  function hitTest(point,rect,width,height,radius=11){
-    const r=normalizeRect(rect),l=r.x,t=r.y,rr=l+r.width,b=t+r.height,mx=(l+rr)/2,my=(t+b)/2;
-    const controls=[['nw',l,t],['ne',rr,t],['sw',l,b],['se',rr,b],['n',mx,t],['s',mx,b],['w',l,my],['e',rr,my]];
-    for(const [name,x,y]of controls)if(Math.hypot((point.x-x)*width,(point.y-y)*height)<=radius)return name;
-    if(Math.abs((point.x-l)*width)<=7&&point.y>=t&&point.y<=b)return 'w';
-    if(Math.abs((point.x-rr)*width)<=7&&point.y>=t&&point.y<=b)return 'e';
-    if(Math.abs((point.y-t)*height)<=7&&point.x>=l&&point.x<=rr)return 'n';
-    if(Math.abs((point.y-b)*height)<=7&&point.x>=l&&point.x<=rr)return 's';
-    return point.x>=l&&point.x<=rr&&point.y>=t&&point.y<=b?'move':'draw';
-  }
-  let active=false;
-  async function open({src,initialCrop}={}){
-    if(active)throw new Error('請先完成目前的品牌 LOGO 裁切。');
-    if(typeof src!=='string'||!src)throw new Error('請先上傳品牌 LOGO。');
-    active=true;const doc=root.document,previousFocus=doc.activeElement;
-    let image;try{image=await root.BNImageKit.loadImage(src);}catch(error){active=false;throw error;}
-    const width=image.naturalWidth||image.width,height=image.naturalHeight||image.height;
-    if(!width||!height){active=false;throw new Error('品牌 LOGO 尺寸無法讀取。');}
-    if(!doc.getElementById('pmax-brand-crop-style')){
-      const style=doc.createElement('style');style.id='pmax-brand-crop-style';
-      style.textContent=`.pmax-brand-crop-dialog{box-sizing:border-box;border:0;border-radius:14px;padding:22px;width:max-content;max-width:min(850px,calc(100vw - 24px));max-height:94vh;background:#fff;color:#37414c;box-shadow:0 18px 70px #0006;overflow:auto}.pmax-brand-crop-dialog::backdrop{background:#17212c99}.pmax-brand-crop-dialog h2{margin:0 0 8px;font-size:20px}.pmax-brand-crop-dialog p{font-size:12px;margin:0 0 12px;line-height:1.7;color:#7a8590}.pmax-brand-crop-preview{box-sizing:content-box;display:block;max-width:100%;height:auto;touch-action:none;background:#f1f4f7;border:1px solid #d9e0e7;border-radius:7px}.pmax-brand-crop-options{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;margin:12px 0;font-size:12px}.pmax-brand-crop-options label{display:flex;align-items:center;gap:5px;cursor:pointer}.pmax-brand-crop-options input{accent-color:#ee4d2d}.pmax-brand-crop-toolbar{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}.pmax-brand-crop-dialog button{font:inherit;font-size:12px;padding:8px 12px;border:1px solid #dce2e7;border-radius:7px;background:white;color:#596775;cursor:pointer}.pmax-brand-crop-dialog button[aria-pressed=true]{color:#df4428;border-color:#ee4d2d;background:#fff2eb}.pmax-brand-crop-margins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px;max-width:100%}.pmax-brand-crop-margins label{font-size:11px;color:#7a8590;min-width:0}.pmax-brand-crop-margins input{box-sizing:border-box;display:block;width:100%;min-width:0;height:34px;margin-top:5px;padding:5px 7px;border:1px solid #dce2e7;border-radius:6px;background:#fff;color:#37414c;font:inherit;font-size:12px}.pmax-brand-crop-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:15px;flex-wrap:wrap}.pmax-brand-crop-size{font-size:12px;color:#768492}.pmax-brand-crop-actions{display:flex;gap:8px;flex-wrap:wrap}.pmax-brand-crop-dialog button.apply{background:#ee4d2d;border-color:#ee4d2d;color:#fff}.pmax-brand-crop-dialog button:disabled{opacity:.45;cursor:not-allowed}.pmax-brand-crop-dialog :focus-visible{outline:3px solid #ffb9a9;outline-offset:2px}@media(max-width:480px){.pmax-brand-crop-dialog{padding:14px}.pmax-brand-crop-margins{grid-template-columns:repeat(2,minmax(0,1fr))}}`;
-      doc.head.append(style);
-    }
-    return new Promise((resolve,reject)=>{
-      let done=false,gesture=null,crop=normalizeRect(initialCrop),dialog,drawMode=false;
-      if(crop.width*width<1||crop.height*height<1)crop={x:0,y:0,width:1,height:1};
-      const pad=12,viewportWidth=Math.max(60,(root.innerWidth||1024)-100),viewportHeight=Math.max(80,(root.innerHeight||800)*.43);
-      const ratio=Math.min(4,Math.min(760,viewportWidth)/width,Math.min(450,viewportHeight)/height);
-      const canvasWidth=Math.max(1,Math.round(width*ratio)),canvasHeight=Math.max(1,Math.round(height*ratio)),totalWidth=canvasWidth+pad*2,totalHeight=canvasHeight+pad*2,dpr=Math.min(3,Math.max(1,root.devicePixelRatio||1));
-      const handlers=[];
-      function listen(node,type,fn,options){node.addEventListener(type,fn,options);handlers.push(()=>node.removeEventListener(type,fn,options));}
-      function finish(value){
-        if(done)return;done=true;gesture=null;handlers.forEach(remove=>remove());
-        try{if(dialog.open)dialog.close();}catch{}dialog.remove();active=false;
-        try{if(previousFocus?.isConnected)previousFocus.focus();}catch{}resolve(value);
-      }
-      try{
-        dialog=doc.createElement('dialog');dialog.className='pmax-brand-crop-dialog';dialog.setAttribute('aria-labelledby','pmax-brand-crop-title');
-        const title=doc.createElement('h2');title.id='pmax-brand-crop-title';title.textContent='品牌 LOGO 裁切';
-        const instructions=doc.createElement('p');instructions.id='pmax-brand-crop-help';instructions.textContent='拖曳橘色控制點調整四邊，拖曳框內可移動範圍。開啟連動後，以目前裁切框中心同步調整對邊；下方也可直接輸入裁掉的像素。';
-        const toolbar=doc.createElement('div');toolbar.className='pmax-brand-crop-toolbar';
-        const adjust=doc.createElement('button');adjust.type='button';adjust.textContent='調整裁切框';adjust.setAttribute('aria-pressed','true');
-        const reframe=doc.createElement('button');reframe.type='button';reframe.textContent='重新框選';reframe.setAttribute('aria-pressed','false');
-        const reset=doc.createElement('button');reset.type='button';reset.textContent='重設範圍';toolbar.append(adjust,reframe,reset);
-        const options=doc.createElement('div');options.className='pmax-brand-crop-options';
-        function toggle(text,id){const label=doc.createElement('label'),input=doc.createElement('input'),caption=doc.createElement('span');input.type='checkbox';input.id=id;input.checked=true;caption.textContent=text;label.append(input,caption);options.append(label);return input;}
-        const vertical=toggle('上下連動','brand-crop-link-vertical'),horizontal=toggle('左右連動','brand-crop-link-horizontal'),guides=toggle('參考線','brand-crop-guides');
-        const canvas=doc.createElement('canvas');canvas.className='pmax-brand-crop-preview';canvas.width=Math.round(totalWidth*dpr);canvas.height=Math.round(totalHeight*dpr);canvas.style.width=totalWidth+'px';canvas.style.cursor='move';canvas.setAttribute('aria-label','品牌 LOGO 裁切範圍');canvas.setAttribute('aria-describedby',instructions.id);
-        const margins=doc.createElement('div');margins.className='pmax-brand-crop-margins';
-        const marginInputs={};
-        for(const [side,label,dimension]of [['top','上',height],['bottom','下',height],['left','左',width],['right','右',width]]){
-          const wrapper=doc.createElement('label');wrapper.textContent=label+'方裁掉（px）';
-          const input=doc.createElement('input');input.type='number';input.min='0';input.max=String(dimension-1);input.step='1';input.id='brand-crop-margin-'+side;input.setAttribute('aria-label',label+'方裁掉像素');wrapper.append(input);margins.append(wrapper);marginInputs[side]=input;
-        }
-        const footer=doc.createElement('div');footer.className='pmax-brand-crop-footer';
-        const size=doc.createElement('span');size.className='pmax-brand-crop-size';size.setAttribute('aria-live','polite');
-        const actions=doc.createElement('div');actions.className='pmax-brand-crop-actions';
-        const cancel=doc.createElement('button');cancel.type='button';cancel.textContent='取消';
-        const apply=doc.createElement('button');apply.type='button';apply.className='apply';apply.textContent='套用裁切';
-        actions.append(cancel,apply);footer.append(size,actions);dialog.append(title,instructions,toolbar,options,canvas,margins,footer);doc.body.append(dialog);
-        const ctx=canvas.getContext('2d');if(!ctx)throw new Error('瀏覽器不支援圖片裁切預覽。');
-        function cropOptions(){return {linkVertical:vertical.checked,linkHorizontal:horizontal.checked,minWidth:1/width,minHeight:1/height};}
-        function setMode(drawing){drawMode=drawing;adjust.setAttribute('aria-pressed',String(!drawing));reframe.setAttribute('aria-pressed',String(drawing));canvas.style.cursor=drawing?'crosshair':'move';}
-        function draw(){
-          ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,totalWidth,totalHeight);
-          const tile=10;for(let yy=0;yy<canvasHeight;yy+=tile)for(let xx=0;xx<canvasWidth;xx+=tile){ctx.fillStyle=(Math.floor(xx/tile)+Math.floor(yy/tile))%2?'#edf0f3':'#fff';ctx.fillRect(pad+xx,pad+yy,Math.min(tile,canvasWidth-xx),Math.min(tile,canvasHeight-yy));}
-          ctx.drawImage(image,pad,pad,canvasWidth,canvasHeight);
-          const x=pad+crop.x*canvasWidth,y=pad+crop.y*canvasHeight,w=crop.width*canvasWidth,h=crop.height*canvasHeight;
-          ctx.fillStyle='rgba(15,24,36,.48)';ctx.fillRect(pad,pad,canvasWidth,y-pad);ctx.fillRect(pad,y+h,canvasWidth,pad+canvasHeight-y-h);ctx.fillRect(pad,y,x-pad,h);ctx.fillRect(x+w,y,pad+canvasWidth-x-w,h);
-          if(guides.checked){
-            ctx.setLineDash([5,4]);ctx.lineWidth=1;ctx.strokeStyle='rgba(238,77,45,.55)';ctx.beginPath();ctx.moveTo(pad+canvasWidth/2,pad);ctx.lineTo(pad+canvasWidth/2,pad+canvasHeight);ctx.moveTo(pad,pad+canvasHeight/2);ctx.lineTo(pad+canvasWidth,pad+canvasHeight/2);ctx.stroke();
-            ctx.strokeStyle='rgba(255,255,255,.85)';ctx.beginPath();for(const fraction of [1/3,2/3]){ctx.moveTo(x+w*fraction,y);ctx.lineTo(x+w*fraction,y+h);ctx.moveTo(x,y+h*fraction);ctx.lineTo(x+w,y+h*fraction);}ctx.stroke();ctx.setLineDash([]);
-          }
-          ctx.strokeStyle='#ee4d2d';ctx.lineWidth=2;ctx.strokeRect(x,y,w,h);
-          for(const [hx,hy]of [[x,y],[x+w,y],[x,y+h],[x+w,y+h],[x+w/2,y],[x+w/2,y+h],[x,y+h/2],[x+w,y+h/2]]){ctx.beginPath();ctx.arc(hx,hy,4.5,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle='#ee4d2d';ctx.lineWidth=2;ctx.stroke();}
-          const cw=crop.width*width,ch=crop.height*height;apply.disabled=cw<1-1e-8||ch<1-1e-8;
-          size.textContent='保留 '+Math.round(cw)+' × '+Math.round(ch)+' px';
-          const values={top:crop.y*height,bottom:(1-crop.y-crop.height)*height,left:crop.x*width,right:(1-crop.x-crop.width)*width};
-          for(const side of Object.keys(marginInputs))marginInputs[side].value=String(Math.max(0,Math.round(values[side])));
-        }
-        function imageRect(){const rect=canvas.getBoundingClientRect(),sx=rect.width/totalWidth,sy=rect.height/totalHeight;return {left:rect.left+pad*sx,top:rect.top+pad*sy,width:canvasWidth*sx,height:canvasHeight*sy};}
-        function point(event){return pointFromClient(event,imageRect());}
-        function hit(event){const r=imageRect();return hitTest(point(event),crop,r.width,r.height);}
-        function updateGesture(event){
-          const p=point(event),g=gesture;
-          if(g.kind==='draw')crop=fromPoints(g.start,p);
-          else if(g.kind==='move')crop=moveRect(g.previous,p.x-g.start.x,p.y-g.start.y);
-          else crop=resizeRect(g.previous,g.kind,{x:g.previousPoint.x+p.x-g.start.x,y:g.previousPoint.y+p.y-g.start.y},g.options);
-          draw();
-        }
-        listen(canvas,'pointerdown',event=>{
-          if(event.button!==0||gesture)return;event.preventDefault();const start=point(event),kind=drawMode?'draw':hit(event),r={...crop};
-          const previousPoint={x:kind.includes('w')?r.x:kind.includes('e')?r.x+r.width:start.x,y:kind.includes('n')?r.y:kind.includes('s')?r.y+r.height:start.y};
-          gesture={id:event.pointerId,start,previous:r,kind,previousPoint,options:cropOptions()};if(kind==='draw')crop=fromPoints(start,start);
-          try{canvas.setPointerCapture(event.pointerId);}catch{}draw();
-        });
-        const cursors={n:'ns-resize',s:'ns-resize',w:'ew-resize',e:'ew-resize',nw:'nwse-resize',se:'nwse-resize',ne:'nesw-resize',sw:'nesw-resize',move:'move',draw:'crosshair'};
-        listen(canvas,'pointermove',event=>{if(!gesture){canvas.style.cursor=drawMode?'crosshair':cursors[hit(event)];return;}if(gesture.id!==event.pointerId)return;event.preventDefault();updateGesture(event);});
-        function end(event,cancelled){
-          if(!gesture||gesture.id!==event.pointerId)return;event.preventDefault();const current=gesture;
-          if(cancelled)crop=current.previous;else updateGesture(event);gesture=null;
-          if(crop.width*width<1-1e-8||crop.height*height<1-1e-8)crop=current.previous;
-          if(current.kind==='draw'&&!cancelled)setMode(false);
-          try{if(canvas.hasPointerCapture(event.pointerId))canvas.releasePointerCapture(event.pointerId);}catch{}draw();
-        }
-        listen(canvas,'pointerup',event=>end(event,false));listen(canvas,'pointercancel',event=>end(event,true));listen(canvas,'lostpointercapture',event=>{if(gesture&&gesture.id===event.pointerId)end(event,true);});
-        for(const [side,input]of Object.entries(marginInputs))listen(input,'change',()=>{
-          if(input.value.trim()===''||!Number.isFinite(Number(input.value))){draw();return;}const amount=Math.max(0,Number(input.value));
-          const edge={top:'n',bottom:'s',left:'w',right:'e'}[side],p={x:side==='left'?amount/width:1-amount/width,y:side==='top'?amount/height:1-amount/height};crop=resizeRect(crop,edge,p,cropOptions());draw();
-        });
-        listen(adjust,'click',()=>setMode(false));listen(reframe,'click',()=>setMode(true));listen(guides,'change',draw);
-        listen(reset,'click',()=>{gesture=null;crop={x:0,y:0,width:1,height:1};setMode(false);draw();});
-        listen(cancel,'click',()=>finish(null));listen(apply,'click',()=>{if(!apply.disabled)finish({...crop});});
-        listen(dialog,'cancel',event=>{event.preventDefault();finish(null);});
-        listen(dialog,'click',event=>{if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)finish(null);});
-        listen(dialog,'close',()=>finish(null));
-        if(typeof dialog.showModal==='function')dialog.showModal();else{dialog.setAttribute('open','');dialog.style.position='fixed';dialog.style.inset='5vh auto auto 50%';dialog.style.transform='translateX(-50%)';dialog.style.zIndex='100000';listen(doc,'keydown',event=>{if(event.key==='Escape')finish(null);});}
-        draw();cancel.focus();
-      }catch(error){handlers.forEach(remove=>remove());if(dialog)dialog.remove();active=false;reject(error);}
+
+  function loadImg(src) {
+    return new Promise(function (res, rej) {
+      var i = new Image();
+      i.onload = function () { res(i); };
+      i.onerror = function () { rej(new Error('image load failed')); };
+      i.src = src;
     });
   }
-  root.PMAXBrandCrop={open,normalizeRect,fromPoints,pointFromClient,resizeRect,moveRect,hitTest};
-  if(typeof module!=='undefined'&&module.exports)module.exports=root.PMAXBrandCrop;
+
+  /* ── 找出「非留白」內容的邊界框，回傳原圖座標 ── */
+  function findBox(img, opts) {
+    var nw = img.naturalWidth || img.width;
+    var nh = img.naturalHeight || img.height;
+    if (!nw || !nh) return null;
+
+    /* 找邊界用縮圖就夠了，1000px 以內掃描很快；輸出時才用原圖裁，畫質不受影響 */
+    var sc = Math.min(1, opt(opts, 'scanMax') / Math.max(nw, nh));
+    var w = Math.max(1, Math.round(nw * sc));
+    var h = Math.max(1, Math.round(nh * sc));
+
+    var c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    var ctx = c.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return null;
+    ctx.drawImage(img, 0, 0, w, h);
+
+    var d;
+    try { d = ctx.getImageData(0, 0, w, h).data; }
+    catch (e) { return null; }   /* 跨網域圖會被 canvas 汙染擋住，直接放棄 */
+
+    var alphaTh = opt(opts, 'alphaThreshold');
+    var total = w * h;
+
+    /* 這張圖有沒有「一片」真正的透明區域？
+       注意不能只看「有沒有任何一個 alpha < 255 的像素」——很多白底 PNG 在縮放、
+       去背過的邊緣會殘留幾個半透明像素，那樣會誤判成透明底，接著用 alpha 去掃，
+       結果整張白底都被當成內容、什麼都切不掉。所以要求真正全透明的像素
+       至少占全圖 0.5%，才認定這是張透明底圖。 */
+    var clearCount = 0;
+    for (var p = 3; p < d.length; p += 4) {
+      if (d[p] <= alphaTh) clearCount++;
+    }
+    var hasAlpha = clearCount > total * 0.005;
+
+    var bg = null;
+    var whiteBackground = false;
+    if (!hasAlpha) {
+      var pts = [[0, 0], [w - 1, 0], [0, h - 1], [w - 1, h - 1]];
+      var cs = [];
+      pts.forEach(function (pt) {
+        var i = (pt[1] * w + pt[0]) * 4;
+        /* 透明的角落沒有可信的顏色（RGB 可能是垃圾值），取樣時跳過 */
+        if (d[i + 3] <= alphaTh) return;
+        cs.push([d[i], d[i + 1], d[i + 2]]);
+      });
+      if (cs.length < 3) return null;   /* 可用的角落太少，無法判斷底色 */
+      var avg = [0, 1, 2].map(function (k) {
+        return cs.reduce(function (s, pp) { return s + pp[k]; }, 0) / cs.length;
+      });
+      /* 四角顏色彼此差太多 → 底不是單色（照片、漸層、滿版設計），不要亂裁 */
+      var spread = 0;
+      cs.forEach(function (pp) {
+        [0, 1, 2].forEach(function (k) {
+          spread = Math.max(spread, Math.abs(pp[k] - avg[k]));
+        });
+      });
+      if (spread > opt(opts, 'cornerSpreadMax')) return null;
+      bg = avg;
+      var whiteTh = opt(opts, 'whiteThreshold');
+      whiteBackground = cs.every(function (pp) {
+        return pp[0] >= whiteTh && pp[1] >= whiteTh && pp[2] >= whiteTh;
+      });
+    }
+
+    var tol3 = opt(opts, 'tolerance') * 3;   /* 三通道絕對差相加，門檻等比放大 */
+
+    var x0 = w, y0 = h, x1 = -1, y1 = -1;
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        var i = (y * w + x) * 4;
+        var blank;
+        if (hasAlpha) {
+          blank = d[i + 3] <= alphaTh;
+        } else {
+          /* 單色底模式下，零星的全透明像素同樣視為留白 */
+          blank = d[i + 3] <= alphaTh ||
+            (Math.abs(d[i] - bg[0]) + Math.abs(d[i + 1] - bg[1]) + Math.abs(d[i + 2] - bg[2])) <= tol3;
+        }
+        if (blank) continue;
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
+      }
+    }
+    if (x1 < 0) return null;   /* 整張都是留白 */
+
+    /* 縮圖座標換回原圖座標 */
+    var inv = 1 / sc;
+    var bx = Math.floor(x0 * inv);
+    var by = Math.floor(y0 * inv);
+    var bw = Math.min(nw - bx, Math.ceil((x1 - x0 + 1) * inv));
+    var bh = Math.min(nh - by, Math.ceil((y1 - y0 + 1) * inv));
+
+    /* 貼齊邊界看起來太緊，留一點呼吸空間 */
+    var pad = Math.round(Math.max(bw, bh) * opt(opts, 'padRatio'));
+    bx = Math.max(0, bx - pad);
+    by = Math.max(0, by - pad);
+    bw = Math.min(nw - bx, bw + pad * 2);
+    bh = Math.min(nh - by, bh + pad * 2);
+
+    return {
+      x: bx, y: by, width: bw, height: bh,
+      hasAlpha: hasAlpha, background: bg, whiteBackground: whiteBackground,
+      natural: { width: nw, height: nh }
+    };
+  }
+
+  function toHex(rgb) {
+    return '#' + rgb.map(function (v) {
+      var n = Math.round(Math.max(0, Math.min(255, v)));
+      return ('0' + n.toString(16)).slice(-2);
+    }).join('');
+  }
+
+  /* 2026-11-30（反饋V5）：方／橫判斷。正方 5:5 以外放寬到 6:4、4:6 也算方（0.667～1.5）；
+     比 6:4 更寬的是橫；比 4:6 更窄的直式 LOGO 版位裡沒有直式版，比照方型處理。 */
+  var SQUARE_MIN = 4 / 6, SQUARE_MAX = 6 / 4;
+  function classify(ratio) {
+    ratio = Number(ratio);
+    if (!(ratio > 0)) return 'square';
+    return ratio > SQUARE_MAX + 1e-6 ? 'horizontal' : 'square';
+  }
+
+  /* 2026-12-03：「幾比幾」顯示（寬＋高＝10）。不四捨五入，兩邊都無條件捨去小數：
+     寬÷高 1.73（6.34:3.66）以前四捨五入成 6:4，看起來像方 LOGO 卻判成橫；現在顯示 6:3。
+     只有剛好 6:4（寬÷高 1.5）才會寫 6:4，比 6:4 寬一點點的橫 LOGO 都會是 6:3 以上，
+     所以 6:4 一定是方、6:3 一定是橫。精確值另外給兩位小數。
+     logo.html 與 shopee2 上傳 LOGO 清單共用這一份。 */
+  function split(ratio) {
+    ratio = Number(ratio);
+    if (!(ratio > 0)) return null;
+    var shape = classify(ratio), w = 10 * ratio / (1 + ratio);
+    var lw = Math.floor(w + 1e-9), lh = Math.floor(10 - w + 1e-9);
+    var ed = (shape === 'horizontal' && w.toFixed(2) === '6.00') ? 3 : 2;
+    var rt = ratio.toFixed(2);
+    if (shape === 'horizontal' && rt === '1.50') rt = ratio.toFixed(3);
+    return {
+      shape: shape,
+      label: lw + ' : ' + lh,
+      exact: w.toFixed(ed) + ' : ' + (10 - w).toFixed(ed),
+      ratioText: rt
+    };
+  }
+
+  /* ── 主流程：吃 src，回傳裁好的 src ──
+     2026-11-30（反饋V5）：PNG、JPG 一進來都先找出 LOGO 實際範圍，
+     把四周多餘的透明、白底「或有色底」裁掉（2026-08 時只裁白／透明，有色底也一併裁），
+     這樣才知道 LOGO 真正的尺寸比例（誰是橫、誰是方）。
+     另外回報底色類型，給「加圓邊和底色」用：
+       bgType   transparent（透明底）／white（白底）／solid（有色單色底）／none（照片、漸層，無法判斷）
+       bgColor  white／solid 時的底色 #rrggbb
+       ratio    LOGO 內容的寬高比（沒裁也是內容範圍的比例）
+       shape    square／horizontal */
+  function trim(src, opts) {
+    return loadImg(src).then(function (img) {
+      var nw = img.naturalWidth, nh = img.naturalHeight;
+      var out = { src: src, trimmed: false, reason: '', box: null, ratio: nw / nh,
+        bgType: 'none', bgColor: '', shape: classify(nw / nh) };
+
+      var box = findBox(img, opts);
+      if (!box) { out.reason = 'no-box'; return out; }
+      out.bgType = box.hasAlpha ? 'transparent' : (box.whiteBackground ? 'white' : 'solid');
+      out.bgColor = box.hasAlpha ? '' : (box.whiteBackground ? '#ffffff' : toHex(box.background || [255, 255, 255]));
+      out.ratio = box.width / box.height;
+      out.shape = classify(out.ratio);
+
+      var area = box.width * box.height;
+      var full = nw * nh;
+      if (area < full * opt(opts, 'minAreaRatio')) {
+        out.reason = 'too-small'; out.ratio = nw / nh; out.shape = classify(out.ratio); return out;
+      }
+      if (1 - area / full < opt(opts, 'minGain')) { out.reason = 'no-gain'; return out; }
+
+      var o = document.createElement('canvas');
+      o.width = box.width; o.height = box.height;
+      var octx = o.getContext('2d');
+      octx.drawImage(img, box.x, box.y, box.width, box.height, 0, 0, box.width, box.height);
+
+      out.src = o.toDataURL('image/png');
+      out.trimmed = true;
+      out.box = box;
+      return out;
+    })['catch'](function () {
+      /* 去邊只是加分功能，失敗就當沒這回事，絕不擋住上傳 */
+      return { src: src, trimmed: false, reason: 'error', box: null, ratio: 1, bgType: 'none', bgColor: '', shape: 'square' };
+    });
+  }
+
+  /* ── 「加圓邊和底色」：把 LOGO 放進有底色的圓形（方型）或膠囊（橫式）──
+     opts.shape  square／horizontal；opts.color 底色（透明底請傳白色）。
+     圖片原本就有的單色底會跟填色融成一片；回傳 PNG dataURL（圓角外是透明）。 */
+  function plate(src, opts) {
+    opts = opts || {};
+    return loadImg(src).then(function (img) {
+      var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+      if (!w || !h) return src;
+      var color = opts.color || '#ffffff';
+      var cw, ch, dx, dy;
+      if ((opts.shape || classify(w / h)) === 'horizontal') {
+        /* 膠囊：高度＝LOGO 高＋上下各 22%；左右兩端半圓再多留一點 */
+        var padY = Math.round(h * 0.22);
+        ch = h + padY * 2;
+        var padX = Math.round(ch * 0.42);
+        cw = w + padX * 2;
+        dx = padX; dy = padY;
+      } else {
+        /* 圓形：LOGO 對角線剛好落在圓內，再留 6% 呼吸空間 */
+        var d = Math.ceil(Math.sqrt(w * w + h * h) * 1.06);
+        cw = ch = d;
+        dx = Math.round((d - w) / 2); dy = Math.round((d - h) / 2);
+      }
+      var c = document.createElement('canvas');
+      c.width = cw; c.height = ch;
+      var ctx = c.getContext('2d');
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      var r = Math.min(cw, ch) / 2;
+      ctx.moveTo(r, 0);
+      ctx.lineTo(cw - r, 0);
+      ctx.arc(cw - r, ch / 2, r, -Math.PI / 2, Math.PI / 2);
+      ctx.lineTo(r, ch);
+      ctx.arc(r, ch / 2, r, Math.PI / 2, Math.PI * 1.5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.save();
+      ctx.clip();
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, dx, dy, w, h);
+      ctx.restore();
+      return c.toDataURL('image/png');
+    })['catch'](function () { return src; });
+  }
+
+  global.BNLogoTrim = {
+    trim: trim,
+    findBox: findBox,
+    classify: classify,
+    split: split,
+    plate: plate,
+    DEFAULTS: DEFAULTS
+  };
+
+}(window));
+
+</script>
+  <script>
+/* ============================================================
+ * BN Logo Plate Editor Plugin — LOGO 外框編輯（方/橫、加圓邊和底色、滾輪縮放拖曳）
+ * ------------------------------------------------------------
+ * 取代原本「裁切」（CropperJS）＋「加圓邊和底色」兩個獨立入口：改成單一
+ * 浮動視窗，使用者在視窗內的預覽框直接用滾輪縮放、拖曳調整 LOGO 顯示的
+ * 部份與位置，並可切換方形／橫式、加圓邊和底色 開／關，一次確認套用。
+ *
+ * 使用：
+ *   window.BNLogoPlateEditor.open(lg, { onConfirm: function(result){...}, onCancel: function(){...} })
+ *     lg：window._bnLogos 裡的 logo 物件，或是還沒放進陣列、剛上傳的暫存
+ *         logo 物件（讀取 lg.src／lg.shape／lg.plate／lg.plateColor／
+ *         lg.bgType／lg.bgColor，不會修改傳入的物件本身）
+ *     result = { shape: 'square'|'horizontal', plate: boolean,
+ *                editorPosition: {zoom, offsetX, offsetY} }
+ *     縮放與位移以完整放入視窗的 LOGO 尺寸為基準。
+ *     onCancel 是選填：使用者按取消／×／Esc／點背景關閉時呼叫，沒有 result。
+ * ============================================================ */
+(function(){
+  'use strict';
+  if(window.BNLogoPlateEditor) return;
+
+  var FRAME = { square: {w:320,h:320}, horizontal: {w:320,h:160} };
+  var MIN_IMG = 24;
+
+  var css = [
+    '#bn-lpe-modal{display:none;position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:12px;border:0;box-sizing:border-box;background:rgba(0,0,0,.6);z-index:100080;align-items:center;justify-content:center;backdrop-filter:blur(3px)}',
+    '#bn-lpe-modal.show{display:flex}',
+    '.bn-lpe-box{background:#13161f;border:1px solid #252b3d;border-radius:14px;width:min(420px,100%);max-height:calc(100dvh - 24px);overflow:auto;display:flex;flex-direction:column;box-shadow:0 24px 70px rgba(0,0,0,.6);color:#e6e8ef;font-size:12px}',
+    '.bn-lpe-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #252b3d}',
+    '.bn-lpe-head h3{margin:0;font-size:14px;font-weight:700}',
+    '.bn-lpe-close{background:transparent;border:0;color:#8b949e;font-size:20px;cursor:pointer;line-height:1}',
+    '.bn-lpe-body{padding:16px;display:flex;flex-direction:column;align-items:center;gap:12px}',
+    '.bn-lpe-frame-wrap{display:flex;align-items:center;justify-content:center;width:100%;min-height:min(330px,50dvh)}',
+    '.bn-lpe-frame{position:relative;overflow:hidden;cursor:grab;touch-action:none;background-color:#1c2030;background-image:linear-gradient(45deg,#262b3a 25%,transparent 25%,transparent 75%,#262b3a 75%),linear-gradient(45deg,#262b3a 25%,transparent 25%,transparent 75%,#262b3a 75%);background-size:16px 16px;background-position:0 0,8px 8px;flex-shrink:0}',
+    '.bn-lpe-img{position:absolute;pointer-events:none;display:block;user-select:none}',
+    '.bn-lpe-tip{color:#8b949e;font-size:11px}',
+    '.bn-lpe-controls{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px}',
+    '.bn-lpe-group{display:flex;gap:6px}',
+    '.bn-lpe-btn{padding:7px 14px;border-radius:7px;border:1px solid #30363d;background:#1c2333;color:#e6e8ef;cursor:pointer;font-size:12px}',
+    '.bn-lpe-btn.active{border-color:#1f6feb;background:#1f6feb;color:#fff}',
+    '.bn-lpe-foot{display:flex;justify-content:flex-end;gap:8px;padding:10px 16px;border-top:1px solid #252b3d}',
+    '.bn-lpe-btn.primary{padding:7px 16px;border-radius:7px;border:1px solid #1f6feb;background:#1f6feb;color:#fff;font-weight:600}',
+    '.bn-lpe-btn.secondary{background:transparent}',
+    '.bn-lpe-btn:disabled{opacity:.55;cursor:not-allowed}'
+  ].join('\n');
+
+  function injectCSS(){
+    if(document.getElementById('bn-lpe-css')) return;
+    var s = document.createElement('style');
+    s.id = 'bn-lpe-css';
+    s.textContent = css;
+    document.head.appendChild(s);
+  }
+
+  function injectHTML(){
+    if(document.getElementById('bn-lpe-modal')) return;
+    var tmp = document.createElement('div');
+    tmp.innerHTML =
+      '<dialog id="bn-lpe-modal" aria-labelledby="bn-lpe-title" aria-describedby="bn-lpe-tip">' +
+        '<div class="bn-lpe-box">' +
+          '<div class="bn-lpe-head"><h3 id="bn-lpe-title">編輯 LOGO</h3><button type="button" class="bn-lpe-close" aria-label="關閉 LOGO 編輯器" data-action="close">×</button></div>' +
+          '<div class="bn-lpe-body">' +
+            '<div class="bn-lpe-frame-wrap"><div class="bn-lpe-frame" data-role="frame" tabindex="0" aria-label="LOGO 預覽；滾輪縮放、方向鍵移動"><img data-role="img" class="bn-lpe-img" draggable="false" alt=""/></div></div>' +
+            '<div class="bn-lpe-tip" id="bn-lpe-tip">滾輪縮放，拖曳調整位置</div>' +
+            '<div class="bn-lpe-controls">' +
+              '<div class="bn-lpe-group">' +
+                '<button type="button" class="bn-lpe-btn" data-action="shape-square">方形</button>' +
+                '<button type="button" class="bn-lpe-btn" data-action="shape-horizontal">橫式</button>' +
+              '</div>' +
+              '<button type="button" class="bn-lpe-btn" data-action="plate-toggle">加圓邊和底色</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="bn-lpe-foot">' +
+            '<button type="button" class="bn-lpe-btn secondary" data-action="cancel">取消</button>' +
+            '<button type="button" class="bn-lpe-btn primary" data-action="confirm">確認</button>' +
+          '</div>' +
+        '</div>' +
+      '</dialog>';
+    while(tmp.firstChild) document.body.appendChild(tmp.firstChild);
+  }
+
+  var modal = null, state = null, endDrag = null, previousFocus = null;
+
+  function frameSize(shape){ return FRAME[shape] || FRAME.square; }
+
+  function fittedLogoSize(f, ratio){
+    var w = Math.min(f.w, f.h * ratio);
+    return {w: w, h: w / ratio};
+  }
+
+  /* 用原圖「自己」的寬高比（naturalWidth/naturalHeight）排版，不能用 lg.ratio——
+     lg.ratio 是 BNLogoTrim 量出來的「去背景留白後的內容」比例，跟原圖整張的
+     寬高比常常不一樣（例如整張是正方形、但文字內容偏橫），拿來硬套在原圖的
+     <img> 寬高上會把原圖壓扁/拉長。 */
+  function layoutDefault(position){
+    var f = frameSize(state.shape);
+    var ratio = state.naturalRatio > 0 ? state.naturalRatio : 1;
+    var fit = fittedLogoSize(f, ratio);
+    var zoom = position && position.zoom > 0 && isFinite(position.zoom) ? position.zoom : 1;
+    var dx = position && isFinite(position.offsetX) ? Number(position.offsetX) : 0;
+    var dy = position && isFinite(position.offsetY) ? Number(position.offsetY) : 0;
+    var w = fit.w * zoom, h = fit.h * zoom;
+    state.imgW = w; state.imgH = h;
+    state.imgLeft = (f.w - w) / 2 + dx * fit.w;
+    state.imgTop = (f.h - h) / 2 + dy * fit.h;
+  }
+
+  function render(){
+    if(!modal || !state) return;
+    var f = frameSize(state.shape);
+    var frameEl = modal.querySelector('[data-role="frame"]');
+    var imgEl = modal.querySelector('[data-role="img"]');
+    var displayScale = Math.min(1, Math.max(120, modal.querySelector('.bn-lpe-body').clientWidth - 32) / f.w);
+    frameEl.style.width = f.w * displayScale + 'px';
+    frameEl.style.height = f.h * displayScale + 'px';
+    frameEl.style.borderRadius = state.plate ? (state.shape === 'horizontal' ? '9999px' : '50%') : '10px';
+    frameEl.style.backgroundColor = state.plate ? (state.plateColor || '#ffffff') : '';
+    frameEl.style.backgroundImage = state.plate ? 'none' : '';
+    imgEl.style.width = state.imgW * displayScale + 'px';
+    imgEl.style.height = state.imgH * displayScale + 'px';
+    imgEl.style.left = state.imgLeft * displayScale + 'px';
+    imgEl.style.top = state.imgTop * displayScale + 'px';
+    var sqBtn = modal.querySelector('[data-action="shape-square"]');
+    var hzBtn = modal.querySelector('[data-action="shape-horizontal"]');
+    if(sqBtn){ sqBtn.classList.toggle('active', state.shape !== 'horizontal'); sqBtn.setAttribute('aria-pressed', String(state.shape !== 'horizontal')); }
+    if(hzBtn){ hzBtn.classList.toggle('active', state.shape === 'horizontal'); hzBtn.setAttribute('aria-pressed', String(state.shape === 'horizontal')); }
+    var plateBtn = modal.querySelector('[data-action="plate-toggle"]');
+    if(plateBtn){
+      plateBtn.classList.toggle('active', !!state.plate);
+      plateBtn.setAttribute('aria-pressed', String(!!state.plate));
+      plateBtn.textContent = state.plate ? '取消圓邊和底色' : '加圓邊和底色';
+    }
+  }
+
+  function onWheel(e){
+    if(!state || !state.imageReady) return;
+    e.preventDefault();
+    var sc = e.deltaY < 0 ? 1.08 : 0.93;
+    var ratio = state.imgH > 0 ? state.imgW / state.imgH : 1;
+    var fit = fittedLogoSize(frameSize(state.shape), state.naturalRatio);
+    var newW = Math.max(Math.min(MIN_IMG, fit.w), Math.min(fit.w * 20, state.imgW * sc));
+    var newH = ratio > 0 ? newW / ratio : newW;
+    var cx = state.imgLeft + state.imgW / 2, cy = state.imgTop + state.imgH / 2;
+    state.imgW = newW; state.imgH = newH;
+    state.imgLeft = cx - newW / 2; state.imgTop = cy - newH / 2;
+    render();
+  }
+
+  function onMouseDown(e){
+    if(!state || !state.imageReady || e.button !== 0) return;
+    e.preventDefault(); if(endDrag) endDrag();
+    var draft = state, frame = e.currentTarget, scale = frameSize(draft.shape).w / frame.getBoundingClientRect().width;
+    var x = e.clientX, y = e.clientY, left = draft.imgLeft, top = draft.imgTop;
+    frame.setPointerCapture(e.pointerId); frame.style.cursor = 'grabbing';
+    function move(ev){
+      if(state !== draft) return;
+      draft.imgLeft = left + (ev.clientX - x) * scale;
+      draft.imgTop = top + (ev.clientY - y) * scale; render();
+    }
+    function up(){
+      frame.removeEventListener('pointermove', move); frame.removeEventListener('pointerup', up); frame.removeEventListener('pointercancel', up);
+      if(frame.hasPointerCapture(e.pointerId)) frame.releasePointerCapture(e.pointerId);
+      frame.style.cursor = ''; endDrag = null;
+    }
+    endDrag = up; frame.addEventListener('pointermove', move); frame.addEventListener('pointerup', up); frame.addEventListener('pointercancel', up);
+  }
+  function close(){
+    if(endDrag) endDrag(); state = null;
+    if(modal){
+      modal.classList.remove('show'); if(modal.open) modal.close();
+      var img = modal.querySelector('[data-role="img"]'); img.onload = img.onerror = null; img.removeAttribute('src');
+    }
+    if(previousFocus && previousFocus.isConnected) previousFocus.focus({preventScroll:true}); previousFocus = null;
+  }
+
+  /* 使用者主動取消（×／取消／Esc／點背景）才算取消，跟「確認」區分開，
+     讓呼叫端（例如上傳 LOGO 後依序彈窗）知道這張沒有被套用，可以接著
+     處理下一張，不會卡住。 */
+  function cancel(){
+    var cb = state && state.callbacks;
+    close();
+    if(cb && typeof cb.onCancel === 'function') cb.onCancel();
+  }
+
+  function confirm(){
+    if(!state || !state.imageReady) return;
+    var f = frameSize(state.shape);
+    var fit = fittedLogoSize(f, state.naturalRatio);
+    var result = {
+      shape: state.shape,
+      plate: !!state.plate,
+      plateColor: state.plateColor,
+      editorPosition: {
+        zoom: state.imgW / fit.w,
+        offsetX: (state.imgLeft + state.imgW / 2 - f.w / 2) / fit.w,
+        offsetY: (state.imgTop + state.imgH / 2 - f.h / 2) / fit.h
+      }
+    };
+    var cb = state.callbacks;
+    close();
+    if(cb && typeof cb.onConfirm === 'function') cb.onConfirm(result);
+  }
+
+  function buildModal(){
+    if(modal) return modal;
+    injectCSS();
+    injectHTML();
+    modal = document.getElementById('bn-lpe-modal');
+    var frameEl = modal.querySelector('[data-role="frame"]');
+    frameEl.addEventListener('wheel', onWheel, {passive:false});
+    frameEl.addEventListener('pointerdown', onMouseDown);
+    frameEl.addEventListener('keydown', function(e){
+      if(!state || !state.imageReady) return;
+      var delta = {ArrowLeft:[-4,0],ArrowRight:[4,0],ArrowUp:[0,-4],ArrowDown:[0,4]}[e.key];
+      if(delta){ e.preventDefault(); state.imgLeft += delta[0]; state.imgTop += delta[1]; render(); }
+      if(e.key === '+' || e.key === '-' || e.key === '='){ e.preventDefault(); onWheel({deltaY:e.key === '-' ? 1 : -1,preventDefault:function(){}}); }
+    });
+    modal.addEventListener('click', function(e){
+      var act = e.target && e.target.getAttribute && e.target.getAttribute('data-action');
+      if(!act || !state) return;
+      if(act === 'close' || act === 'cancel' || e.target === modal) cancel();
+      else if(act === 'confirm') confirm();
+      else if(act === 'shape-square'){ state.shape = 'square'; layoutDefault(); render(); }
+      else if(act === 'shape-horizontal'){ state.shape = 'horizontal'; layoutDefault(); render(); }
+      else if(act === 'plate-toggle'){ state.plate = !state.plate; render(); }
+    });
+    modal.addEventListener('mousedown', function(e){ if(e.target === modal) cancel(); });
+    modal.addEventListener('cancel', function(e){ e.preventDefault(); cancel(); });
+    modal.addEventListener('close', function(){ if(state) cancel(); });
+    window.addEventListener('resize', function(){ if(state) render(); });
+    return modal;
+  }
+
+  /* 跟 bn-editor-plugin.js 的 logoPlateColor() 同一套規則，兩邊要一起改：
+     有實際吸到的純色/白底才用，否則用先前存過的 plateColor，都沒有才回退白色。
+     這裡要能算出「即時」顏色，不能只靠 lg.plateColor——第一次編輯剛上傳的
+     LOGO 時 lg.plateColor 根本還沒被算過（只有按過一次確認、且當時有開加圓邊
+     底色才會寫入），不即時算的話浮動視窗預覽永遠看到預設白色，看不到吸色結果。 */
+  function plateColorOf(lg){
+    if(lg && (lg.bgType === 'solid' || lg.bgType === 'white') && /^#[0-9a-f]{6}$/i.test(lg.bgColor || '')) return lg.bgColor;
+    return (lg && lg.plateColor) || '#ffffff';
+  }
+
+  function open(lg, callbacks){
+    buildModal(); if(state) cancel(); previousFocus = document.activeElement;
+    var confirmButton = modal.querySelector('[data-action="confirm"]');
+    confirmButton.disabled = true;
+    state = {
+      shape: (lg && lg.shape === 'horizontal') ? 'horizontal' : 'square',
+      plate: !!(lg && lg.plate),
+      plateColor: plateColorOf(lg),
+      naturalRatio: 1,
+      imageReady: false,
+      callbacks: callbacks || {}
+    };
+    var imgEl = modal.querySelector('[data-role="img"]'), draft = state;
+    imgEl.onerror = function(){ if(state !== draft) return; var cb = state.callbacks; close(); if(cb.onError) cb.onError(new Error('LOGO 圖片無法讀取，請重新選檔。')); else if(cb.onCancel) cb.onCancel(); };
+    imgEl.onload = function(){
+      if(state !== draft || state.imageReady) return;
+      state.naturalRatio = (imgEl.naturalWidth && imgEl.naturalHeight) ? imgEl.naturalWidth / imgEl.naturalHeight : 1;
+      layoutDefault(lg && lg.shape === state.shape ? lg.editorPosition : null);
+      state.imageReady = true;
+      confirmButton.disabled = false;
+      render();
+    };
+    layoutDefault(lg && lg.editorPosition);
+    imgEl.src = (lg && lg.src) || '';
+    if(imgEl.complete && imgEl.naturalWidth) imgEl.onload();
+    modal.showModal(); modal.classList.add('show'); render();
+    modal.querySelector('[data-role="frame"]').focus();
+  }
+
+  window.BNLogoPlateEditor = { open: open };
+})();
+
+</script>
+  <script>
+(function(root){
+  'use strict';
+  // Same fitted size and normalized offsets as shopee2's LOGO floating editor.
+  const cache=new root.PMAXImageCache(8);
+  function rect(width,height,ratio,position={}){
+    const fw=Math.min(width,height*ratio),fh=fw/ratio,zoom=Number(position.zoom)>0?Number(position.zoom):1;
+    const w=fw*zoom,h=fh*zoom;
+    return {x:(width-w)/2+(Number(position.offsetX)||0)*fw,y:(height-h)/2+(Number(position.offsetY)||0)*fh,w,h};
+  }
+  async function render(source,settings){
+    const key=source.src+'|'+JSON.stringify(settings);
+    if(!cache.has(key))cache.set(key,(async()=>{
+      const image=source.image||await root.BNImageKit.loadImage(source.src),ratio=image.naturalWidth/image.naturalHeight;
+      const canvas=root.document.createElement('canvas');canvas.width=Math.min(2048,Math.max(640,image.naturalWidth));canvas.height=settings.shape==='horizontal'?Math.round(canvas.width/2):canvas.width;
+      const ctx=canvas.getContext('2d'),r=rect(canvas.width,canvas.height,ratio,settings.editorPosition);
+      ctx.beginPath();ctx.roundRect(0,0,canvas.width,canvas.height,settings.plate?canvas.height/2:canvas.width/32);ctx.clip();
+      if(settings.plate){ctx.fillStyle=settings.plateColor||'#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);}
+      ctx.imageSmoothingQuality='high';ctx.drawImage(image,r.x,r.y,r.w,r.h);
+      const src=canvas.toDataURL('image/png');return {src,width:canvas.width,height:canvas.height,image:await root.BNImageKit.loadImage(src)};
+    })());
+    try{return await cache.get(key);}catch(error){cache.delete(key);throw error;}
+  }
+  root.PMAXLogoFrame={rect,render,clear:()=>cache.clear()};
 })(globalThis);
 </script>
   <script>(function(root){
@@ -5057,23 +5631,36 @@ globalThis.PMAXImageCache = class extends Map {
       const {width,height}=imageSize(image),canvas=surface(width,height),ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);
       let data;try{data=ctx.getImageData(0,0,width,height);}catch(cause){const error=new Error('瀏覽器無法讀取本機情境圖像素，請透過 Live Server 開啟，或上傳原始情境圖.PNG。');error.code='SCENE_ORIGIN';error.cause=cause;throw error;}
       const aperture=greenAperture(data.data,width,height),mask=surface(width,height),mc=mask.getContext('2d'),md=mc.createImageData(width,height);md.data.set(aperture.pixels);mc.putImageData(md,0,0);
+      ctx.globalCompositeOperation='destination-out';ctx.drawImage(mask,0,0);ctx.globalCompositeOperation='source-over';
       return {image,canvas,mask,box:aperture.box,width,height};
     })();
     templates.set(source,job);try{return await job;}catch(error){templates.delete(source);throw error;}
   }
-  async function composeScene(product,templateSrc,view={}){
+  async function prepareScene(product,templateSrc){
     const prepared=await template(templateSrc),photoSrc=product.baseSrc||product.meta?.baseSrc||product.originalSrc||product.src;
-    const photo=await root.BNImageKit.loadImage(photoSrc),size=imageSize(photo),box=prepared.box;
+    const photo=await root.BNImageKit.loadImage(photoSrc),size=imageSize(photo);
     if(!size.width||!size.height)throw new Error('情境圖來源圖片尺寸無法讀取。');
-    const canvas=surface(prepared.width,prepared.height),ctx=canvas.getContext('2d');
-    // Center-cover the actual aperture, then apply its exact shape. No mask is
-    // inferred from the photograph, and the frame retains its original pixels.
-    // view: zoom 1 = fill the aperture; x/y move the photo by a share of it.
-    const zoom=Math.max(.2,Math.min(5,Number(view.zoom)||1)),ox=Math.max(-1,Math.min(1,Number(view.x)||0)),oy=Math.max(-1,Math.min(1,Number(view.y)||0));
+    return {prepared,photo,size};
+  }
+  function sceneRect(box,size,view={}){
+    const zoom=Math.max(.5,Math.min(3,Number(view.zoom)||1)),ox=Math.max(-1,Math.min(1,Number(view.x)||0)),oy=Math.max(-1,Math.min(1,Number(view.y)||0));
     const scale=Math.max(box.width/size.width,box.height/size.height)*zoom,w=size.width*scale,h=size.height*scale;
-    ctx.drawImage(photo,box.x+(box.width-w)/2+ox*box.width,box.y+(box.height-h)/2+oy*box.height,w,h);ctx.globalCompositeOperation='destination-in';ctx.drawImage(prepared.mask,0,0);
-    const frame=surface(prepared.width,prepared.height),fc=frame.getContext('2d');fc.drawImage(prepared.image,0,0);fc.globalCompositeOperation='destination-out';fc.drawImage(prepared.mask,0,0);fc.globalCompositeOperation='destination-over';fc.drawImage(canvas,0,0);
-    return {src:frame.toDataURL('image/png'),width:prepared.width,height:prepared.height,aperture:{...box}};
+    return {x:box.x+(box.width-w)/2+ox*box.width,y:box.y+(box.height-h)/2+oy*box.height,w,h};
+  }
+  // Preview and export use the same mask and geometry. Dragging only paints a
+  // small canvas; it never encodes images or rebuilds the linked canvases.
+  function paintScene(canvas,scene,view={}){
+    const {prepared,photo,size}=scene,ctx=canvas.getContext('2d'),r=sceneRect(prepared.box,size,view);
+    ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.scale(canvas.width/prepared.width,canvas.height/prepared.height);ctx.imageSmoothingQuality='high';
+    ctx.drawImage(photo,r.x,r.y,r.w,r.h);ctx.globalCompositeOperation='destination-in';ctx.drawImage(prepared.mask,0,0);
+    ctx.globalCompositeOperation='source-over';ctx.drawImage(prepared.canvas,0,0);ctx.restore();
+    return canvas;
+  }
+  async function composeScene(product,templateSrc,view={}){
+    const scene=await prepareScene(product,templateSrc),{prepared}=scene,canvas=surface(prepared.width,prepared.height);
+    paintScene(canvas,scene,view);
+    return {src:canvas.toDataURL('image/png'),width:prepared.width,height:prepared.height,aperture:{...prepared.box}};
   }
   async function getPresentation(product,{mode='product',templateSrc,angle=0,zoom=1,x=0,y=0}={}){
     if(!product||typeof product!=='object')throw new Error('圖片資料不完整，無法切換呈現方式。');
@@ -5095,10 +5682,87 @@ globalThis.PMAXImageCache = class extends Map {
     })();
     cache.set(key,job);try{return await job;}catch(error){cache.delete(key);throw error;}
   }
-  root.PMAXImagePresentation={getPresentation,composeScene,greenAperture,clearTemplates:()=>templates.clear()};
+  root.PMAXImagePresentation={getPresentation,composeScene,prepareScene,paintScene,sceneRect,greenAperture,clearTemplates:()=>templates.clear()};
   if(typeof module!=='undefined'&&module.exports)module.exports=root.PMAXImagePresentation;
 })(globalThis);
 </script>
+  <script>(function(root){
+  'use strict';
+  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+  let active=false;
+  async function open({product,templateSrc,view={}}){
+    if(active)throw new Error('請先完成目前的情境圖調整。');active=true;
+    let scene;try{scene=await root.PMAXImagePresentation.prepareScene(product,templateSrc);}catch(error){active=false;throw error;}
+    return new Promise((resolve,reject)=>{
+      const doc=root.document,previous=doc.activeElement,abort=new AbortController();
+      let dialog,canvas,raf=null,gesture=null,done=false;
+      const draft={zoom:clamp(Number(view.zoom)||1,.5,3),x:clamp(Number(view.x)||0,-1,1),y:clamp(Number(view.y)||0,-1,1)};
+      function finish(result){
+        if(done)return;done=true;active=false;abort.abort();if(raf!==null)cancelAnimationFrame(raf);
+        if(dialog?.open)dialog.close();dialog?.remove();if(canvas){canvas.width=1;canvas.height=1;}
+        if(previous?.isConnected)previous.focus({preventScroll:true});resolve(result);
+      }
+      try{
+        if(!doc.getElementById('pmax-scene-editor-css')){
+          const style=doc.createElement('style');style.id='pmax-scene-editor-css';style.textContent=`
+            .pmax-scene-editor{width:min(720px,calc(100vw - 28px));max-width:none;max-height:calc(100dvh - 28px);padding:0;border:1px solid #dce2e7;border-radius:16px;background:#fff;color:#253447;box-shadow:0 24px 90px #0005;overflow:auto}
+            .pmax-scene-editor::backdrop{background:#14212db3;backdrop-filter:blur(4px)}
+            .pmax-scene-editor header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #e8edf0;gap:12px}
+            .pmax-scene-editor h2{font-size:18px;margin:0}.pmax-scene-editor .scene-close{border:0;background:transparent;color:#596976;font-size:24px;padding:0 6px}
+            .scene-editor-body{padding:16px 20px;display:grid;gap:12px}.scene-editor-hint{margin:0;font-size:13px;color:#586976;text-align:center;line-height:1.6}
+            .scene-editor-stage{display:flex;justify-content:center;align-items:center;padding:14px;background:#eef2f5;border:1px solid #dce3e9;border-radius:12px;overflow:hidden}
+            .scene-editor-preview{display:block;max-width:100%;height:auto;cursor:grab;touch-action:none;background-color:#fff;background-image:linear-gradient(45deg,#e1e6eb 25%,transparent 25%,transparent 75%,#e1e6eb 75%),linear-gradient(45deg,#e1e6eb 25%,transparent 25%,transparent 75%,#e1e6eb 75%);background-size:16px 16px;background-position:0 0,8px 8px;border-radius:4px}
+            .scene-editor-preview:focus-visible{outline:3px solid #ee4d2d;outline-offset:4px}.scene-editor-preview.dragging{cursor:grabbing}
+            .scene-editor-tools{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}.scene-editor-tools button{min-height:36px;min-width:38px;border:1px solid #d6dee4;border-radius:8px;background:#fff;color:#354755;padding:7px 12px}
+            .scene-editor-tools output{min-width:64px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}.scene-editor-tools .scene-fit{margin-left:8px}
+            .pmax-scene-editor footer{display:flex;justify-content:flex-end;gap:8px;border-top:1px solid #e8edf0;padding:14px 20px}.pmax-scene-editor footer button{min-height:38px;padding:8px 20px}
+            @media(prefers-reduced-motion:no-preference){.pmax-scene-editor[open]{animation:scene-editor-in .16s ease-out}@keyframes scene-editor-in{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}}
+            @media(max-width:480px){.scene-editor-body{padding:12px}.scene-editor-stage{padding:8px}.pmax-scene-editor header,.pmax-scene-editor footer{padding:12px}}
+          `;doc.head.append(style);
+        }
+        dialog=doc.createElement('dialog');dialog.id='pmax-scene-editor';dialog.className='pmax-scene-editor';dialog.setAttribute('aria-labelledby','scene-editor-title');dialog.setAttribute('aria-describedby','scene-editor-help');
+        dialog.innerHTML='<header><h2 id="scene-editor-title">調整情境圖</h2><button type="button" class="scene-close" data-action="cancel" aria-label="關閉情境圖編輯器">×</button></header><div class="scene-editor-body"><p class="scene-editor-hint" id="scene-editor-help">滾輪放大縮小 · 按住左鍵拖曳<br>相框內就是保留的範圍，確認後才套用到畫布。</p><div class="scene-editor-stage"><canvas class="scene-editor-preview" tabindex="0" aria-label="情境圖裁切預覽；滾輪縮放，方向鍵移動"></canvas></div><div class="scene-editor-tools" role="group" aria-label="情境圖縮放"><button type="button" data-action="smaller" aria-label="縮小情境圖">−</button><output aria-label="情境圖縮放比例">100%</output><button type="button" data-action="larger" aria-label="放大情境圖">＋</button><button type="button" class="scene-fit" data-action="fit">填滿相框</button></div></div><footer><button type="button" class="secondary" data-action="cancel">取消</button><button type="button" class="primary" data-action="confirm">確認套用</button></footer>';
+        canvas=dialog.querySelector('canvas');doc.body.append(dialog);const output=dialog.querySelector('output');
+        const listen=(node,type,fn,options={})=>node.addEventListener(type,fn,{...options,signal:abort.signal});
+        function draw(){
+          raf=null;if(done)return;root.PMAXImagePresentation.paintScene(canvas,scene,draft);
+          output.textContent=Math.round(draft.zoom*100)+'%';dialog.querySelector('[data-action="smaller"]').disabled=draft.zoom<=.5;dialog.querySelector('[data-action="larger"]').disabled=draft.zoom>=3;
+        }
+        function schedule(){if(raf===null)raf=requestAnimationFrame(draw);}
+        function resize(){
+          const ratio=scene.prepared.width/scene.prepared.height,width=Math.max(80,Math.min(620,dialog.clientWidth-72,(innerHeight-280)*ratio)),dpr=Math.min(2,devicePixelRatio||1);
+          canvas.width=Math.round(width*dpr);canvas.height=Math.round(width/ratio*dpr);canvas.style.width=width+'px';schedule();
+        }
+        function zoom(factor){draft.zoom=clamp(draft.zoom*factor,.5,3);schedule();}
+        listen(canvas,'wheel',event=>{event.preventDefault();const delta=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?200:1);zoom(Math.exp(-clamp(delta,-120,120)*.0015));},{passive:false});
+        listen(canvas,'pointerdown',event=>{
+          if(event.button!==0||gesture)return;event.preventDefault();canvas.focus();const rect=canvas.getBoundingClientRect();
+          gesture={pointerId:event.pointerId,x:event.clientX,y:event.clientY,start:{...draft},sx:scene.prepared.width/rect.width/scene.prepared.box.width,sy:scene.prepared.height/rect.height/scene.prepared.box.height};
+          canvas.setPointerCapture(event.pointerId);canvas.classList.add('dragging');
+        });
+        listen(canvas,'pointermove',event=>{if(!gesture||gesture.pointerId!==event.pointerId)return;draft.x=clamp(gesture.start.x+(event.clientX-gesture.x)*gesture.sx,-1,1);draft.y=clamp(gesture.start.y+(event.clientY-gesture.y)*gesture.sy,-1,1);schedule();});
+        function release(event){if(!gesture||gesture.pointerId!==event.pointerId)return;if(event.type==='pointercancel')Object.assign(draft,gesture.start);gesture=null;canvas.classList.remove('dragging');if(canvas.hasPointerCapture(event.pointerId))canvas.releasePointerCapture(event.pointerId);schedule();}
+        listen(canvas,'pointerup',release);listen(canvas,'pointercancel',release);
+        listen(canvas,'keydown',event=>{
+          const delta={ArrowLeft:[-.01,0],ArrowRight:[.01,0],ArrowUp:[0,-.01],ArrowDown:[0,.01]}[event.key];
+          if(delta){event.preventDefault();draft.x=clamp(draft.x+delta[0]*(event.shiftKey?5:1),-1,1);draft.y=clamp(draft.y+delta[1]*(event.shiftKey?5:1),-1,1);schedule();}
+          if(['+','=','-'].includes(event.key)){event.preventDefault();zoom(event.key==='-'?1/1.1:1.1);}
+        });
+        listen(dialog,'click',event=>{
+          const action=event.target.closest('[data-action]')?.dataset.action;
+          if(action==='cancel')finish(null);
+          else if(action==='confirm')finish(Object.fromEntries(Object.entries(draft).map(([key,value])=>[key,Math.round(value*1000)/1000])));
+          else if(action==='smaller')zoom(1/1.1);else if(action==='larger')zoom(1.1);
+          else if(action==='fit'){Object.assign(draft,{zoom:1,x:0,y:0});schedule();}
+          else if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)finish(null);}
+        });
+        listen(dialog,'cancel',event=>{event.preventDefault();finish(null);});listen(dialog,'close',()=>finish(null));listen(root,'resize',resize);
+        dialog.showModal();resize();canvas.focus();
+      }catch(error){abort.abort();dialog?.remove();active=false;reject(error);}
+    });
+  }
+  root.PMAXSceneEditor={open};
+})(globalThis);</script>
   <script>(function(root){
   'use strict';
   const cache=new WeakMap(),modes=new Set(['original','white','black']);
@@ -5164,7 +5828,7 @@ globalThis.PMAXImageCache = class extends Map {
     welcome:'<div class="pmt-route"><span><b>1</b>新增版位</span><i>→</i><span><b>2</b>圖片與文案</span><i>→</i><span><b>3</b>下載 ZIP</span></div>',
     add:'<div class="pmt-demo-add-flow"><b>＋ 新增版位</b><i>→</i><span>選背景</span><i>→</i><span>5 種尺寸</span></div><span class="pmt-demo-caption">選背景 → 上傳圖片 → 進入畫布</span>',
     wheel:'<div class="pmt-demo-wheel-product">'+product+'</div><div class="pmt-demo-mouse"></div><span class="pmt-demo-wheel-arrows">↕</span>'+cursor+'<span class="pmt-demo-caption">游標停在商品上 · 向上放大／向下縮小</span>',
-    swap:'<div class="pmt-demo-swap-track"><span class="pmt-demo-swap-target"></span><div class="pmt-demo-swap-a">'+product+'</div><div class="pmt-demo-swap-b">'+product+'</div></div>'+cursor+'<span class="pmt-demo-caption">按住左鍵拖到另一商品格 → 出現提示 → 放開交換</span>',
+    swap:'<div class="pmt-demo-swap-track"><span class="pmt-demo-swap-target"></span><div class="pmt-demo-swap-a">'+product+'</div><div class="pmt-demo-swap-b">'+product+'</div></div>'+cursor+'<span class="pmt-demo-caption">按住左鍵拖到另一張商品本體 → 出現提示 → 放開交換</span>',
     restore:'<div class="pmt-demo-restore"><span>.pmax.json 或下載的 ZIP</span><b>↑ 上傳暫存檔</b></div><span class="pmt-demo-caption">還原整份工作：頁簽、圖片、文案與編輯設定</span>',
     upload:'<div class="pmt-demo-drop"><b>＋</b><span>最多 3 張商品圖</span></div><div class="pmt-demo-file">PNG</div><div class="pmt-demo-photo">JPG</div>'+cursor+'<span class="pmt-demo-caption">點擊或拖曳上傳，依序填入商品空格</span>',
     sheets:'<div class="pmt-demo-tabs"><div><i>全站</i><i>商城</i><i>蝦皮直營</i></div></div><div class="pmt-demo-tab-canvas"><b>全站的畫布</b><b>商城的畫布</b><b>蝦皮直營的畫布</b></div>'+cursor+'<span class="pmt-demo-caption">橘色上緣＝目前頁簽；下方畫布同步切換</span>',
@@ -5172,19 +5836,20 @@ globalThis.PMAXImageCache = class extends Map {
     logo:'<div class="pmt-demo-logo-select"><div>平台 LOGO <b>⌄</b></div><i>蝦皮直營</i><i>蝦皮直營 3C 家電</i><i>當日到貨</i></div><div class="pmt-demo-logo-boards"><i>600</i><i>1200</i><i>960</i></div><span class="pmt-demo-caption">同一頁簽，全版位一起切換</span>',
     canvas:'<div class="pmt-demo-board"><span class="pmt-demo-podium"></span><div class="pmt-demo-product">'+product+resize+'</div></div>'+cursor+'<span class="pmt-demo-caption">拖曳位置 · 四角縮放 · 上方旋轉</span>',
     edit:'<div class="pmt-demo-edit-image">'+product+'</div><div class="pmt-demo-edit-tools"><span>更換圖片</span><span>編輯圖片</span><span>位置與大小</span></div>'+cursor+'<span class="pmt-demo-caption">選取畫布商品，右側找到對應工具</span>',
-    shadow:'<div class="pmt-demo-board pmt-demo-shadow-board"><span class="pmt-demo-podium"></span><div class="pmt-demo-shadow"></div><div class="pmt-demo-still-product">'+product+'</div><span class="pmt-demo-mask-line"></span></div><span class="pmt-demo-caption">影子遮色，留在底台範圍內</span>',
+    shadow:'<div class="pmt-demo-board pmt-demo-shadow-board"><span class="pmt-demo-podium"></span><div class="pmt-demo-shadow"></div><div class="pmt-demo-still-product">'+product+'</div><span class="pmt-demo-mask-line"></span></div><span class="pmt-demo-caption">影子留在檯面，避開側面</span>',
     scene:'<div class="pmt-demo-scene"><div class="pmt-demo-scene-photo">'+product+'</div><b>情境圖</b></div><span class="pmt-demo-caption">套入情境相框，依版位傾斜並加上陰影</span>',
     person:'<div class="pmt-demo-person-stage"><div class="pmt-demo-person-product pmt-demo-person-left">'+product+'</div><div class="pmt-demo-person"><i></i><b></b></div><div class="pmt-demo-person-product pmt-demo-person-right">'+product+'</div></div><span class="pmt-demo-caption">人物置中、移到最前方，無商品影子</span>',
     history:'<div class="pmt-demo-history"><span>↶ 上一步</span><span>↷ 下一步</span></div><div class="pmt-demo-history-copy"><b>修改前</b><b>修改後</b></div><span class="pmt-demo-caption">Ctrl / ⌘ + Z　·　Ctrl / ⌘ + Shift + Z</span>',
     save:'<div class="pmt-demo-save"><i>✓</i><b>已即時儲存至本機</b><span>文案 · 圖片 · 位置 · 編輯設定</span></div><span class="pmt-demo-caption">重開工具還原工作，ZIP 也含完整暫存</span>',
     zip:'<div class="pmt-demo-zip-files"><i>PNG</i><i>PNG</i><i>暫存</i></div><span class="pmt-demo-zip-arrow">→</span><div class="pmt-demo-zip">ZIP<i>↓</i></div><span class="pmt-demo-caption">所有頁簽圖片 ＋ 完整暫存檔</span>',
     crop:'<div class="pmt-demo-crop"><span>BRAND</span><i></i><b>↔</b><em>↕</em></div><span class="pmt-demo-caption">自動裁空白，也能上下／左右連動微調</span>',
+    logoedit:'<div class="pmt-frame-window pmt-frame-logo"><b>編輯 LOGO</b><div class="pmt-frame-photo"><strong>DAYLIFE</strong></div><small>方形 · 橫式 · 圓邊底色</small><em>確認</em></div>',
     recolor:'<div class="pmt-demo-recolor"><b>BRAND</b><span>原色</span><span>變白</span><span>變黑</span></div><span class="pmt-demo-caption">只替 LOGO 本體變色，保留透明背景</span>',
-    modes:'<div class="pmt-mode-choice-demo"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 8V5a3 3 0 0 1 6 0v3"/></svg>商品圖</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m4 17 5-5 4 4 3-3 4 4"/><circle cx="15.5" cy="8.5" r="1.5"/></svg>情境圖</span></div><span class="pmt-demo-caption">商品外觀 · 相框呈現（可放大縮小）</span>',
-    background:'<div class="pmt-demo-backgrounds"><i>全站</i><i>商城</i><i>蝦皮直營</i></div><span class="pmt-demo-caption">切換背景，更新目前選取的畫布</span>',
+    modes:'<div class="pmt-frame-window"><b>調整情境圖</b><div class="pmt-frame-photo">'+product+'</div><small>滾輪縮放 · 按住拖曳</small><em>確認套用</em></div>',
+    background:'<div class="pmt-demo-backgrounds"><i>全站</i><i>商城</i><i>蝦皮直營</i></div><span class="pmt-demo-caption">切換背景，更新目前頁簽的全部畫布</span>',
     link:'<div class="pmt-demo-link"><b>🔒</b><span>版位 A</span><i>↔</i><span>版位 B</span></div><span class="pmt-demo-caption">連動商品編輯；解鎖可獨立調整</span>'
   };
-  const aliases={overview:'welcome',import:'upload',sheet:'sheets',copy:'text',products:'edit',transform:'canvas',resize:'canvas',rotate:'canvas',image:'edit',images:'edit',mask:'shadow',autosave:'save',download:'zip',brand:'recolor'};
+  const aliases={overview:'welcome',import:'upload',sheet:'sheets',copy:'text',products:'edit',transform:'canvas',resize:'canvas',rotate:'canvas',image:'edit',images:'edit',mask:'shadow',autosave:'save',download:'zip',brand:'logoedit'};
   function create({launch,steps=[],onStart=()=>{},onClose=()=>{},beforeStep=()=>{},afterStep=()=>{},onPause=()=>{},onStepEnd=()=>{}}={}){
     if(!Array.isArray(steps)||!steps.length)throw new TypeError('使用教學至少需要一個步驟。');
     const doc=root.document;
@@ -5328,8 +5993,8 @@ globalThis.PMAXImageCache = class extends Map {
     wheel:()=>text(23,31,'游標停在畫布商品上','#465664',17,600)+board(20,50,205,160)+bag(53,108,.88)+bag(126,77,1.55)+arrow(91,166)+rect(270,64,62,96,'#fff','#8d9eac',29)+rect(294,78,13,26,'#ee4d2d','#ee4d2d',6)+text(251,186,'↑ 向上放大','#ba4a2a',15)+text(251,211,'↓ 向下縮小','#637585',15)+text(42,232,'20% ～ 300%','#7c8b98',13),
     swap:()=>text(22,31,'按住左鍵 → 拖到另一格 → 放開','#465664',16,600)+board(18,51,168,145)+board(214,51,168,145)+bag(35,91,.95,'#d9e5ef','A')+bag(116,91,.95,'#f4d4c5','B')+bag(231,91,.95,'#f4d4c5','B')+bag(312,91,.95,'#d9e5ef','A')+arrow(180,127)+text(37,78,'看到提示才放開','#bc5a36',13)+text(254,78,'交換完成','#bc5a36',14)+'<path d="M73 93Q100 55 133 91" fill="none" stroke="#ee4d2d" stroke-width="2" stroke-dasharray="4 3"/>'+text(42,226,'沒有交換提示時，拖曳只會移動商品。','#73808c',14),
     tools:()=>rect(25,18,350,203)+text(44,45,'位置與大小','#374755',17,700)+text(44,78,'縮放','#657787',14)+text(296,78,'100%','#ba4a2a',14)+line(45,98,347,98,'#d1d9e0')+line(45,98,177,98,'#ee4d2d')+'<circle cx="177" cy="98" r="6" fill="#ee4d2d"/>'+text(44,133,'移動','#657787',14)+[0,1,2,3].map(i=>rect(199+i*38,111,31,29)+text(206+i*38,131,['←','↑','↓','→'][i],'#60788b',16)).join('')+text(44,169,'旋轉','#657787',14)+rect(249,148,94,29)+text(263,169,'0°','#465664',15)+rect(45,187,298,23,'#f6f8fa')+text(134,204,'還原位置與大小','#657787',13),
-    modes:()=>[0,1].map(i=>rect(40+i*170,24,150,180,i===0?'#fff2e9':'#fff',i===0?'#ee4d2d':'#dce3e9')).join('')+bag(92,72,1)+rect(240,62,90,110,'#fff4d8','#cdbfa6',2)+bag(262,88,1)+text(84,52,'商品圖','#b34c2e',16)+text(254,52,'情境圖','#536574',16)+text(70,190,'保留商品外觀','#71808d',13)+text(232,190,'相框・可縮放','#71808d',13)+text(86,231,'二選一；點「商品圖」回復一般呈現','#758491',14),
-    logo:()=>rect(24,25,352,78)+rect(42,42,90,44,'#fff','#ee4d2d',3)+text(52,71,'BRAND','#ee4d2d',19,700)+arrow(151,63)+rect(211,42,64,44,'#303b47','#303b47',4)+text(218,69,'白','#fff',20,700)+rect(291,42,64,44,'#fff','#b7c3ce',4)+text(313,69,'黑','#26323e',20,700)+text(30,132,'品牌 LOGO：你上傳的品牌圖案','#52616f',15)+rect(24,151,352,52,'#fff2e9','#edc2ac',8)+text(40,184,'平台 LOGO  ▾   蝦皮直營','#b55331',16)+text(48,228,'只有需要選擇通路的背景才會出現。','#758491',14),
+    modes:()=>rect(30,18,340,212)+text(49,46,'調整情境圖','#374755',17,700)+rect(126,61,148,125,'#fff4dc','#c4baa2',4)+rect(138,71,124,94,'#dcebe5','#bfd0c6',3)+bag(170,71,1.4)+text(50,207,'滾輪縮放 · 按住拖曳裁切','#657787',13)+rect(283,191,72,26,'#ee4d2d','#ee4d2d',5)+text(293,208,'確認套用','#fff',12),
+    logo:()=>rect(32,18,336,212,'#17202a','#344350',12)+text(49,44,'編輯 LOGO','#fff',17,700)+rect(115,65,170,84,'#fff','#e1e8ed',42)+text(149,116,'BRAND','#315849',24,700)+rect(48,166,66,27,'#1f6feb','#1f6feb',5)+text(65,185,'方形','#fff',13)+text(128,185,'橫式','#ddd',13)+text(215,185,'加圓邊和底色','#ddd',12)+text(55,218,'滾輪縮放 · 按住拖曳','#9caebe',12)+text(304,218,'確認','#8ec1ff',13),
     copy:()=>rect(24,25,352,73)+text(39,49,'主標文字','#758491',13)+rect(37,60,326,26)+text(48,79,'購物金 1000','#4a5b69',15)+text(188,128,'↓','#d26948',22)+board(24,145,352,65)+text(85,180,'優惠券 $1,000','#b65331',23,700)+text(57,233,'完成輸入後檢查用語與數字格式','#758491',14),
     order:()=>rect(22,24,141,132)+text(40,49,'工單頁簽','#3d6c60',16,700)+[0,1,2].map(i=>line(35,70+i*25,150,70+i*25)).join('')+line(83,61,83,143)+text(43,91,'主標','#758491',12)+text(94,91,'圖片','#758491',12)+text(40,142,'XLSX / CSV…','#677b87',12)+arrow(180,89)+board(237,24,140,132)+bag(284,73,1)+text(249,50,'依檔名配對','#b35434',13)+rect(22,178,355,40,'#fff6ef','#edc2ac',7)+text(44,204,'只匯入工單中「可見」的頁簽','#a75a3e',15),
     save:()=>rect(20,24,167,89)+text(39,53,'本機暫存','#374755',17,700)+text(39,82,'同一瀏覽器繼續','#6a7e8d',14)+rect(212,24,168,89,'#fff2e9','#edc2ac')+text(228,53,'下載 ZIP','#b35434',17,700)+text(228,82,'成品 ＋ 暫存檔','#947059',14)+line(103,117,103,151)+line(295,117,295,151)+rect(20,151,360,65)+text(38,179,'換電腦／還原進度','#465664',16,700)+text(38,202,'上傳 .pmax.json 或本工具的 ZIP','#728390',13),
@@ -5348,35 +6013,35 @@ globalThis.PMAXImageCache = class extends Map {
       extra:`<div class="manual-detail-grid"><div><h4>橘色鎖頭：跨尺寸連動</h4><p>同一頁簽內，同品牌、對應到同一張商品圖片的連動畫布，會同步商品編輯。品牌 LOGO 依同檔案或品牌對應連動。</p></div><div><h4>開鎖：獨立編輯</h4><p>只想修改某個尺寸，先按該畫布右上鎖頭。再次鎖上後，後續編輯恢復連動。</p></div></div><p class="manual-callout">自建頁簽的連動畫布會同步文案。平台 LOGO 則會更新本頁簽所有適用畫布，包含獨立編輯的畫布。</p>`},
 
     {id:'background',title:'切換背景與位置框',tour:'background',figure:'background',caption:'三種背景直接預覽；商品與人物位置框僅供編輯時參考。',body:`
-      <ol><li>先點選中間要調整的畫布。</li><li>在左側<strong>切換背景</strong>選全站、商城或蝦皮直營。</li><li>背景立即套用到目前畫布，其他尺寸可分別選擇。</li></ol>
-      <h4>顯示商品／人物位置框</h4><p>勾選後，可看見版型預留的商品格與人物區域，協助對位和交換商品。需要查看乾淨成品時取消勾選；下載圖片始終不含這些輔助框。</p>
+      <ol><li>先切換到要調整的頁簽。</li><li>在左側<strong>切換背景</strong>選全站、商城或蝦皮直營／當日到貨。</li><li>背景會立即套用到此頁簽的全部尺寸，商品、文案與品牌 LOGO 會保留。</li></ol>
+      <h4>顯示商品／人物位置框</h4><p>勾選後，可看見版型預留的商品格與人物區域，協助對位；交換商品則以商品本體的選取框為準。需要查看乾淨成品時取消勾選；下載圖片始終不含這些輔助框。</p>
       <h4>拿掉舞台</h4><p>全站與商城背景若有分層素材，選取的畫布會在左舞台左側、右舞台右側顯示 <strong>−</strong>：按下即拿掉那一邊的舞台，站在上面的商品會落到地面；按 <strong>＋</strong> 放回。每張畫布各自設定，下載圖片會照目前的樣子輸出。</p>
-      <h4>背景會影響哪些選項？</h4><p>平台 LOGO 會依背景切換可用選擇；有合適白／灰底台時，才需要陰影限制功能。沒有適用選項時，介面會隱藏該區。</p>`},
+      <h4>用 ＋／− 加回或拿掉台子</h4><p>全站、商城預設保留左右兩個台子。按台子旁的 − 可拿掉該側，按 ＋ 加回；兩邊都拿掉時會切換成空背景。同頁簽的連動畫布會一起加減台子；切成「獨立編輯」的畫布保留自己的設定。每個尺寸都使用對應的完整背景圖，當日到貨不顯示台子控制。</p><h4>背景會影響哪些選項？</h4><p>平台 LOGO 會依背景切換可用選擇；有合適白／灰底台時，才需要陰影限制功能。沒有適用選項時，介面會隱藏該區。</p>`},
     {id:'upload',title:'商品圖片與對應',tour:'upload',figure:'upload',caption:'每個版位最多 3 張商品圖；右側工具會對應你選取的商品。',body:`
       <h4>上傳、選取與更換</h4><ol><li>在左側<strong>商品圖片</strong>點擊或拖曳上傳，圖片依序填入空格。</li><li>支援 PNG、JPG、WEBP、GIF、SVG、PSD；上傳後等待圖片處理完成。</li><li>點選畫布上的商品，右側會捲到對應工具；也可從右側檔名選單改用已上傳的圖片。</li></ol>
       <ul><li><strong>更換圖片：</strong>選擇新檔案，保留原有位置與縮放，新圖片的裁切等編輯重新開始。</li><li><strong>編輯圖片：</strong>進入裁切、去背、橡皮擦與陰影編輯器。雙擊畫布商品也能開啟。</li><li><strong>刪除圖片：</strong>清空對應商品格。若處於連動狀態，對應畫布也會更新。</li></ul>`},
     {id:'transform',title:'移動、縮放、旋轉與交換',tour:'wheel',body:`
-      <p>在畫布上直接拖曳最適合調整構圖；右側<strong>位置與大小</strong>集中精細調整。</p><div class="manual-gallery">`+figure('wheel','滾輪只縮放游標所在的商品；向上放大，向下縮小。')+figure('swap','按住滑鼠左鍵拖到另一商品格，出現「放開交換商品」後放開。')+`</div>
+      <p>在畫布上直接拖曳最適合調整構圖；右側<strong>位置與大小</strong>集中精細調整。</p><div class="manual-gallery">`+figure('wheel','滾輪只縮放游標所在的商品；向上放大，向下縮小。')+figure('swap','按住滑鼠左鍵拖到另一張商品本體，出現「放開交換商品」後放開；陰影與透明留白不算交換範圍。')+`</div>
       <table class="manual-shortcuts"><thead><tr><th>想做什麼</th><th>操作方式</th></tr></thead><tbody>
       <tr><td>移動商品</td><td>按住商品的滑鼠左鍵拖曳；右側四個方向按鈕每次微調 5 px。</td></tr>
       <tr><td>放大／縮小</td><td>游標停在商品上滾動滾輪，或拖曳選取框四角；右側拉桿顯示 20%～300%。</td></tr>
       <tr><td>旋轉</td><td>拖曳選取框上方 ↻；或在右側輸入角度，按 Enter 或離開欄位套用。</td></tr>
-      <tr><td>交換兩張商品</td><td>同一畫布需有至少 2 張商品。按住左鍵拖到另一格，等橘黃色框與交換提示出現再放開。</td></tr>
+      <tr><td>交換兩張商品</td><td>同一畫布需有至少 2 張商品。按住左鍵拖到另一張商品本體，等貼齊商品本體的橘黃色框與交換提示出現再放開。</td></tr>
       <tr><td>底部對齊</td><td>回到商品格的垂直基準，保留水平位置與縮放。</td></tr>
       <tr><td>還原位置與大小</td><td>恢復預設位置與 100% 大小，保留裁切、去背、旋轉與陰影。</td></tr>
       </tbody></table><p class="manual-callout">沒有看到交換提示時，放開只會移動商品。交換會將兩張商品放回對方商品格；連動開啟時，其他對應尺寸也會交換。</p>`},
     {id:'edit',title:'圖片編輯與陰影',tour:'tools',figure:'tools',caption:'縮放、四方向位移、角度和位置還原都集中在同一區。',body:`
       <h4>編輯圖片</h4><ol><li>按<strong>編輯圖片</strong>，或雙擊畫布商品。</li><li>用<strong>橡皮擦</strong>移除局部；可調整筆刷大小。需要去背時，可用<strong>自動去背</strong>或<strong>點選顏色去背</strong>與容差。</li><li>選<strong>裁切模式</strong>並調整範圍，再按<strong>套用裁切</strong>，其他工具才會恢復。</li><li>完成後按<strong>完成套用</strong>回到畫布；取消可放棄這次編輯。</li></ol>
       <h4>陰影</h4><p>在右側「陰影」區勾選<strong>顯示陰影</strong>，再按<strong>調整陰影</strong>。可調光源角度、左右／上下位移、寬度、長度和顏色；完成後按套用。陰影編輯器的背景色只供預覽。</p>`,
-      extra:`<div class="manual-detail-grid"><div><h4>限制在白色底台</h4><p>適用背景與商品存在時，右側上方會顯示「陰影限制在白色底台」。它限制陰影範圍，保留商品本體；沒有合適底台時，陰影照常顯示。</p></div><div><h4>還原圖片編輯</h4><p>恢復圖片上傳時的裁切、去背、旋轉與陰影設定，保留目前位置與大小。只想調回構圖，請使用「還原位置與大小」。</p></div></div>`},
+      extra:`<div class="manual-detail-grid"><div><h4>避開檯子側面</h4><p>適用背景與商品存在時，右側上方會顯示「影子只落在檯面與地板」。全站與商城會依目前背景，保留檯面與地板的影子、排除檯子側面；加減檯子後範圍自動更新，商品本體不裁切。當日到貨背景的影子照常顯示。</p></div><div><h4>還原圖片編輯</h4><p>恢復圖片上傳時的裁切、去背、旋轉與陰影設定，保留目前位置與大小。只想調回構圖，請使用「還原位置與大小」。</p></div></div>`},
     {id:'modes',title:'切換圖片呈現',tour:'modes',figure:'modes',caption:'有圖示與文字的三選一按鈕；橘色表示目前模式。',body:`
       <p>選取商品後，在右側<strong>圖片呈現</strong>選擇其中一種方式：</p>
       <ul><li><strong>商品圖：</strong>保留商品外觀，可顯示與調整商品陰影。</li><li><strong>情境圖：</strong>將圖片放入拍立得情境相框，依商品所在版位自動傾斜並加上陰影。</li></ul>
-      <h4>放大縮小情境圖</h4><p>選擇情境圖後，下方會出現實橘色的<strong>放大縮小情境圖</strong>按鈕。按下後可用拉桿把相框內的商品放大或縮小（50%～300%），用方向按鈕移動商品在相框內的位置；<strong>重設</strong>回到填滿相框。相框本身的大小與位置，仍用「位置與大小」調整。</p>
+      <h4>調整情境圖</h4><ol><li>選擇<strong>情境圖</strong>，按下方實橘色<strong>調整情境圖</strong>。</li><li>在浮動編輯器中，用<strong>滑鼠滾輪放大或縮小</strong>（50%～300%），<strong>按住左鍵拖曳</strong>，決定相框內保留的範圍。也可按 ＋／− 或用方向鍵微調。</li><li><strong>填滿相框</strong>會恢復置中填滿；<strong>確認套用</strong>才更新畫布。取消、× 或 Esc 都保留原本設定。</li></ol><p>同一頁簽中、使用同一張圖的連動畫布一起更新；獨立編輯的畫布不受影響。相框本身的大小與位置，仍用「位置與大小」調整。</p>
       <p>點<strong>商品圖</strong>即可回到一般呈現。切換模式時會保留各模式先前調整的位置與大小。</p>`},
     {id:'logos',title:'品牌與平台 LOGO',tour:'brand',figure:'logo',caption:'品牌 LOGO 是上傳素材；平台 LOGO 則代表投放通路。',body:`
-      <h4>品牌 LOGO</h4><ol><li>在左側第 3 步上傳 1 張 LOGO，工具會處理多餘邊界。</li><li>上傳後可選<strong>加白底</strong>、<strong>變白 LOGO</strong>或<strong>變黑 LOGO</strong>；變色保留透明部分。</li><li>按<strong>編輯 → 裁切</strong>，可拖曳控制點、移動範圍或輸入裁切像素；上下／左右連動會同步調整對邊。</li><li>編輯選單也提供<strong>加圓邊和底色</strong>；已裁切時可選<strong>還原裁切</strong>。</li></ol>
-      <p>更換 LOGO 時先按移除，再上傳新檔。</p>`,
+      <h4>品牌 LOGO</h4><ol><li>在左側第 3 步選取 1 張 LOGO，會先開啟<strong>編輯 LOGO</strong>浮動視窗。</li><li>選擇<strong>方形</strong>或<strong>橫式</strong>，用<strong>滾輪縮放、按住左鍵拖曳</strong>決定框內範圍。原始圖片會保留，不會被自動拉扁或拉長。</li><li>按<strong>加圓邊和底色</strong>，方形變圓形、橫式變膠囊；純色圖片沿用原底色，透明或無法辨識的底色補白色。再次按下即可取消。</li><li>按<strong>確認</strong>才加入畫布；取消、×、Esc 或點視窗外側，都不會上傳這張圖。</li></ol>
+      <p>確認後可選加白底、變白或變黑，並在畫布拖曳、用滾輪調整 LOGO 大小。上傳後可按縮圖旁的<strong>編輯</strong>重新開啟同一個浮動視窗，繼續調整上次的形狀、底色、縮放與位置；確認才更新，取消保留原狀。更換圖檔時先移除，再重新上傳與確認。</p>`,
       extra:`<h4>平台 LOGO 為什麼有時看不到？</h4><p>全站與商城的 LOGO 固定，不需要顯示選單。蝦皮直營背景才提供「蝦皮直營／蝦皮直營 3C 家電／當日到貨」選擇；切換會更新目前頁簽所有適用畫布，包含獨立編輯畫布。</p>`},
     {id:'copy',title:'文案與自動修正',tour:'copy',figure:'copy',caption:'輸入完成後才檢查與修正；欄位下方會顯示必要提示。',body:`
       <ul><li><strong>輸入文案：</strong>在左側第 4 步編輯主標、副標與字色，或雙擊畫布上的文字直接編輯。</li><li><strong>完成編輯：</strong>左側欄位按 Enter 或離開欄位後，檢查用語與數字格式；例如「購物金」改成「優惠券」。</li><li><strong>過長提示：</strong>字級由版型決定。出現超出可用寬度提示時，請縮短文案，避免下載後裁切。</li><li><strong>連動範圍：</strong>自建頁簽的連動畫布一起更新，獨立編輯畫布只更新自身。</li></ul>`,
@@ -6492,7 +7157,7 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
   function themeFor(s) { return C.THEMES.find(t => t.id === s.theme) || C.THEMES[0]; }
   function logoFor(s) { return C.LOGOS.find(l => l.id === C.validLogo(s.theme, s.logo)); }
   function roleMatch(s, role) { return C.matchImage(s.images[role], assets); }
-  function backgroundFile(id, theme) { const l = layoutFor(id); return `${theme.prefix}PMAX${l.width}x${l.height}背景圖.png`; }
+  function backgroundFile(id, theme) { return PMAXBackgrounds.file(theme.id,layoutFor(id),state(id).stageOff); }
   function setNote(id, message) {
     const card = cards.get(id); if (!card) return;
     card.messages.add(message); card.note.textContent = [...card.messages].join("　"); card.note.hidden = !card.messages.size;
@@ -6519,6 +7184,7 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
     const key=mode+":"+src;
     if(!preparedLogos.has(key))preparedLogos.set(key,(async()=>{
       let img=await BNImageKit.loadImage(src),result={src,width:img.naturalWidth,height:img.naturalHeight};
+      if(mode==="raw")return {...result,image:img};
       try{
         const options={mode,padRatio:0,alphaThreshold:0,tolerance:12};
         let trimmed=await BNImageKit.trim(img,options);
@@ -6611,14 +7277,15 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
     }
     return matched;
   }
-  function setBrandLogo(ctx,source,value){
+  function setBrandLogo(ctx,source,value,frame=null){
     for(const target of brandTargets(ctx,source)){
       const rule=C.resolveOrderLogo(target.theme,value);
       target.images.vendor=rule.vendor;target.vendorLink=rule.vendorLink;target.brandLogoValue=rule.brandLogoValue;target.logoRuleVersion=rule.logoRuleVersion;target.logoPlatformOnly=rule.platformOnly;
       if(rule.platformOnly||target.theme!=="day")target.logo=rule.logo;
-      target.vendorCrop=null;target.vendorPlate=null;target.manual=true;target.supplied=true;target.vendorManual=true;delete target.vendorAuto;
+      target.vendorCrop=null;target.vendorPlate=null;target.vendorFrame=frame?{...frame,ref:C.imageName(value,true),editorPosition:{...frame.editorPosition}}:null;
+      if(frame){target.vendorTint="original";target.vendorWhiteBackground=false;}delete target.vendorTransform;target.manual=true;target.supplied=true;target.vendorManual=true;delete target.vendorAuto;
     }
-    persist({group:"brand-logo:"+(value?"set":"remove"),label:value?"上傳品牌 LOGO":"移除品牌 LOGO"});
+    persist({group:"brand-logo:"+(value?"set":"remove"),merge:false,label:value?"上傳品牌 LOGO":"移除品牌 LOGO"});
     if(context()===ctx){for(const id of cards.keys())renderBoard(id);drawEditor();updateStatus();}
   }
   function uploadBrandLogo(file){
@@ -6627,49 +7294,66 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
     if(!visibleIds().length)return;
     const ctx=context(),stateId=activeId,drop=$("#brandLogoDrop");drop.classList.add("busy");drop.textContent="正在讀取 LOGO…";
     importQueue=importQueue.then(async()=>{
-      try{const asset=await registerImage(file,{kind:"logo"}),source=ctx.states[stateId];if(source)setBrandLogo(ctx,source,asset.name);}
+      try{
+        const source=ctx.states[stateId];if(!source)return;
+        const asset=await registerImage(file,{kind:"logo",isolated:true,detached:true});
+        const info=await BNLogoTrim.trim(asset.url);
+        drop.textContent="請先確認 LOGO 編輯…";
+        const frame=await new Promise((resolve,reject)=>BNLogoPlateEditor.open({src:asset.url,shape:info.shape,bgType:info.bgType,bgColor:info.bgColor},{onConfirm:resolve,onCancel:()=>resolve(null),onError:reject}));
+        if(!frame||!contexts.includes(ctx)||ctx.states[stateId]!==source)return;
+        // Validate the finished artwork before committing an asset or history.
+        await PMAXLogoFrame.render({src:asset.url},frame);
+        assets.push(asset);errorMessage="";setBrandLogo(ctx,source,asset.name,frame);
+      }
       catch(error){errorMessage="品牌 LOGO 上傳未完成："+error.message;updateStatus();}
       finally{drop.classList.remove("busy");drawBrandLogo();}
     });
   }
-  async function cropBrandLogo(){
-    const source=state(),ctx=context(),vendor=C.matchImage(source.images.vendor,assets).asset;if(!vendor)return;
-    try{
-      const initial=source.vendorCrop?.ref===C.imageName(vendor.name,true)?source.vendorCrop:undefined;
-      const basis=initial&&initial.basis!=="auto"?"alpha":"auto",base=await prepareLogo(vendor.url,{mode:basis});
-      const crop=await PMAXBrandCrop.open({src:base.src,initialCrop:initial});
-      if(crop)applyVendorCrop(ctx,source,{...crop,basis});
-    }catch(error){errorMessage="LOGO 裁切未完成："+error.message;updateStatus();}
-    finally{if(context()===ctx)drawAssetControls();}
-  }
-  function toggleBrandPlate(){
-    const ctx=context(),source=state(),vendor=C.matchImage(source.images.vendor,assets).asset;if(!vendor)return;
-    const ref=C.imageName(vendor.name,true),on=!plateOn(source,vendor);
-    for(const target of brandTargets(ctx,source)){target.vendorPlate=on?{ref}:null;target.manual=true;}
-    persist({group:"brand-plate",label:on?"品牌 LOGO 加圓邊和底色":"取消品牌 LOGO 圓邊和底色"});
-    for(const id of cards.keys())renderBoard(id);drawBrandLogo();
-  }
-  // 圓邊底色：自訂顏色或自動吸色（null）；同一張 LOGO 的連動版位一起更新。
-  function setBrandPlateColor(color){
-    const ctx=context(),source=state(),vendor=C.matchImage(source.images.vendor,assets).asset;if(!vendor||!plateOn(source,vendor))return;
-    const ref=C.imageName(vendor.name,true),value=/^#[0-9a-f]{6}$/i.test(color||"")?color.toLowerCase():null;
-    for(const target of brandTargets(ctx,source)){if(!target.vendorPlate||target.vendorPlate.ref!==ref)continue;target.vendorPlate=value?{ref,color:value}:{ref};target.manual=true;}
-    persist({group:"brand-plate-color",merge:true,label:"品牌 LOGO 圓邊底色"});
-    for(const id of cards.keys())renderBoard(id);drawBrandLogo();
-  }
-  function plateColorControl(s,vendor,onDone){
-    const wrap=document.createElement("div");wrap.className="brand-plate-color";
-    const label=document.createElement("label");label.textContent="圓邊底色";
-    const input=document.createElement("input");input.type="color";input.setAttribute("aria-label","品牌 LOGO 圓邊底色");
-    const custom=plateCustomColor(s);input.value=custom||"#ffffff";if(!custom)logoPlateColor(vendor.url).then(color=>{if(!plateCustomColor(state()))input.value=color;}).catch(()=>{});
-    const auto=document.createElement("button");auto.type="button";auto.className="secondary";auto.textContent=custom?"自動吸色":"✓ 自動吸色";auto.title="依 LOGO 原本的底色自動決定；透明底用白色";
-    let timer=null;input.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(()=>{setBrandPlateColor(input.value);onDone?.();},220);});
-    auto.addEventListener("click",()=>{setBrandPlateColor(null);onDone?.();});
-    label.append(input);wrap.append(label,auto);return wrap;
+  let brandEditing=false;
+  async function editBrandLogo(anchor){
+    if(brandEditing||!visibleIds().length)return;
+    const ctx=context(),stateId=activeId,source=ctx.states[stateId],vendor=C.matchImage(source.images.vendor,assets).asset;
+    if(!vendor)return;
+    brandEditing=true;anchor.disabled=true;anchor.textContent="讀取中…";
+    const current=()=>contexts.includes(ctx)&&ctx.states[stateId]===source&&C.matchImage(source.images.vendor,assets).asset===vendor;
+    const operation=importQueue.then(async()=>{
+      if(!current())return;
+      const ref=C.imageName(vendor.name,true),saved=source.vendorFrame?.ref===ref?source.vendorFrame:null;
+      const crop=source.vendorCrop?.ref===ref?{...source.vendorCrop}:null;
+      // Legacy manual crops remain the source of the new frame, including on
+      // subsequent edits. Canvas placement and recoloring stay independent.
+      const base=crop?await prepareVendorLogo(source,vendor):await prepareLogo(vendor.url,{mode:"raw"});
+      let initial=saved;
+      if(!initial){
+        const info=await BNLogoTrim.trim(base.src),custom=plateCustomColor(source);
+        let color=custom||await logoPlateColor(vendor.url);
+        if(!custom){if(source.vendorTint==="white"&&luminance(color)>.7)color="#333333";else if(source.vendorTint==="black"&&luminance(color)<.3)color="#ffffff";}
+        initial={shape:info.shape,plate:plateOn(source,vendor),plateColor:color};
+      }
+      const preview=["white","black"].includes(source.vendorTint)?await PMAXLogoRecolor.apply(base,{mode:source.vendorTint}):base;
+      if(!current())return;
+      anchor.textContent="編輯中…";
+      const frame=await new Promise((resolve,reject)=>BNLogoPlateEditor.open({...initial,src:preview.src},{onConfirm:resolve,onCancel:()=>resolve(null),onError:reject}));
+      if(!frame||!current())return;
+      await PMAXLogoFrame.render(preview,frame);
+      if(!current())return;
+      for(const target of brandTargets(ctx,source)){
+        target.vendorFrame={...frame,ref,editorPosition:{...frame.editorPosition}};
+        target.vendorCrop=crop?{...crop}:null;target.vendorPlate=null;target.manual=true;
+      }
+      errorMessage="";persist({group:"brand-logo-edit:"+ref,merge:false,label:"編輯品牌 LOGO"});
+      if(context()===ctx){for(const id of cards.keys())renderBoard(id);updateStatus();}
+    });
+    importQueue=operation.catch(()=>{});
+    try{await operation;}catch(error){errorMessage="品牌 LOGO 編輯未完成："+error.message;updateStatus();}
+    finally{
+      brandEditing=false;drawBrandLogo();
+      if(context()===ctx&&activeId===stateId)$("#brandLogoList .brand-logo-edit")?.focus({preventScroll:true});
+    }
   }
   let brandListToken=0;
   function drawBrandLogo(){
-    const list=$("#brandLogoList"),drop=$("#brandLogoDrop"),note=$("#brandLogoNote");list.replaceChildren();closeBrandMenu();
+    const list=$("#brandLogoList"),drop=$("#brandLogoDrop"),note=$("#brandLogoNote");list.replaceChildren();
     const token=++brandListToken;
     if(!visibleIds().length){drop.setAttribute("aria-disabled","true");note.hidden=true;return;}
     const s=state(),ref=s.images.vendor||"",vendor=C.matchImage(ref,assets).asset;
@@ -6682,52 +7366,16 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
     const row=document.createElement("div");row.className="brand-logo-item";
     const thumb=document.createElement("span");thumb.className="brand-logo-thumb"+(vendor?"":" missing");
     const name=document.createElement("span");name.className="brand-logo-name";name.textContent=vendor?vendor.name:"待上傳："+ref;name.title=name.textContent;
-    const edit=document.createElement("button");edit.type="button";edit.className="secondary brand-logo-edit";edit.textContent="編輯";edit.disabled=!vendor;edit.setAttribute("aria-haspopup","menu");
     const remove=document.createElement("button");remove.type="button";remove.className="secondary";remove.textContent="移除";
-    edit.addEventListener("click",event=>{event.stopPropagation();openBrandMenu(edit);});
     remove.addEventListener("click",()=>setBrandLogo(context(),state(),""));
     const meta=document.createElement("div");meta.className="brand-logo-meta";const actions=document.createElement("div");actions.className="brand-logo-actions";
-    if(vendor)actions.append(edit);actions.append(remove);meta.append(name,actions);row.append(thumb,meta);list.append(row);
-    if(vendor&&plateOn(s,vendor))list.append(plateColorControl(s,vendor));
+    if(vendor){
+      const edit=document.createElement("button");edit.type="button";edit.className="secondary brand-logo-edit";edit.textContent="編輯";edit.disabled=brandEditing;
+      edit.setAttribute("aria-haspopup","dialog");edit.title="重新開啟 LOGO 浮動編輯器";edit.addEventListener("click",()=>editBrandLogo(edit));actions.append(edit);
+    }
+    remove.disabled=brandEditing;actions.append(remove);meta.append(name,actions);row.append(thumb,meta);list.append(row);
     if(vendor){const tip=document.createElement("p");tip.className="muted brand-logo-canvas-tip";tip.textContent="畫布上可拖曳移動、用滾輪放大縮小 LOGO；點一下 LOGO 顯示置中、對齊工具。";list.append(tip);}
     if(vendor)brandArtwork(s,vendor).then(art=>{if(token!==brandListToken)return;const img=document.createElement("img");img.src=art.src;img.alt="";thumb.append(img);}).catch(()=>{});
-  }
-  const brandMenu=document.createElement("div");brandMenu.className="brand-logo-menu";brandMenu.setAttribute("role","menu");brandMenu.hidden=true;document.body.append(brandMenu);
-  function closeBrandMenu({focus=false}={}){
-    if(brandMenu.hidden)return;const anchor=brandMenu.anchor;brandMenu.hidden=true;brandMenu.replaceChildren();brandMenu.anchor=null;
-    anchor?.setAttribute("aria-expanded","false");if(focus&&anchor?.isConnected)anchor.focus();
-  }
-  function openBrandMenu(anchor){
-    if(!brandMenu.hidden&&brandMenu.anchor===anchor){closeBrandMenu();return;}
-    closeBrandMenu();
-    const s=state(),vendor=C.matchImage(s.images.vendor,assets).asset;if(!vendor)return;
-    const cropped=s.vendorCrop&&s.vendorCrop.ref===C.imageName(vendor.name,true);
-    const items=[["裁切",cropBrandLogo]];
-    if(cropped)items.push(["還原裁切",()=>applyVendorCrop(context(),state(),null)]);
-    items.push([plateOn(s,vendor)?"取消圓邊和底色":"加圓邊和底色",toggleBrandPlate]);
-    for(const [label,action]of items){
-      const button=document.createElement("button");button.type="button";button.setAttribute("role","menuitem");button.textContent=label;
-      button.addEventListener("click",event=>{event.stopPropagation();closeBrandMenu({focus:true});action();});brandMenu.append(button);
-    }
-    brandMenu.anchor=anchor;anchor.setAttribute("aria-expanded","true");brandMenu.hidden=false;
-    const r=anchor.getBoundingClientRect(),w=brandMenu.offsetWidth,h=brandMenu.offsetHeight;
-    brandMenu.style.left=Math.max(8,Math.min(r.right-w,innerWidth-w-8))+"px";
-    brandMenu.style.top=(r.bottom+4+h>innerHeight-8?Math.max(8,r.top-4-h):r.bottom+4)+"px";
-    brandMenu.querySelector("button")?.focus();
-  }
-  brandMenu.addEventListener("keydown",event=>{
-    const buttons=[...brandMenu.querySelectorAll("button")],i=buttons.indexOf(document.activeElement);
-    if(event.key==="Escape"||event.key==="Tab"){event.preventDefault();closeBrandMenu({focus:true});}
-    else if(event.key==="ArrowDown"||event.key==="ArrowUp"){event.preventDefault();buttons[(i+(event.key==="ArrowDown"?1:-1)+buttons.length)%buttons.length]?.focus();}
-  });
-  document.addEventListener("pointerdown",event=>{if(!brandMenu.hidden&&!brandMenu.contains(event.target)&&!brandMenu.anchor?.contains(event.target))closeBrandMenu();},true);
-  document.addEventListener("scroll",event=>{if(!brandMenu.hidden&&!brandMenu.contains(event.target))closeBrandMenu();},true);
-  window.addEventListener("resize",()=>closeBrandMenu());
-  function applyVendorCrop(ctx,source,crop){
-    const ref=C.imageName(source.images.vendor,true),targets=[source];
-    if(source.layoutLinked!==false&&ref)for(const target of Object.values(ctx.states))if(target!==source&&target.layoutLinked!==false&&C.imageName(target.images.vendor,true)===ref)targets.push(target);
-    for(const target of targets){target.vendorCrop=crop?{ref,x:crop.x,y:crop.y,width:crop.width,height:crop.height,basis:crop.basis==="alpha"?"alpha":"auto"}:null;target.manual=true;}
-    persist({group:"brand-crop"});if(context()===ctx){for(const id of cards.keys())renderBoard(id);drawAssetControls();}
   }
   // 「加圓邊和底色」: the brand LOGO sits in a filled circle (square-ish logos)
   // or pill (wider than 3:2). The fill matches the logo's own solid/white
@@ -6766,6 +7414,12 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
   const luminance=hex=>{const n=parseInt(hex.slice(1),16);return ((n>>16&255)*.2126+(n>>8&255)*.7152+(n&255)*.0722)/255;};
   // Crop → recolor → plate: the exact brand artwork placed on every canvas.
   async function brandArtwork(s,vendor){
+    const frame=s.vendorFrame?.ref===C.imageName(vendor.name,true)?s.vendorFrame:null;
+    if(frame){
+      let original=s.vendorCrop?.ref===C.imageName(vendor.name,true)?await prepareVendorLogo(s,vendor):await prepareLogo(vendor.url,{mode:"raw"});
+      if(["white","black"].includes(s.vendorTint))original=await PMAXLogoRecolor.apply(original,{mode:s.vendorTint});
+      return PMAXLogoFrame.render(original,frame);
+    }
     let brand=await prepareVendorLogo(s,vendor);
     if(["white","black"].includes(s.vendorTint))brand=await PMAXLogoRecolor.apply(brand,{mode:s.vendorTint});
     if(plateOn(s,vendor)){
@@ -6838,7 +7492,6 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
     const actions=[["left","靠左","對齊畫布左側"],["center","水平置中","放到畫布水平中央"],["right","靠右","對齊畫布右側"],["middle","對齊平台 LOGO","與平台 LOGO 垂直置中對齊"],["reset","重設","回到預設位置與大小"]];
     for(const [how,label,title]of actions){const b=document.createElement("button");b.type="button";b.textContent=label;b.title=title;b.dataset.logoAlign=how;b.addEventListener("click",()=>alignLogo(id,how));logoToolbar.append(b);}
     const scale=document.createElement("span");scale.className="logo-toolbar-scale";scale.textContent=Math.round(brandTransform(s,vendor).scale*100)+"%";scale.title="滑鼠滾輪可放大縮小";logoToolbar.append(scale);
-    if(plateOn(s,vendor))logoToolbar.append(plateColorControl(s,vendor,()=>{}));
     logoToolbar.hidden=false;placeLogoToolbar(id);
   }
   function alignLogo(id,how){
@@ -7034,45 +7687,9 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
       }
     }catch(error){errorMessage=error.message;updateStatus();}finally{e.busy=false;}
   }
-  // ── 分層舞台背景（全站／商城）──
-  // img/{前綴}PMAX{寬}x{高}背景圖_無舞台.png、…背景圖_左舞台.png、…背景圖_右舞台.png
-  // 三張都在才啟用：畫布左右舞台旁出現 − 可各自拿掉（＋ 放回），站在拿掉的
-  // 舞台上的商品落到地面。舞台位置與高度直接從圖層的不透明範圍計算。
-  const stageCache=new Map(),stageComposites=new Map();
-  function stageFiles(theme,layout){const base=`${theme.prefix}PMAX${layout.width}x${layout.height}背景圖`;return {base:base+"_無舞台.png",left:base+"_左舞台.png",right:base+"_右舞台.png"};}
-  function alphaBox(img,layout){
-    const f=Math.min(1,480/Math.max(layout.width,layout.height)),w=Math.max(1,Math.round(layout.width*f)),h=Math.max(1,Math.round(layout.height*f));
-    const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;const ctx=canvas.getContext("2d",{willReadFrequently:true});ctx.drawImage(img,0,0,w,h);
-    const data=ctx.getImageData(0,0,w,h).data;let x0=w,y0=h,x1=-1,y1=-1;
-    for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(data[(y*w+x)*4+3]>24){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
-    return x1<0?null:{x:x0/f,y:y0/f,width:(x1-x0+1)/f,height:(y1-y0+1)/f};
-  }
-  function stageLayers(theme,layout){
-    if(!["all","mall"].includes(theme?.id))return null;
-    const files=stageFiles(theme,layout),key=files.base;let entry=stageCache.get(key);
-    if(!entry){
-      entry={key,status:"loading"};stageCache.set(key,entry);
-      entry.promise=Promise.all([files.base,files.left,files.right].map(file=>BNImageKit.loadImage(assetPath(file)))).then(([base,left,right])=>{
-        entry.images={base,left,right};entry.geo={left:alphaBox(left,layout),right:alphaBox(right,layout)};entry.status=entry.geo.left&&entry.geo.right?"ready":"missing";
-      }).catch(()=>{entry.status="missing";}).then(()=>{
-        if(entry.status!=="ready")return;
-        for(const id of [...cards.keys()]){const l=layoutFor(id);if(stageFiles(themeFor(state(id)),l).base===key)renderBoard(id);}
-      });
-    }
-    return entry;
-  }
+  // Switch directly between the four authored JPEG backgrounds. No runtime
+  // layer composition, speculative image requests or retained object URLs.
   const stageOff=s=>({left:s?.stageOff?.left===true,right:s?.stageOff?.right===true});
-  function stageBackground(entry,off,layout){
-    const key=entry.key+"|"+(off.left?1:0)+(off.right?1:0);
-    if(!stageComposites.has(key))stageComposites.set(key,new Promise((resolve,reject)=>{
-      const canvas=document.createElement("canvas");canvas.width=layout.width;canvas.height=layout.height;const ctx=canvas.getContext("2d");
-      ctx.drawImage(entry.images.base,0,0,layout.width,layout.height);
-      if(!off.left)ctx.drawImage(entry.images.left,0,0,layout.width,layout.height);
-      if(!off.right)ctx.drawImage(entry.images.right,0,0,layout.width,layout.height);
-      canvas.toBlob(blob=>blob?resolve(URL.createObjectURL(blob)):reject(new Error("無法合成無舞台背景。")),"image/png");
-    }));
-    return stageComposites.get(key);
-  }
   // Products standing on a removed stage drop to the floor (its front edge).
   function dropFramesOffStage(frames,geo,off,layout){
     for(const [role,frame]of frames){
@@ -7087,17 +7704,39 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
     }
   }
   function toggleStage(id,side){
-    const s=state(id),off=stageOff(s);off[side]=!off[side];
-    if(!off.left&&!off.right)delete s.stageOff;else s.stageOff={...(off.left?{left:true}:{}),...(off.right?{right:true}:{})};
-    s.manual=true;persist({group:"stage:"+id+":"+side,label:(off[side]?"拿掉":"放回")+(side==="left"?"左":"右")+"邊舞台"});
-    renderBoard(id);
+    const source=state(id);
+    if(!["left","right"].includes(side)||!PMAXBackgrounds.geometry(source.theme,layoutFor(id)))return;
+    const off=stageOff(source);off[side]=!off[side];
+    const targets=[[id,source]],changed=[];
+    if(source.layoutLinked!==false)for(const targetId of visibleIds()){
+      if(targetId===id)continue;
+      const target=state(targetId);
+      if(target.layoutLinked!==false&&PMAXBackgrounds.geometry(target.theme,layoutFor(targetId)))targets.push([targetId,target]);
+    }
+    // Apply the complete left/right state together, so previously different
+    // linked sizes converge. Each state owns its own object; one click is one undo.
+    for(const [targetId,target]of targets){
+      const previous=stageOff(target);
+      if(previous.left===off.left&&previous.right===off.right)continue;
+      if(!off.left&&!off.right)delete target.stageOff;
+      else target.stageOff={...(off.left?{left:true}:{}),...(off.right?{right:true}:{})};
+      target.manual=true;changed.push(targetId);
+    }
+    persist({group:"stage:"+id+":"+side,label:(off[side]?"拿掉":"放回")+(side==="left"?"左":"右")+"邊舞台",merge:false});
+    for(const targetId of changed)if(cards.has(targetId))renderBoard(targetId);
   }
   function placeStageToggles(item){
     const scale=item.boardScale||0;if(!scale)return;
-    for(const button of item.wrap.querySelectorAll(".stage-toggle")){
-      const b=item.stageGeo?.[button.dataset.side];if(!b){button.hidden=true;continue;}
-      const size=26,cy=(b.y+b.height*.42)*scale-size/2,left=button.dataset.side==="left"?b.x*scale-size-6:(b.x+b.width)*scale+6;
-      Object.assign(button.style,{left:Math.round(left)+"px",top:Math.round(cy)+"px"});button.hidden=false;
+    const buttons=Array.from(item.wrap.querySelectorAll(".stage-toggle"));
+    for(const button of buttons)button.hidden=!item.stageGeo?.[button.dataset.side];
+    const visible=buttons.filter(button=>!button.hidden);if(!visible.length)return;
+    // Match the displayed control size, including its larger touch target.
+    const width=visible[0].offsetWidth,height=visible[0].offsetHeight,boardWidth=item.board.clientWidth*scale,boardHeight=item.board.clientHeight*scale;
+    for(const button of visible){
+      const b=item.stageGeo[button.dataset.side],cy=(b.y+b.height*.42)*scale-height/2;
+      const edge=button.dataset.side==="left"?b.x*scale-width-6:(b.x+b.width)*scale+6;
+      const left=Math.max(4,Math.min(boardWidth-width-4,edge)),top=Math.max(4,Math.min(boardHeight-height-4,cy));
+      Object.assign(button.style,{left:Math.round(left)+"px",top:Math.round(top)+"px"});
     }
   }
   function framesForCopy(layout,s,copy) {
@@ -7113,6 +7752,8 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
       const frame=role.startsWith("product")&&asset?PMAXProducts.presentationFrame(layout,s,role,asset):subject;
       frames.set(role,yieldToCopy(frame,copy,layout));
     }
+    const geo=PMAXBackgrounds.geometry(s.theme,layout),off=stageOff(s);
+    if(geo&&(off.left||off.right))dropFramesOffStage(frames,geo,off,layout);
     return frames;
   }
   function frameSignature(frames) {
@@ -7162,12 +7803,17 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
     Object.assign(item.board.style, { width: layout.width + "px", height: layout.height + "px" });
     const backgroundImage=image("canvas-background", assetPath(backgroundFile(id, theme)), backgroundFile(id, theme), id);item.board.append(backgroundImage);
     for(const old of item.wrap.querySelectorAll(".stage-toggle"))old.remove();
-    const stage=stageLayers(theme,layout),stageReady=stage?.status==="ready",off=stageOff(s),stageToken=Symbol("stage");item.stageToken=stageToken;item.stageGeo=stageReady?stage.geo:null;
-    item.stageReady=stageReady&&(off.left||off.right)?stageBackground(stage,off,layout).then(src=>{if(item.stageToken===stageToken)backgroundImage.src=src;return src;}).catch(()=>null):Promise.resolve(null);
+    const geo=PMAXBackgrounds.geometry(theme.id,layout),stageReady=!!geo,off=stageOff(s);item.stageGeo=geo;
+    item.stageReady=Promise.resolve(backgroundImage.src);
     if(stageReady)for(const side of ["left","right"]){
       const button=document.createElement("button");button.type="button";button.className="stage-toggle"+(off[side]?" off":"");button.dataset.side=side;button.hidden=true;
-      button.textContent=off[side]?"＋":"−";const label=(off[side]?"放回":"拿掉")+(side==="left"?"左邊":"右邊")+"舞台";button.title=label;button.setAttribute("aria-label",label);
-      button.addEventListener("click",event=>{event.stopPropagation();if(id!==activeId)activate(id);toggleStage(id,side);});
+      button.innerHTML='<svg class="stage-cue" viewBox="0 0 32 22" aria-hidden="true"><path d="m3 8 13-4 13 4-13 4L3 8Zm0 0v6l13 4 13-4V8M16 12v6"></path></svg><span class="stage-sign" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12"></path>'+(off[side]?'<path d="M10 4v12"></path>':'')+'</svg></span>';
+      button.setAttribute("aria-pressed",String(!off[side]));const label=(off[side]?"加回":"移除")+(side==="left"?"左檯":"右檯");button.title=label+(s.layoutLinked===false?"（僅此畫布）":"（同步此頁簽的連動畫布）");button.setAttribute("aria-label",button.title);
+      button.addEventListener("click",event=>{
+        event.stopPropagation();const keyboardFocus=button.matches(":focus-visible");
+        if(id!==activeId)activate(id);toggleStage(id,side);
+        if(keyboardFocus)item.wrap.querySelector('.stage-toggle[data-side="'+side+'"]')?.focus({preventScroll:true});
+      });
       item.wrap.append(button);
     }
     placeStageToggles(item);
@@ -7179,7 +7825,7 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
       const span = document.createElement("span"); span.textContent = s[key].text.replace(/[\r\n]+/g, " "); el.append(span); item.board.append(el);
     }
     const copy=copyBoxes(item,layout);
-    const frames=framesForCopy(layout,s,copy);if(stageReady&&(off.left||off.right))dropFramesOffStage(frames,stage.geo,off,layout);item.frameKey=frameSignature(frames);
+    const frames=framesForCopy(layout,s,copy);item.frameKey=frameSignature(frames);
     item.productErrors=[];item.productItems=productItems;
     for(const subject of layout.subjects){
       const role=subject.name==="人物"?"person":"product"+(subject.name.match(/\d+/)?.[0]||"1");
@@ -7204,15 +7850,15 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
             img.src=layers.bodySrc;if(!layers.shadowSrc)return;
             try{
               const stageSrc=await item.stageReady;
-              const mask=await PMAXShadowMask.getMask(stageSrc||assetPath(backgroundFile(id,theme)),{width:layout.width,height:layout.height});
+              const mask=await PMAXShadowMask.getMask(stageSrc||assetPath(backgroundFile(id,theme)),{width:layout.width,height:layout.height,surfaces:PMAXBackgrounds.shadowSurfaces(theme.id,layout,off)});
               if(item.productToken!==productToken||cards.get(id)!==item)return;
               const currentRect=PMAXProducts.geometry(frame,display,PMAXProducts.transform(s,role,found.asset));
-              // Clip only when the product actually stands on the podium/floor;
-              // otherwise the mask would erase the whole shadow.
-              const onPodium=(await PMAXShadowMask.coverage(layers.shadowSrc,currentRect,mask))>=.3;
+              // Authored surface masks always apply, even for oversized shadows
+              // or while dragging: low overlap must never reveal vertical faces.
+              const clipShadow=mask.kind==="surfaces"||(await PMAXShadowMask.coverage(layers.shadowSrc,currentRect,mask))>=.3;
               if(item.productToken!==productToken||cards.get(id)!==item)return;
-              const clip=document.createElement("div");clip.className="product-shadow-clip";if(onPodium)Object.assign(clip.style,{maskImage:`url("${mask.src}")`,webkitMaskImage:`url("${mask.src}")`});
-              const shadow=position(image("product-shadow-image",layers.shadowSrc,"商品陰影",id),currentRect);shadow.dataset.productRendered="true";if(onPodium){shadow.dataset.shadowMasked="true";shadow.pmaxMaskCanvas=mask.canvas;}
+              const clip=document.createElement("div");clip.className="product-shadow-clip";if(clipShadow)Object.assign(clip.style,{maskImage:`url("${mask.src}")`,webkitMaskImage:`url("${mask.src}")`});
+              const shadow=position(image("product-shadow-image",layers.shadowSrc,"商品陰影",id),currentRect);shadow.dataset.productRendered="true";if(clipShadow){shadow.dataset.shadowMasked="true";shadow.pmaxMaskCanvas=mask.canvas;}
               clip.append(shadow);item.board.insertBefore(clip,img);entry.shadowImg=shadow;entry.shadowClip=clip;
             }catch(error){if(item.productToken===productToken&&cards.get(id)===item)setNote(id,"陰影遮色尚未就緒，先保留商品本體。"+(error.message||""));}
           })().catch(error=>{
@@ -7460,7 +8106,7 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
   const copyMenu = document.createElement("div"); copyMenu.className = "brand-logo-menu copy-menu"; copyMenu.setAttribute("role", "menu"); copyMenu.hidden = true; document.body.append(copyMenu);
   function closeCopyMenu() { copyMenu.hidden = true; copyMenu.replaceChildren(); }
   function openCopyMenu(x, y, items) {
-    closeCopyMenu(); closeImagePicker(); closeBrandMenu();
+    closeCopyMenu(); closeImagePicker();
     for (const [label, action, active] of items) {
       const button = document.createElement("button"); button.type = "button"; button.setAttribute("role", "menuitem"); button.textContent = label; if (active) button.classList.add("checked");
       // mousedown 不搶焦點，畫布上編輯中的文字選取範圍才不會消失。
@@ -7610,9 +8256,24 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
     const s = state(), picker = $("#backgroundPicker"); picker.replaceChildren();
     for (const theme of C.THEMES) {
       const button = document.createElement("button"); button.type = "button"; button.className = "background-option"; button.dataset.theme = theme.id; button.setAttribute("aria-pressed", String(theme.id === s.theme)); button.setAttribute("aria-label", `使用${theme.label}背景`);
-      const thumb = document.createElement("img"); thumb.src = assetPath(backgroundFile(activeId, theme)); thumb.alt = ""; thumb.draggable = false;
+      const thumb = document.createElement("img"); thumb.src = assetPath(PMAXBackgrounds.file(theme.id,layoutFor(activeId))); thumb.alt = ""; thumb.draggable = false;
       const label = document.createElement("span"); label.textContent = theme.label; button.append(thumb, label);
-      button.addEventListener("click", () => { state().theme = theme.id; state().logo = C.validLogo(theme.id, state().logo); markEdited(); drawAssetControls(); drawImageFields(); drawSheetTabs(); renderBoard(activeId); updateStatus(); }); picker.append(button);
+      button.addEventListener("click", () => {
+        const ids=visibleIds();
+        if(!ids.length||ids.every(id=>state(id).theme===theme.id))return;
+        for(const item of cards.values())item.interaction?.flush?.();
+        for(const id of ids){
+          const target=state(id);
+          target.theme=theme.id;
+          target.logo=C.validLogo(theme.id,target.logo);
+          target.manual=true;
+          target.supplied=true;
+        }
+        persist({group:"background:"+currentId,label:"切換本頁簽背景"});
+        drawAssetControls();drawImageFields();drawSheetTabs();
+        for(const id of cards.keys())renderBoard(id);
+        updateStatus();
+      }); picker.append(button);
     }
     const theme = themeFor(s), select = $("#logoSelect"); select.replaceChildren();
     C.LOGOS.filter(logo => theme.logos.includes(logo.id)).forEach(logo => select.append(new Option(logo.label, logo.id)));
@@ -7686,18 +8347,18 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
       .finally(()=>{drop.classList.remove("busy");drawProductSlots();});
   }
   // 情境圖相框內的商品大小與位置，依圖片記錄；同頁簽連動的同一張圖一起更新。
-  const sceneZoomOpen=new Set();
   function sceneView(s,role,asset){const v=s?.sceneViews?.[role],ref=C.imageName(asset?.name||s?.images?.[role]||"",true);return v&&ref&&v.ref===ref?{zoom:Number(v.zoom)||1,x:Number(v.x)||0,y:Number(v.y)||0}:{zoom:1,x:0,y:0};}
   function setSceneView(ctx,source,role,view){
     const ref=C.imageName(source.images[role]||"",true);if(!ref)return;
     const clean={ref,zoom:Math.max(.5,Math.min(3,Number(view.zoom)||1)),x:Math.max(-1,Math.min(1,Number(view.x)||0)),y:Math.max(-1,Math.min(1,Number(view.y)||0))};
+    const previous=sceneView(source,role);if(["zoom","x","y"].every(key=>Math.abs(previous[key]-clean[key])<.0005))return;
     const targets=[[source,role]];
     if(source.layoutLinked!==false)for(const target of Object.values(ctx.states)){
       if(target===source||target.layoutLinked===false||(source.brandName&&target.brandName&&target.brandName!==source.brandName))continue;
       for(const r of ["product1","product2","product3"])if(C.imageName(target.images?.[r]||"",true)===ref)targets.push([target,r]);
     }
     for(const [target,r]of targets){target.sceneViews||={};if(clean.zoom===1&&!clean.x&&!clean.y)delete target.sceneViews[r];else target.sceneViews[r]={...clean};target.manual=true;}
-    persist({group:"scene-view:"+role,merge:true,label:"放大縮小情境圖"});
+    persist({group:"scene-view:"+role,merge:false,label:"調整情境圖"});
     if(context()===ctx){for(const id of cards.keys())renderBoard(id);drawImageFields();}
   }
   function drawImageFields() {
@@ -7709,8 +8370,9 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
       return asset?.product&&PMAXProducts.mode(state(),role,asset)!=="person";
     });
     for (const role of roles) {
+      if(role==="vendor")continue; // Brand LOGO is managed in the left upload/edit section.
       const ref=state().images[role];
-      if(!ref&&(!assets.length||role==="vendor"||role==="person"))continue;
+      if(!ref&&(!assets.length||role==="person"))continue;
       const row = document.createElement("div"); row.className = "image-field";row.dataset.imageRole=role;
       const label = document.createElement("label"); label.htmlFor = "image-" + role + "-picker"; label.textContent = roleLabels[role];
       const wrap = document.createElement("div"); wrap.className = "select-wrap";
@@ -7725,9 +8387,16 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
           else {const ctx=contexts.find(c=>c.id===targetContext);if(ctx){PMAXProducts.link(ctx.states,targetState,role,LAYOUTS,assets,{type:'edit'});persist();}}
         },{
           displayProduct:cards.get(targetId)?.productItems?.[role]?.displayProduct,
-          sceneView:sceneView(targetState,role,asset),sceneZoomOpen:sceneZoomOpen.has(role),
-          onSceneZoomToggle:open=>{if(open)sceneZoomOpen.add(role);else sceneZoomOpen.delete(role);},
-          onSceneView:view=>{const ctx=contexts.find(c=>c.id===targetContext);if(ctx)setSceneView(ctx,targetState,role,view);},
+          onSceneEdit:async()=>{
+            const ctx=contexts.find(c=>c.id===targetContext),source=ctx?.states[targetId];if(source!==targetState||!asset?.product)return;
+            const original=PMAXProducts.entry(source,role,asset).product,ref=source.images[role];
+            await PMAXStaticAssets.ensure(["情境圖.PNG"]);
+            const view=await PMAXSceneEditor.open({product:original,templateSrc:assetPath("情境圖.PNG"),view:sceneView(source,role,asset)});
+            if(!view)return;
+            if(!contexts.includes(ctx)||ctx.states[targetId]!==source||source.images[role]!==ref||PMAXProducts.entry(source,role,asset).product!==original)throw new Error("圖片已變更，請重新開啟情境圖編輯器。");
+            await PMAXImagePresentation.getPresentation(original,{mode:"scene",templateSrc:assetPath("情境圖.PNG"),angle:PMAXProducts.sceneAngle(LAYOUTS[source.layoutId],role),...view});
+            setSceneView(ctx,source,role,view);
+          },
           onMode:async({mode})=>{
             const operation=importQueue.then(async()=>{
               const ctx=contexts.find(c=>c.id===targetContext),source=ctx?.states[targetId];if(!source)return;
@@ -7979,7 +8648,7 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
     if(notice)product.meta.importNotice=notice;
     return product;
   }
-  async function registerImage(file,{isolated=false,kind="product"}={}) {
+  async function registerImage(file,{isolated=false,kind="product",detached=false}={}) {
     const imageFile = /\.psd$/i.test(file.name) ? await PMAXPSD.toBlob(file) : file;
     const url = await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error("圖片讀取失敗："+file.name));reader.readAsDataURL(imageFile);});
     // Prepare successfully before changing the asset list or any assigned slot.
@@ -7988,6 +8657,7 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
     if(isolated){let serial=1;const ext=name.match(/\.[^.]+$/)?.[0]||"",base=ext?name.slice(0,-ext.length):name;while(assets.some(a=>C.imageName(a.name,true)===C.imageName(name,true)))name=base+"_替換"+(serial++)+ext;}
     const existing = assets.findIndex(a => C.imageName(a.name,true) === C.imageName(name,true));
     const asset = { name, url, product };
+    if(detached)return asset;
     if (existing >= 0) { uploadWarnings.push("同檔名圖片已更新，以「"+file.name+"」為準（不比對副檔名）。"); assets.splice(existing,1,asset); } else assets.push(asset);
     return asset;
   }
@@ -8006,8 +8676,7 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
     const button = $("#uploadBtn") || document.createElement("button"); button.disabled = true; button.textContent = "正在讀取…"; errorMessage = ""; uploadWarnings = [];
     try {
       const workbooks = files.filter(file => /\.(xlsx|xlsm|csv|tsv|xls)$/i.test(file.name));
-      const knownStatic=new Set(PMAXStaticAssets.knownFiles.map(name=>name.normalize("NFKC").toLowerCase().trim()));
-      const staticFiles=files.filter(file=>knownStatic.has(file.name.normalize("NFKC").toLowerCase().trim()));
+      const staticFiles=files.filter(file=>PMAXStaticAssets.isKnownFile(file));
       const images = files.filter(file => /\.(png|jpe?g|webp|gif|svg|psd)$/i.test(file.name)&&!staticFiles.includes(file));
       const others = files.filter(file => !workbooks.includes(file) && !images.includes(file)&&!staticFiles.includes(file));
       if(staticFiles.length){await PMAXStaticAssets.load(staticFiles);preparedLogos.clear();PMAXShadowMask.clear();PMAXImagePresentation.clearTemplates();}
@@ -8122,7 +8791,18 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
   let lastDownloadUrl=null;
   function downloadBlob(blob,filename){if(lastDownloadUrl)URL.revokeObjectURL(lastDownloadUrl);const url=URL.createObjectURL(blob),link=document.createElement("a");lastDownloadUrl=url;link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();return url;}
   function downloadStatus(message,error=false){const status=$("#downloadStatus");status.hidden=false;status.textContent=message;status.classList.toggle("error",error);}
-  function requiredStaticFiles(){return [...new Set(visibleIds().flatMap(id=>{const source=state(id),files=[backgroundFile(id,themeFor(source)),logoFor(source).file];if(["product1","product2","product3"].some(role=>PMAXProducts.mode(source,role,roleMatch(source,role).asset)==="scene"))files.push("情境圖.PNG");return files;}))];}
+  function requiredStaticFiles(){
+    // Include every tab and every table variant, so an exported snapshot can
+    // still toggle tables when reopened without the original img/ folder.
+    const files=new Set();
+    for(const ctx of contexts)for(const id of idsFor(ctx)){
+      const source=ctx.states[id],layout=LAYOUTS[source.layoutId||id.split("__")[0]];
+      for(const file of Object.values(PMAXBackgrounds.variants(source.theme,layout)))files.add(file);
+      files.add(logoFor(source).file);
+      if(["product1","product2","product3"].some(role=>PMAXProducts.mode(source,role,roleMatch(source,role).asset)==="scene"))files.add("情境圖.PNG");
+    }
+    return [...files];
+  }
   let exporting=false;
   function idsFor(ctx){return ctx.visibleIds||(ctx.imported?Object.keys(ctx.states).filter(id=>ctx.states[id].supplied):C.ORDER);}
   async function downloadAll(){
@@ -8192,7 +8872,7 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
     for(const item of cards.values())item.interaction?.dispose();
     for(const asset of assets)if(asset.url.startsWith("blob:"))URL.revokeObjectURL(asset.url);
     assets.splice(0,assets.length,...restored.assets);
-    PMAXStaticAssets.restore(restored.project.staticAssets||{});preparedLogos.clear();plateColors.clear();platedLogos.clear();PMAXShadowMask.clear();PMAXImagePresentation.clearTemplates();
+    PMAXStaticAssets.restore(restored.project.staticAssets||{});preparedLogos.clear();plateColors.clear();platedLogos.clear();PMAXLogoFrame.clear();PMAXShadowMask.clear();PMAXImagePresentation.clearTemplates();
     const project=restored.project;contexts=project.contexts;currentId=project.currentId;activeId=project.activeId;bookName=project.bookName||"";sourceMeta=project.sourceMeta||{};showGuides=project.showGuides!==false;
     errorMessage="";uploadWarnings=repairWarnings;
     if(!contexts.some(c=>c.id===currentId))currentId=contexts[0].id;
@@ -8238,7 +8918,7 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
   // ── Start screen: 1) pick a background 2) upload product images → a new
   // seller tab with all five sizes, opened by the Add placement button.
   const startScreen=$("#startScreen");let startTheme=null,startFiles=[],startBusy=false,startClosable=false;
-  const startBackground=theme=>assetPath(`${theme.prefix}PMAX1200x628背景圖.png`);
+  const startBackground=theme=>assetPath(PMAXBackgrounds.file(theme.id,LAYOUTS.PMAX1200x628));
   function vendorTabName(theme){const used=new Set(contexts.map(ctx=>ctx.name));if(!used.has(theme.label))return theme.label;let n=2;while(used.has(theme.label+" "+n))n++;return theme.label+" "+n;}
   function createVendorContext(theme){
     const name=vendorTabName(theme),states={};
@@ -8293,7 +8973,7 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
   function clearStartFiles(){for(const entry of startFiles)if(entry.url)URL.revokeObjectURL(entry.url);startFiles=[];}
   function openStart({closable=true}={}){
     if(startBusy)return;
-    closeImagePicker();closeBrandMenu();
+    closeImagePicker();
     startClosable=closable;startTheme=null;clearStartFiles();$("#startProgress").textContent="";$("#startClose").hidden=!closable;
     drawStartThemes();startScreen.hidden=false;$(".topbar").inert=true;$(".workspace").inert=true;
     setStartStep(1);
@@ -8325,7 +9005,7 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
   }
   $("#addTabBtn").addEventListener("click",()=>openStart({closable:true}));
   const resetDialog=$("#resetDialog");
-  $("#resetAllBtn").addEventListener("click",()=>{closeImagePicker();closeBrandMenu();resetDialog.showModal();$("#resetCancel").focus();});
+  $("#resetAllBtn").addEventListener("click",()=>{closeImagePicker();resetDialog.showModal();$("#resetCancel").focus();});
   $("#resetCancel").addEventListener("click",()=>resetDialog.close());
   resetDialog.addEventListener("click",event=>{if(event.target===resetDialog&&!resetting)resetDialog.close();});
   resetDialog.addEventListener("cancel",event=>{if(resetting)event.preventDefault();});
@@ -8388,18 +9068,18 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
       {id:"welcome",title:"從第一個版位開始",body:"跟著示範游標，從新增版位到下載成品。教學會暫時顯示完整範例，亮起的區域讓你對照操作與畫布結果。可隨時暫停、重播或跳步；結束後回到你原本的作品。",demo:"welcome",target:activeCanvas},
       {id:"add",title:"1　新增版位",body:"按左側實橘色的「新增版位」，選擇背景，再上傳最多 3 張商品圖。也可以先進畫布、稍後補圖。每個自建頁簽會建立 5 種尺寸。",target:target("#addTabBtn"),demo:"add"},
       {id:"tabs",title:"切換頁簽與畫布",body:"頁簽位於中間畫布上方；白底、橘色上緣代表目前頁簽，下方整組畫布會隨之切換。點選其中一張畫布後，右側工具會對應這張畫布。頁簽維持單排；名稱省略時，停留游標可看完整名稱。",target:target(".sheet-switcher"),demo:"sheets",missing:"新增第一個版位後，頁簽才會出現在畫布上方。"},
-      {id:"background",title:"切換背景與輔助框",body:"左側「切換背景」有全站、商城、蝦皮直營三種選擇，會更新目前選取的畫布。「顯示商品／人物位置框」方便確認預設區域，輔助框不會出現在下載圖片中。",target:target("#backgroundSection"),demo:"background",missing:"先新增版位，才會顯示背景選擇。"},
+      {id:"background",title:"切換背景與輔助框",body:"左側「切換背景」有全站、商城、蝦皮直營／當日到貨三種選擇，會更新目前頁簽的全部畫布；即使某張畫布已設為獨立編輯，背景仍會一起切換。台子旁的 ＋／− 會同步本頁簽的連動畫布；獨立編輯則只改這張。「顯示商品／人物位置框」方便確認預設區域，輔助框不會出現在下載圖片中。",target:target("#backgroundSection"),demo:"background",missing:"先新增版位，才會顯示背景選擇。"},
       {id:"upload",title:"2　上傳商品圖片",body:"點擊或拖曳圖片到左側「商品圖片」，依序填入空格，每個版位最多 3 張。支援 PNG、JPG、WEBP、GIF、SVG、PSD。上傳完成後，右側才會出現對應圖片的編輯工具。",target:target("#productSection"),demo:"upload",missing:"先新增版位，才會顯示商品上傳區。"},
-      {id:"brand",title:"3　上傳品牌 LOGO",body:"上傳 1 張品牌 LOGO 後，才會出現加白底、變白與變黑選項。按 LOGO 旁的「編輯」可裁切、加圓邊和底色；變白或變黑只改 LOGO 本體的顏色。",target:target("#brandLogoSection"),demo:"brand",missing:"先新增版位，再上傳品牌 LOGO，即可使用相關選項。"},
+      {id:"brand",title:"3　上傳品牌 LOGO",body:"選好檔案後，先在浮動視窗選方形或橫式，用滾輪縮放、按住左鍵拖曳；可開啟圓邊和底色。按確認才放進畫布，取消保留原狀。之後才出現加白底、變白與變黑選項。要再次調整，按 LOGO 縮圖旁的「編輯」重開同一視窗。",target:target("#brandLogoSection"),demo:"brand",missing:"先新增版位，再上傳品牌 LOGO，即可使用相關選項。"},
       {id:"platform",title:"平台 LOGO 用在哪裡？",body:"平台 LOGO 代表投放通路，與你上傳的品牌 LOGO 不同。蝦皮直營背景可選直營、3C 家電或當日到貨，會更新本頁簽所有適用畫布。全站、商城使用固定 LOGO，因此不顯示選單。",target:target("#platformLogoSection"),demo:"logo",missing:"目前背景不需要選擇平台 LOGO；切到蝦皮直營背景才會顯示此功能。"},
       {id:"copy",title:"4　編輯主標與副標",body:"在左側輸入文案、調整字色，或在畫布文字上雙擊編輯。自建頁簽的連動畫布會同步文案。完成輸入後會檢查用語，文字過長時會提示縮短。",target:target("#copySection"),demo:"text",missing:"新增版位後，左側會出現文案編輯。"},
       {id:"transform",title:"移動、四角縮放與旋轉",body:"在畫布商品上按住滑鼠左鍵拖曳可移動。選取商品後，拖曳四個角點等比例縮放；拖曳上方的 ↻ 旋轉。右側「位置與大小」也可用方向鍵微調或輸入角度，按 Enter 或離開角度欄位即套用。",target:activeCanvas,demo:"transform",missing:"先上傳商品圖片，畫布上才會出現可操作的商品。"},
       {id:"wheel",title:"用滑鼠滾輪放大、縮小",body:"把游標移到畫布商品上，滾輪向上滾動會放大、向下會縮小，不需要先按其他按鈕。縮放範圍為 20%～300%；右側拉桿可查看與調整比例。",target:activeCanvas,demo:"wheel",missing:"上傳商品後，將游標停在畫布商品上，即可使用滾輪。"},
-      {id:"swap",title:"按住左鍵拖拉，交換商品",body:"同一張畫布至少有 2 張商品時，按住其中一張的滑鼠左鍵，拖到另一個商品格。看到橘黃色框與「放開交換商品」提示後放開，兩張商品就會交換。沒有出現提示時，只會移動商品。",target:activeCanvas,demo:"swap",missing:"先新增版位並上傳至少 2 張商品圖片，即可練習交換。"},
+      {id:"swap",title:"按住左鍵拖拉，交換商品",body:"同一張畫布至少有 2 張商品時，按住其中一張的滑鼠左鍵，拖到另一張商品本體上。看到貼齊商品本體的橘黃色框與「放開交換商品」提示後放開，兩張商品就會交換。沒有出現提示時，只會移動商品。",target:activeCanvas,demo:"swap",missing:"先新增版位並上傳至少 2 張商品圖片，即可練習交換。"},
       {id:"tools",title:"右側工具，依用途分區",body:"點選畫布商品，右側會捲到它的工具。「更換圖片／編輯圖片」處理素材；「位置與大小」集中縮放、移動、旋轉。「還原位置與大小」只還原位置與比例；「還原圖片編輯」才會還原裁切、去背、旋轉與陰影。",target:productRow,demo:"products",missing:"上傳商品後，右側才會出現圖片工具。"},
       {id:"link",title:"連動或單獨調整",body:"畫布右上鎖頭關閉時，同頁簽、同品牌的對應商品會跨尺寸連動。想只調整一張畫布，先按鎖頭切成「獨立編輯」。再按一次恢復連動，之後的編輯會繼續同步。",target:()=>cards.get(activeId)?.lock,demo:"link",missing:"新增版位後，各畫布右上角會顯示連動鎖頭。"},
-      {id:"modes",title:"切換圖片呈現",body:"右側「圖片呈現」可選商品圖或情境圖：商品圖保留商品外觀；情境圖套入拍立得相框並依版位傾斜。選了情境圖後，按實橘色「放大縮小情境圖」可調整相框內商品的大小與位置。要回復一般呈現，點「商品圖」即可。",target:()=>productRow()?.querySelector('[data-product-group="mode"]'),demo:"modes",missing:"上傳商品後，才會顯示圖片呈現按鈕。"},
-      {id:"shadow",title:"開關與調整陰影",body:"在商品工具的「陰影」區開啟顯示，再按「調整陰影」設定方向、位移、寬度、長度與顏色。有白／灰色底台的背景，可用上方「陰影限制在白色底台」。人物圖不使用陰影，相關工具會隱藏。",target:()=>productRow()?.querySelector('[data-product-group="shadow"]'),demo:"shadow",missing:"上傳一般商品或情境圖後，才會出現陰影工具；人物圖不顯示。"},
+      {id:"modes",title:"切換圖片呈現",body:"右側「圖片呈現」可選商品圖或情境圖：商品圖保留商品外觀；情境圖套入拍立得相框並依版位傾斜。按實橘色「調整情境圖」開啟浮動編輯器，用滾輪縮放、按住左鍵拖曳裁切。確認後才同步到畫布；取消保留原狀。要回復一般呈現，點「商品圖」即可。",target:()=>productRow()?.querySelector('[data-product-group="mode"]'),demo:"modes",missing:"上傳商品後，才會顯示圖片呈現按鈕。"},
+      {id:"shadow",title:"開關與調整陰影",body:"在商品工具的「陰影」區開啟顯示，再按「調整陰影」設定方向、位移、寬度、長度與顏色。全站與商城背景可用上方「影子只落在檯面與地板」，避開檯子側面。人物圖不使用陰影，相關工具會隱藏。",target:()=>productRow()?.querySelector('[data-product-group="shadow"]'),demo:"shadow",missing:"上傳一般商品或情境圖後，才會出現陰影工具；人物圖不顯示。"},
       {id:"history",title:"上一步、下一步與本機暫存",body:"右上角「上一步／下一步」可復原或重做，也支援 Ctrl／⌘＋Z、Ctrl／⌘＋Shift＋Z。編輯會儲存在目前瀏覽器，留意儲存狀態；要換電腦繼續，請下載暫存檔。",target:target(".canvas-actions"),demo:"history"},
       {id:"download",title:"下載所有頁簽的成品",body:"按右下「下載全部版位圖片＋暫存檔」，會將所有頁簽圖片分資料夾收進 ZIP，並附一份完整暫存檔。畫面預覽縮小不影響輸出原尺寸。更詳細的圖片編輯與操作速查，都在上方「說明書」。",target:target("#downloadAllBtn"),demo:"download",missing:"新增版位後，才會顯示下載按鈕。"}
     ];
@@ -8408,7 +9088,7 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
     const manualDialog=$("#manualDialog");
     let tutorial;
     const manual=PMAXManual.create({dialog:manualDialog,steps,startTour:index=>tutorial?.start(index)});
-    $("#manualBtn").addEventListener("click",()=>{if(HELP_LINKS.manual){window.open(HELP_LINKS.manual,"_blank","noopener");return;}closeImagePicker();closeBrandMenu();manual.open();});
+    $("#manualBtn").addEventListener("click",()=>{if(HELP_LINKS.manual){window.open(HELP_LINKS.manual,"_blank","noopener");return;}closeImagePicker();manual.open();});
     $("#videoBtn").hidden=!HELP_LINKS.video;
     $("#videoBtn").addEventListener("click",()=>{if(HELP_LINKS.video)window.open(HELP_LINKS.video,"_blank","noopener");else toast("教學影片尚未提供連結；可先使用「使用教學」互動導覽或「說明書」。");});
 
@@ -8485,12 +9165,12 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
     function demoSwitch(index){showContext(contexts[index].id,{record:false});reveal(activeCanvas());tutorial.refresh();}
     function playDemo(step,signal){
       const root=document.getElementById('pmax-tutorial-root'),cursor=root.querySelector('.pmt-live-cursor'),caption=root.querySelector('.pmt-live-caption'),progress=root.querySelector('.pmt-live-track i'),stateLabel=root.querySelector('.pmt-live-state');
-      root.dataset.concept=String(['add','restore','download'].includes(step.id));
+      root.dataset.concept=String(['add','restore','download','brand','modes'].includes(step.id));
       root.querySelector('.pmt-pause').disabled=motionQuery.matches;
       const control=key=>()=>productRow()?.querySelector('[data-product-action="'+key+'"]');
       const stage=()=>activeCanvas(),product=()=>activeProduct();
       const phases=[],add=(label,target,enter=()=>{},frame=null,duration=1800,gesture='click')=>phases.push({label,target,enter,frame,duration,gesture});
-      const switchBackground=id=>{state().theme=id;state().logo=C.validLogo(id,state().logo);renderDemo();};
+      const switchBackground=id=>{for(const s of Object.values(context().states)){s.theme=id;s.logo=C.validLogo(id,s.logo);}renderDemo();};
       if(step.id==='welcome'){
         add('這是一份完整範例：商品、品牌與活動文案。',stage,()=>{},null,2200,'look');
         add('同一份素材，自動排成 5 種尺寸。',()=>$('#sheetTabs'),()=>{},null,2200,'look');
@@ -8501,14 +9181,16 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
         add('點「週末好物・直營」，下方整組畫布一起切換。',()=>$('#sheetTabs .sheet-tab-wrap:last-child .sheet-tab'),()=>demoSwitch(1));
         add('再切回「日常選物・全站」，回到這組作品。',()=>$('#sheetTabs .sheet-tab'),()=>demoSwitch(0));
       }else if(step.id==='background'){
-        add('選商城背景，商品與文案繼續保留。',()=>$('#backgroundPicker [data-theme="mall"]'),()=>switchBackground('mall'));
-        add('切回全站，背景與平台標誌同步更新。',()=>$('#backgroundPicker [data-theme="all"]'),()=>switchBackground('all'));
+        add('選商城背景，此頁簽的全部尺寸一起切換。',()=>$('#backgroundPicker [data-theme="mall"]'),()=>switchBackground('mall'));
+        add('切回全站，全部尺寸與平台標誌同步更新。',()=>$('#backgroundPicker [data-theme="all"]'),()=>switchBackground('all'));
         add('開啟位置框，確認商品與人物的預設區域。',()=>$('#guideToggle'),()=>{showGuides=true;$('#guideToggle').checked=true;for(const item of cards.values())item.board.classList.remove('hide-guides');});
       }else if(step.id==='upload'){
         add('選取三張商品圖，按順序放進商品格。',()=>$('#productDrop'),()=>{},null,1400);
         media.samples.forEach((asset,i)=>add('商品 '+(i+1)+'：'+asset.name.replace(/\.png$/,''),()=>document.querySelectorAll('.pmt-upload-samples img')[i],()=>{for(const s of Object.values(context().states))s.images['product'+(i+1)]=asset.name;for(const id of cards.keys())renderBoard(id);drawEditor();},p=>{const node=cards.get(activeId)?.board.querySelector('[data-canvas-product-role="product'+(i+1)+'"]');if(node)node.style.opacity=String(.3+.7*Math.min(1,p*3));},1500,'look'));
       }else if(step.id==='brand'){
-        add('品牌上傳後，顯示白底與顏色選項。',()=>$('#brandLogoList'),()=>{},null,1800,'look');
+        add('選檔後先開浮動視窗：選方／橫、圓邊底色，再用滾輪和拖曳調整。',()=>$('#brandLogoDrop'),()=>{},null,3000,'look');
+        add('按確認後，LOGO 才放上畫布，並顯示顏色選項。',()=>$('#brandLogoList'),()=>{},null,2100,'look');
+        add('需要再調整時，按縮圖旁的「編輯」，帶入上次的設定。',()=>$('#brandLogoList .brand-logo-edit'),()=>{},null,2200,'look');
         add('變黑：只改 LOGO 顏色，透明背景保持透明。',()=>$('#vendorBlackLogo'),()=>{state().vendorTint='black';drawAssetControls();renderBoard(activeId);});
         add('變白：適合目前的深色背景。',()=>$('#vendorWhiteLogo'),()=>{state().vendorTint='white';drawAssetControls();renderBoard(activeId);});
       }else if(step.id==='platform'){
@@ -8527,8 +9209,8 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
         add('右側縮放拉桿會同步顯示比例。',()=>productRow()?.querySelector('.product-zoom'),()=>{},null,1600,'look');
       }else if(step.id==='swap'){
         let dx=0,dy=0;
-        add('按住商品 1，拖向商品 2。',product,()=>{const a=cards.get(activeId).productItems.product1.frame,b=cards.get(activeId).productItems.product2.frame;dx=b.x+b.width/2-a.x-a.width/2;dy=b.y+b.height/2-a.y-a.height/2;},p=>demoTransform({x:dx*p,y:dy*p}),2200,'drag');
-        add('出現「放開交換商品」時放開左鍵。',product,()=>{const item=cards.get(activeId),f=item.productItems.product2.frame,box=item.board.querySelector('.pmax-product-swap'),label=item.board.querySelector('.pmax-product-swap-label');if(box){Object.assign(box.style,{left:f.x+'px',top:f.y+'px',width:f.width+'px',height:f.height+'px'});box.hidden=false;}if(label){label.textContent='放開交換商品 1 ↔ 商品 2';label.style.left=f.x+'px';label.style.top=f.y+'px';label.hidden=false;}},null,1600,'drag');
+        add('按住商品 1，拖向商品 2。',product,()=>{const a=cards.get(activeId).interaction.bounds('product1'),b=cards.get(activeId).interaction.bounds('product2');dx=b.x+b.width/2-a.x-a.width/2;dy=b.y+b.height/2-a.y-a.height/2;},p=>demoTransform({x:dx*p,y:dy*p}),2200,'drag');
+        add('出現「放開交換商品」時放開左鍵。',product,()=>{const item=cards.get(activeId),f=item.interaction.bounds('product2'),box=item.board.querySelector('.pmax-product-swap'),label=item.board.querySelector('.pmax-product-swap-label');if(box){Object.assign(box.style,{left:f.x+'px',top:f.y+'px',width:f.width+'px',height:f.height+'px'});box.hidden=false;}if(label){label.textContent='放開交換商品 1 ↔ 商品 2';label.style.left=f.x+'px';label.style.top=f.y+'px';label.hidden=false;}},null,1600,'drag');
         add('交換完成：兩件商品回到各自的商品格。',stage,()=>{PMAXProducts.swap(state(),'product1','product2');renderDemo();},null,2400,'look');
       }else if(step.id==='tools'){
         add('選取商品，右側對應到這張圖片的工具。',product,()=>{},null,1300);
@@ -8541,7 +9223,8 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
       }else if(step.id==='modes'){
         add('商品圖：保留原本的商品外觀。',()=>productRow()?.querySelector('[data-product-mode="product"]'),()=>demoMode('product'));
         add('情境圖：套入相框，依版型傾斜。',()=>productRow()?.querySelector('[data-product-mode="scene"]'),()=>demoMode('scene'),null,2400);
-        add('人物圖：示範置中、置前，並關閉陰影。',()=>productRow()?.querySelector('[data-product-mode="person"]'),()=>demoMode('person'),null,2400);
+        add('按「調整情境圖」：浮動視窗中用滾輪縮放、按住左鍵拖曳裁切。',control('scene-edit'),()=>{},null,3200,'look');
+        add('確認後才套用；取消保留原狀。',control('scene-edit'),()=>{},null,2100,'look');
         add('點商品圖，恢復一般呈現。',()=>productRow()?.querySelector('[data-product-mode="product"]'),()=>demoMode('product'));
       }else if(step.id==='shadow'){
         add('關閉陰影，商品本體仍然保留。',control('shadow-toggle'),()=>setDemoProduct(media.noShadow),null,2100);

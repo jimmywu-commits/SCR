@@ -1,0 +1,73 @@
+<div id="podium-icon-demo" aria-label="檯子操作圖示提案">
+<style>
+#podium-icon-demo{color-scheme:light dark;font-family:Arial,"Microsoft JhengHei",sans-serif}
+#podium-icon-demo .scr-concept{--hint-size:22px;--hint-stroke:1.6;--ink:light-dark(#32414b,#e4ebef);--surface:light-dark(#fff,#25282e);--edge:light-dark(#e5e9ed,#424850);--subtle:light-dark(#697b87,#b8c5cf);padding:22px 18px;color:var(--ink)}
+#podium-icon-demo .mock-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#podium-icon-demo .podium-sample{min-width:0;background:var(--surface);border:1px solid var(--edge);border-radius:14px;overflow:hidden}
+#podium-icon-demo .sample-heading{padding:15px 14px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:500}
+#podium-icon-demo .state-label{color:var(--subtle);font-size:12px}
+#podium-icon-demo .scene{height:228px;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(147deg,#ee4d2d 0%,#ff714f 60%,#ffb196 60.4%,#ff8e6d 73%,#ffd0bc 73.4%,#ffb69c 100%)}
+#podium-icon-demo .ground{position:absolute;inset:auto 0 0;height:59px;background:linear-gradient(#e5e7e7,#f5f5f4)}
+#podium-icon-demo .pedestal{position:absolute;width:56%;height:64px;left:22%;bottom:26px;overflow:visible;opacity:1;transform:translateY(0);transition:opacity .2s ease,transform .3s ease}
+#podium-icon-demo .podium-sample[data-present="false"] .pedestal{opacity:0;transform:translateY(10px)}
+#podium-icon-demo .pedestal .top{fill:#fafcfc}
+#podium-icon-demo .pedestal .front{fill:#d4dadd}
+#podium-icon-demo .pedestal .side{fill:#e6ebec}
+#podium-icon-demo .object{position:absolute;left:calc(50% - 26px);bottom:83px;width:52px;height:91px;transition:transform .32s cubic-bezier(.2,.65,.3,1);filter:drop-shadow(3px 5px 3px #4c3a2425)}
+#podium-icon-demo .podium-sample[data-present="false"] .object{transform:translateY(56px)}
+#podium-icon-demo .bottle-cap{position:absolute;width:30px;height:20px;left:11px;top:0;border-radius:4px 4px 1px 1px;background:linear-gradient(90deg,#a3b5b0,#dce4df,#849e94)}
+#podium-icon-demo .bottle-body{position:absolute;inset:17px 0 0;border-radius:10px 10px 11px 11px;background:linear-gradient(90deg,#5f827a,#98b2a8 58%,#688b7f)}
+#podium-icon-demo .podium-sample[data-side="right"] .bottle-body{background:linear-gradient(90deg,#b37348,#e6b586 58%,#c88f5f)}
+#podium-icon-demo .bottle-body::after{content:"DAYLIFE";display:grid;place-items:center;position:absolute;left:7px;right:7px;top:22px;height:32px;background:#f7f4e9;color:#325147;font-size:7px;letter-spacing:.25px}
+#podium-icon-demo .stage-control{position:absolute;bottom:55px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin:0;padding:7px 4px;border:0;background:transparent;color:#fff;font:inherit;-webkit-tap-highlight-color:transparent}
+#podium-icon-demo .podium-sample[data-side="left"] .stage-control{left:6px}
+#podium-icon-demo .podium-sample[data-side="right"] .stage-control{right:6px;flex-direction:row-reverse}
+#podium-icon-demo .platform-cue{width:var(--hint-size);height:22px;flex:none;fill:none;color:#793b27;stroke:currentColor;stroke-width:var(--hint-stroke);stroke-linecap:round;stroke-linejoin:round;filter:none}
+#podium-icon-demo .podium-sample[data-present="false"] .platform-cue{stroke-dasharray:3 2.5}
+#podium-icon-demo .sign{width:29px;height:29px;display:grid;place-items:center;flex:none;border:2px solid #fff;border-radius:50%;background:#ee4d2d;box-shadow:0 2px 6px #aa3b2429;transition:transform .16s ease}
+#podium-icon-demo .sign svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+#podium-icon-demo .stage-control:hover .sign{transform:scale(1.08)}
+#podium-icon-demo .stage-control:active .sign{transform:scale(.94)}
+#podium-icon-demo .verb{display:none}
+#podium-icon-demo .sample-footer{min-height:42px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--subtle);padding:8px;box-sizing:border-box}
+#podium-icon-demo .scr-concept[data-design="integrated"] .stage-control{min-width:62px;gap:8px;padding:8px 10px;border:1px solid #fff;border-radius:10px;color:#c9472d;background:#fff9f6;box-shadow:0 3px 9px #a9472526;opacity:.55;transition:opacity .16s ease}
+#podium-icon-demo .scr-concept[data-design="integrated"] .stage-control:is(:focus-visible,:active){opacity:1}
+@media(hover:hover) and (pointer:fine){#podium-icon-demo .scr-concept[data-design="integrated"] .stage-control:hover{opacity:1}}
+@media(hover:none),(pointer:coarse){#podium-icon-demo .scr-concept[data-design="integrated"] .stage-control{opacity:1}}
+#podium-icon-demo .scr-concept[data-design="integrated"] .platform-cue{color:#c9472d;filter:none}
+#podium-icon-demo .scr-concept[data-design="integrated"] .sign{width:15px;height:22px;border:0;border-radius:0;box-shadow:none;background:transparent}
+#podium-icon-demo .scr-concept[data-design="integrated"] .podium-sample[data-present="false"] .platform-cue{stroke-dasharray:none}
+@media(max-width:540px){#podium-icon-demo .mock-pair{grid-template-columns:1fr}#podium-icon-demo .scr-concept{padding:18px 8px}#podium-icon-demo .scene{height:204px}}
+@media(pointer:coarse){#podium-icon-demo .stage-control{min-height:48px}}
+@media(prefers-reduced-motion:reduce){#podium-icon-demo .pedestal,#podium-icon-demo .object,#podium-icon-demo .sign,#podium-icon-demo .scr-concept[data-design="integrated"] .stage-control{transition:none}}
+</style>
+<div class="viz-dotted-background" aria-label="檯子提示設計">
+<section aria-label="整合按鈕，預設半透明"><div class="scr-concept" data-design="integrated" aria-label="整合按鈕設定"></div></section>
+</div>
+<template id="podium-sample-template">
+<section class="podium-sample" data-present="true">
+<div class="sample-heading"><span class="side-label">左檯</span><span class="state-label" aria-live="polite">顯示中</span></div>
+<div class="scene">
+<div class="ground" aria-hidden="true"></div>
+<svg class="pedestal" viewBox="0 0 180 64" preserveAspectRatio="none" aria-hidden="true"><path class="front" d="M5 18v25l85 18V35Z"></path><path class="side" d="M90 35v26l85-18V18Z"></path><path class="top" d="M5 18 90 3l85 15-85 17Z"></path></svg>
+<div class="object" aria-hidden="true"><div class="bottle-cap"></div><div class="bottle-body"></div></div>
+<button class="stage-control cursor-interaction" type="button" aria-label="移除左檯" data-tooltip="移除左檯"><svg class="platform-cue" viewBox="0 0 32 22" aria-hidden="true"><path d="m3 8 13-4 13 4-13 4L3 8Zm0 0v6l13 4 13-4V8M16 12v6"></path></svg><span class="sign" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12"></path><path class="plus-stroke" d="M10 4v12"></path></svg></span><span class="verb" aria-hidden="true">移除</span></button>
+</div>
+<div class="sample-footer"><span class="action-label">可移除檯子</span></div>
+</section>
+</template>
+<script>
+(()=>{
+const root=document.getElementById('podium-icon-demo'),template=document.getElementById('podium-sample-template');
+const designs=['integrated'];
+const state=Object.fromEntries(designs.map(key=>[key,{present:[true,false],size:22,stroke:1.6}]));
+const groups=new Map();
+function accept(saved){const data=saved?.privateContent;if(data?.demo!=='podium-icons-v1')return;for(const key of designs){const s=data.designs?.[key];if(!s)continue;if(Array.isArray(s.present)&&s.present.length===2&&s.present.every(v=>typeof v==='boolean'))state[key].present=s.present.slice();if(Number.isFinite(s.size))state[key].size=Math.max(18,Math.min(28,s.size));if(Number.isFinite(s.stroke))state[key].stroke=Math.max(1.2,Math.min(2.2,s.stroke));}}
+function save(){if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{demo:'檯子操作提示',styles:Object.fromEntries(designs.map(k=>[k,{iconSize:state[k].size,lineWidth:state[k].stroke}]))},privateContent:{demo:'podium-icons-v1',designs:state}}).catch(()=>{});}
+function render(key){const component=groups.get(key),settings=state[key];component.style.setProperty('--hint-size',settings.size+'px');component.style.setProperty('--hint-stroke',settings.stroke);component.querySelectorAll('.podium-sample').forEach((sample,i)=>{const present=settings.present[i],side=i?'右檯':'左檯',verb=present?'移除':'加回',button=sample.querySelector('button');sample.dataset.present=String(present);sample.querySelector('.state-label').textContent=present?'顯示中':'已移除';button.setAttribute('aria-label',verb+side);button.setAttribute('data-tooltip',verb+side);button.setAttribute('aria-pressed',String(present));sample.querySelector('.plus-stroke').style.display=present?'none':'';sample.querySelector('.verb').textContent=verb;sample.querySelector('.action-label').textContent='可'+verb+'檯子';});}
+accept(window.openai?.widgetState);
+for(const component of root.querySelectorAll('.scr-concept')){const key=component.dataset.design;groups.set(key,component);const pair=document.createElement('div');pair.className='mock-pair';['left','right'].forEach((side,i)=>{const sample=template.content.firstElementChild.cloneNode(true);sample.dataset.side=side;sample.querySelector('.side-label').textContent=i?'右檯':'左檯';sample.querySelector('button').addEventListener('click',()=>{state[key].present[i]=!state[key].present[i];render(key);save();});pair.append(sample);});component.append(pair);render(key);if(globalThis.Tweak){const tweak=new Tweak({container:component,onChange:()=>{render(key);save();}});tweak.addSlider(state[key],'size',{label:'線條圖示大小',min:18,max:28,unit:'px'});tweak.addSlider(state[key],'stroke',{label:'線條粗細',min:1.2,max:2.2,step:.1,unit:'px'});}}
+window.addEventListener('openai:set_globals',event=>{if(event.detail?.globals?.widgetState){accept(event.detail.globals.widgetState);for(const key of designs)render(key);}});
+})();
+</script>
+</div>
