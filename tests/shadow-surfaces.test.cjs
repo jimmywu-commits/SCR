@@ -181,3 +181,55 @@ test('background picker switches every canvas in the current tab, including an i
     console.log('Verified all five canvases switch together across all, mall, and day backgrounds, including an independent canvas and undo.');
   }finally{await app.close();}
 });
+
+test('first-entry tutorial temporarily replaces the chooser with realistic canvases and restores it on close',{skip:!chromePath,timeout:180000},async()=>{
+  const app=await browser();
+  const waitFor=async expression=>{for(let n=0;n<600;n++){if(await app.evaluate(expression))return;await delay(50);}throw new Error('UI did not become ready: '+expression);};
+  try{
+    await waitFor("!document.body.classList.contains('restoring-local')&&!document.querySelector('#startScreen').hidden");
+    assert.equal(await app.evaluate("document.querySelector('.start-pane:not([hidden]) h2').textContent"),'選擇背景');
+    await app.evaluate("document.querySelector('#startTutorial').click()");
+    await waitFor("document.querySelector('#pmax-tutorial-root')?.dataset.live==='true'&&!document.querySelector('#pmax-tutorial-root').hidden");
+    await waitFor("document.querySelectorAll('[data-canvas-product-role]').length>=3");
+    assert.equal(await app.evaluate("document.querySelector('#startScreen').hidden"),true,'Chooser must not cover the live tutorial');
+    assert.equal(await app.evaluate("new Set(Array.from(document.querySelectorAll('[data-canvas-product-role]'),node=>node.dataset.canvasProductRole)).size>=3"),true,'Tutorial canvas must contain three realistic products');
+    assert.match(await app.evaluate("document.querySelector('#pmt-title').textContent"),/新增版位/);
+
+    await app.evaluate(`(()=>{const select=document.querySelector('.pmt-jump'),option=Array.from(select.options).find(item=>item.textContent.includes('拿掉或加回舞台'));select.value=option.value;select.dispatchEvent(new Event('change',{bubbles:true}));})()`);
+    await waitFor("document.querySelector('#pmt-title').textContent==='拿掉或加回舞台'");
+    assert.equal(await app.evaluate("document.querySelectorAll('.stage-toggle').length>=2"),true);
+
+    await app.evaluate(`(()=>{const select=document.querySelector('.pmt-jump'),option=Array.from(select.options).find(item=>item.textContent.includes('商品圖、情境圖'));select.value=option.value;select.dispatchEvent(new Event('change',{bubbles:true}));})()`);
+    await waitFor("document.querySelector('#pmt-title').textContent.includes('調整情境圖')");
+    assert.match(await app.evaluate("document.querySelector('#pmt-body').textContent"),/25%～300%/);
+    await app.evaluate("document.querySelector('.pmt-close').click()");
+    await waitFor("document.querySelector('#pmax-tutorial-root').hidden&&!document.querySelector('#startScreen').hidden");
+    assert.equal(await app.evaluate("document.querySelector('.start-pane:not([hidden]) h2').textContent"),'選擇背景');
+    assert.equal(await app.evaluate("document.querySelector('.topbar').inert&&document.querySelector('.workspace').inert"),true,'Restored chooser must remain modal');
+    console.log('Verified first-entry chooser, realistic tutorial products, podium and scene-editor chapters, and modal restoration.');
+  }finally{await app.close();}
+});
+
+test('scene editor minus control reaches and persists the new 25% minimum',{skip:!chromePath,timeout:180000},async()=>{
+  const app=await browser();
+  const waitFor=async expression=>{for(let n=0;n<600;n++){if(await app.evaluate(expression))return;await delay(50);}throw new Error('UI did not become ready: '+expression);};
+  try{
+    await waitFor("!document.body.classList.contains('restoring-local')&&!document.querySelector('#startScreen').hidden");
+    await app.evaluate('('+prepareLiveProduct.toString()+')()');
+    await waitFor("document.querySelectorAll('[data-product-mode=scene]').length>0&&document.querySelector('#startScreen').hidden");
+    await app.evaluate("document.querySelector('[data-product-mode=scene]').click()");
+    await waitFor("document.querySelector('[data-product-action=scene-edit]')&&!document.querySelector('[data-product-action=scene-edit]').hidden");
+    await app.evaluate("document.querySelector('[data-product-action=scene-edit]').click()");
+    await waitFor("document.querySelector('#pmax-scene-editor')?.open");
+    await app.evaluate("for(let i=0;i<30;i++)document.querySelector('#pmax-scene-editor [data-action=smaller]').click()");
+    await waitFor("document.querySelector('#pmax-scene-editor output').textContent==='25%'");
+    assert.equal(await app.evaluate("document.querySelector('#pmax-scene-editor output').textContent"),'25%');
+    assert.equal(await app.evaluate("document.querySelector('#pmax-scene-editor [data-action=smaller]').disabled"),true);
+    await app.evaluate("document.querySelector('#pmax-scene-editor [data-action=confirm]').click()");
+    await waitFor("!document.querySelector('#pmax-scene-editor')&&document.querySelector('[data-product-action=scene-edit]')&&!document.querySelector('[data-product-action=scene-edit]').disabled");
+    await app.evaluate("document.querySelector('[data-product-action=scene-edit]').click()");
+    await waitFor("document.querySelector('#pmax-scene-editor')?.open&&document.querySelector('#pmax-scene-editor output').textContent==='25%'");
+    await app.evaluate("document.querySelector('#pmax-scene-editor [data-action=cancel]').click()");
+    console.log('Verified scene editor reaches, disables at, and persists the 25% minimum.');
+  }finally{await app.close();}
+});

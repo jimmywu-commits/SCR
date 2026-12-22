@@ -483,12 +483,6 @@
 #pmax-tutorial-root .pmt-demo-save{position:absolute;left:6%;right:6%;top:17px;display:flex;flex-direction:column;align-items:center;gap:3px}
 #pmax-tutorial-root .pmt-demo-save>i{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#234b40;color:#7cddbc;font-size:19px;font-style:normal;animation:pmt-route 3s ease-in-out infinite}
 #pmax-tutorial-root .pmt-demo-save>b{color:#d5dedb;font-size:12px;margin-top:5px}#pmax-tutorial-root .pmt-demo-save>span{font-size:9px;color:#949faa}
-#pmax-tutorial-root .pmt-demo-zip-files{position:absolute;left:14%;top:31px;width:77px;height:61px}
-#pmax-tutorial-root .pmt-demo-zip-files>i{position:absolute;display:grid;place-items:center;width:40px;height:48px;border:1px solid #858ba1;border-radius:5px;background:#3b4355;color:#d3dcf1;font-size:9px;font-style:normal;animation:pmt-zip-files 4s ease-in-out infinite}
-#pmax-tutorial-root .pmt-demo-zip-files>i:nth-child(2){left:16px;top:7px;animation-delay:.2s}#pmax-tutorial-root .pmt-demo-zip-files>i:nth-child(3){left:32px;top:14px;animation-delay:.4s}
-#pmax-tutorial-root .pmt-demo-zip-arrow{position:absolute;left:48%;top:47px;color:#a2a2af;font-size:22px}
-#pmax-tutorial-root .pmt-demo-zip{position:absolute;left:66%;top:29px;width:53px;height:61px;border:1px solid #ffad95;border-radius:7px;background:#ee4d2d3b;display:grid;place-items:center;color:#ffc0ae;font-size:15px;font-weight:700;animation:pmt-zip-box 4s ease-in-out infinite}
-#pmax-tutorial-root .pmt-demo-zip>i{position:absolute;bottom:-21px;font-style:normal;color:#fff;font-size:19px}
 #pmax-tutorial-root .pmt-demo-crop{position:absolute;inset:16px 17% 41px;display:grid;place-items:center;background:#fff;border-radius:3px;color:#1a1a1e;font-size:19px;font-weight:800}
 #pmax-tutorial-root .pmt-demo-crop>i{position:absolute;inset:8px;border:1px dashed #ee4d2d;animation:pmt-crop 4s ease-in-out infinite}
 #pmax-tutorial-root .pmt-demo-crop>b{position:absolute;left:2px;top:27px;color:#ee4d2d;font-size:14px}
@@ -551,9 +545,20 @@
 #pmax-tutorial-root .pmt-frame-window>b{font-size:11px;justify-self:start}#pmax-tutorial-root .pmt-frame-window small{font-size:9px;color:#c8d0d8;justify-self:start}#pmax-tutorial-root .pmt-frame-window em{position:absolute;right:8px;bottom:8px;border-radius:4px;background:#ee4d2d;padding:4px 7px;font-size:9px;font-style:normal}
 #pmax-tutorial-root .pmt-frame-photo{position:relative;width:110px;height:60px;border:5px solid #f6f1e5;border-bottom-width:10px;overflow:hidden;background:#dbe8e3}
 #pmax-tutorial-root .pmt-frame-photo>.pmt-demo-appliance{position:absolute;inset:5px 38px;transform-origin:50% 50%;animation:pmt-frame-adjust 5s ease-in-out infinite}
+#pmax-tutorial-root .pmt-demo-modes .pmt-frame-photo>.pmt-demo-appliance{animation:pmt-scene-crop-demo 5s ease-in-out infinite}
 #pmax-tutorial-root .pmt-frame-logo .pmt-frame-photo{display:grid;place-items:center;background:#fff;border:0;width:138px;height:56px;border-radius:28px;animation:pmt-logo-shape 5s ease-in-out infinite}
 #pmax-tutorial-root .pmt-frame-logo strong{font-size:12px;letter-spacing:1px;color:#315849;animation:pmt-frame-adjust 5s ease-in-out infinite}
+#pmax-tutorial-root .pmt-demo-stage-flow{position:absolute;inset:19px 17px 35px;display:flex;align-items:center;justify-content:center;gap:15px}
+#pmax-tutorial-root .pmt-demo-stage-flow>div{position:relative;width:108px;height:78px;border:1px solid #4f505a;border-radius:9px;background:#25262e;display:grid;place-items:center}
+#pmax-tutorial-root .pmt-demo-stage-flow span{position:absolute;z-index:2;left:7px;top:7px;width:24px;height:24px;border-radius:7px;background:#fff9f6;color:#d84a2e;text-align:center;font-size:19px;line-height:23px;animation:pmt-stage-control 4.4s ease-in-out infinite}
+#pmax-tutorial-root .pmt-demo-stage-flow i{display:block;width:66px;height:22px;border-radius:50% 50% 5px 5px;background:linear-gradient(#f2d4be 0 45%,#ba7658 46%);box-shadow:0 8px 13px #0004;animation:pmt-stage-remove 4.4s ease-in-out infinite}
+#pmax-tutorial-root .pmt-demo-stage-flow i.off{animation-direction:reverse}
+#pmax-tutorial-root .pmt-demo-stage-flow b{position:absolute;bottom:5px;color:#c9c9d1;font-size:10px;font-weight:500}
+#pmax-tutorial-root .pmt-demo-stage-flow>strong{color:#787985;font-size:21px}
 @keyframes pmt-frame-adjust{0%,15%,100%{transform:scale(1)}45%,65%{transform:translate(8px,-2px) scale(1.3)}80%,90%{transform:scale(1.1)}}
+@keyframes pmt-scene-crop-demo{0%,15%,100%{transform:translate(0) scale(1)}45%,67%{transform:translate(8px,-5px) scale(.35)}82%,92%{transform:translate(-4px,2px) scale(.7)}}
+@keyframes pmt-stage-control{0%,12%,100%{opacity:.55;transform:scale(1)}28%,58%{opacity:1;transform:scale(1.08)}}
+@keyframes pmt-stage-remove{0%,22%,100%{opacity:1;transform:translateY(0) scale(1)}48%,72%{opacity:.12;transform:translateY(12px) scale(.72)}}
 @keyframes pmt-logo-shape{0%,20%,100%{width:70px;border-radius:6px}40%,60%{width:138px;border-radius:6px}75%,90%{width:138px;border-radius:28px}}
 @media(prefers-reduced-motion:reduce){#pmax-tutorial-root .pmt-demo-tab-canvas b:first-child{opacity:1}#pmax-tutorial-root .pmt-demo-swap-target{opacity:1}}
 
@@ -578,8 +583,6 @@
 @keyframes pmt-person{0%,18%,100%{transform:translateX(-4px);filter:brightness(.8)}45%,85%{transform:translateX(0);filter:brightness(1.1)}}
 @keyframes pmt-before{0%,48%,100%{opacity:1}50%,98%{opacity:0}}
 @keyframes pmt-after{0%,48%,100%{opacity:0}50%,98%{opacity:1}}
-@keyframes pmt-zip-files{0%,18%,100%{transform:translateX(0);opacity:1}55%,85%{transform:translateX(100px) scale(.5);opacity:0}}
-@keyframes pmt-zip-box{0%,35%,100%{transform:translateY(0);box-shadow:none}65%,85%{transform:translateY(4px);box-shadow:0 0 0 4px #ee4d2d22}}
 @keyframes pmt-crop{0%,15%,100%{inset:8px}50%,85%{inset:19px 14px}}
 @keyframes pmt-recolor{0%,32%,100%{color:#ff825d}33%,65%{color:#fff}66%,99%{color:#060609;text-shadow:0 0 1px #fff5}}
 @keyframes pmt-bg-select{0%,29%{border-color:#fff;box-shadow:0 0 0 2px #ee4d2d88}34%,100%{border-color:transparent;box-shadow:none}}
@@ -611,8 +614,70 @@ body.tutorial-demo .canvas-card.active{box-shadow:0 0 0 2px #ff785633}
 body.tutorial-demo #localSaveStatus{color:#a75c24}
 body.tutorial-demo #logoSelect[size]{height:auto;min-height:102px;background-image:none;padding:5px}
 body.tutorial-demo #logoSelect[size] option{padding:6px}
-body.tutorial-demo .pmt-upload-samples{display:flex;gap:6px;margin-top:9px}
-body.tutorial-demo .pmt-upload-samples img{width:calc((100% - 12px)/3);height:78px;object-fit:contain;background:#f8f5ef;border:1px solid #e7dfd3;border-radius:8px;padding:5px}
+#pmax-tutorial-root .pmt-live-caption{min-height:40px}
+/* Files carried by the demo cursor while it drags them into the upload window. */
+#pmax-tutorial-root .pmt-drag-files{display:none;position:absolute;left:16px;top:60px;width:60px;height:60px}
+#pmax-tutorial-root .pmt-live-cursor[data-files] .pmt-drag-files{display:block}
+#pmax-tutorial-root .pmt-drag-files img{position:absolute;left:0;top:0;width:54px;height:54px;object-fit:contain;padding:5px;background:#fff;border:1px solid #e3e6ea;border-radius:9px;box-shadow:0 6px 16px #0003}
+#pmax-tutorial-root .pmt-drag-files img:nth-child(1){transform:rotate(-9deg) translate(-5px,3px)}
+#pmax-tutorial-root .pmt-drag-files img:nth-child(2){transform:rotate(6deg) translate(5px,-2px)}
+#pmax-tutorial-root .pmt-drag-files b{position:absolute;right:-8px;top:-9px;min-width:21px;height:21px;padding:0 5px;border-radius:11px;background:#ee4d2d;color:#fff;font-size:11px;line-height:21px;text-align:center;box-shadow:0 2px 6px #0003}
+/* Faithful copies of the floating editors, drawn above the dimmer. */
+#pmax-tutorial-root .pmt-sim{position:fixed;inset:0;z-index:0;pointer-events:none}
+#pmax-tutorial-root .pmt-sim-window{position:fixed;left:0;top:0;max-height:calc(100dvh - 24px);overflow:hidden;animation:pmt-sim-in .2s ease-out}
+@keyframes pmt-sim-in{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+#pmax-tutorial-root .pmt-sim-logo{display:flex;flex-direction:column;width:min(420px,calc(100vw - 24px));background:#13161f;border:1px solid #252b3d;border-radius:14px;box-shadow:0 24px 70px #0009;color:#e6e8ef;font-size:12px;line-height:1.4}
+#pmax-tutorial-root .pmt-sim-lpe-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #252b3d}
+#pmax-tutorial-root .pmt-sim-lpe-head b{font-size:14px}
+#pmax-tutorial-root .pmt-sim-lpe-head span{color:#8b949e;font-size:20px;line-height:1}
+#pmax-tutorial-root .pmt-sim-lpe-body{display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px}
+#pmax-tutorial-root .pmt-sim-lpe-stage{display:flex;align-items:center;justify-content:center;width:100%;min-height:min(330px,50dvh)}
+#pmax-tutorial-root .pmt-sim-lpe-frame{position:relative;flex:none;overflow:hidden;background-color:#1c2030;background-image:linear-gradient(45deg,#262b3a 25%,transparent 25%,transparent 75%,#262b3a 75%),linear-gradient(45deg,#262b3a 25%,transparent 25%,transparent 75%,#262b3a 75%);background-size:16px 16px;background-position:0 0,8px 8px;transition:height .28s ease,border-radius .28s ease,background-color .2s}
+#pmax-tutorial-root .pmt-sim-lpe-frame.plate{background:#fff}
+#pmax-tutorial-root .pmt-sim-lpe-frame img{position:absolute;display:block;transition:width .2s linear,height .2s linear,left .2s linear,top .2s linear}
+#pmax-tutorial-root .pmt-sim-lpe-tip{color:#8b949e;font-size:11px}
+#pmax-tutorial-root .pmt-sim-lpe-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+#pmax-tutorial-root .pmt-sim-lpe-controls>div{display:flex;gap:6px}
+#pmax-tutorial-root .pmt-sim-btn{display:inline-block;padding:7px 14px;border:1px solid #30363d;border-radius:7px;background:#1c2333;color:#e6e8ef;font-size:12px;line-height:1.3;transition:background .15s,border-color .15s}
+#pmax-tutorial-root .pmt-sim-btn.active,#pmax-tutorial-root .pmt-sim-btn.primary{border-color:#1f6feb;background:#1f6feb;color:#fff}
+#pmax-tutorial-root .pmt-sim-btn.primary{padding:7px 16px;font-weight:600}
+#pmax-tutorial-root .pmt-sim-btn.ghost{background:transparent}
+#pmax-tutorial-root .pmt-sim-lpe-foot{display:flex;justify-content:flex-end;gap:8px;padding:10px 16px;border-top:1px solid #252b3d}
+#pmax-tutorial-root .pmt-sim-scene{width:min(720px,calc(100vw - 28px));border:1px solid #dce2e7;border-radius:16px;background:#fff;color:#253447;box-shadow:0 24px 90px #0005;line-height:1.4}
+#pmax-tutorial-root .pmt-sim-scene header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid #e8edf0}
+#pmax-tutorial-root .pmt-sim-scene header b{font-size:18px}
+#pmax-tutorial-root .pmt-sim-scene header span{padding:0 6px;color:#596976;font-size:24px;line-height:1}
+#pmax-tutorial-root .pmt-sim-scene-body{display:grid;gap:12px;padding:16px 20px}
+#pmax-tutorial-root .pmt-sim-scene-body p{margin:0;color:#586976;font-size:13px;line-height:1.6;text-align:center}
+#pmax-tutorial-root .pmt-sim-scene-stage{display:flex;align-items:center;justify-content:center;padding:14px;overflow:hidden;background:#eef2f5;border:1px solid #dce3e9;border-radius:12px}
+#pmax-tutorial-root .pmt-sim-scene-stage canvas{display:block;max-width:100%;background-color:#fff;background-image:linear-gradient(45deg,#e1e6eb 25%,transparent 25%,transparent 75%,#e1e6eb 75%),linear-gradient(45deg,#e1e6eb 25%,transparent 25%,transparent 75%,#e1e6eb 75%);background-size:16px 16px;background-position:0 0,8px 8px}
+#pmax-tutorial-root .pmt-sim-scene-tools{display:flex;align-items:center;justify-content:center;gap:8px}
+#pmax-tutorial-root .pmt-sim-scene-tools span{display:grid;place-items:center;min-width:38px;min-height:36px;padding:7px 12px;border:1px solid #d6dee4;border-radius:8px;background:#fff;color:#354755;font-size:13px}
+#pmax-tutorial-root .pmt-sim-scene-tools output{min-width:64px;color:#253447;font-size:13px;font-variant-numeric:tabular-nums;text-align:center}
+#pmax-tutorial-root .pmt-sim-scene-tools .fit{margin-left:8px}
+#pmax-tutorial-root .pmt-sim-scene footer{display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;border-top:1px solid #e8edf0}
+#pmax-tutorial-root .pmt-sim-scene footer span{padding:9px 20px;border-radius:8px;font-size:13px}
+#pmax-tutorial-root .pmt-sim-scene footer .ghost{border:1px solid #d6dee4;background:#fff;color:#354755}
+#pmax-tutorial-root .pmt-sim-scene footer .primary{background:#ee4d2d;color:#fff;font-weight:600}
+/* ZIP contents shown on the download step. */
+#pmax-tutorial-root .pmt-demo-package{padding:13px 14px}
+#pmax-tutorial-root .pmt-pack{display:flex;flex-direction:column;gap:8px}
+#pmax-tutorial-root .pmt-pack-zip{display:flex;align-items:center;gap:8px;min-width:0}
+#pmax-tutorial-root .pmt-pack-zip i{display:grid;place-items:center;flex:none;width:32px;height:22px;border:1px solid #ffad95;border-radius:5px;background:#ee4d2d3b;color:#ffc0ae;font-size:9px;font-style:normal;font-weight:700}
+#pmax-tutorial-root .pmt-pack-zip b{min-width:0;overflow:hidden;color:#fff;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+#pmax-tutorial-root .pmt-pack ul{display:flex;flex-direction:column;gap:7px;margin:0 0 0 15px;padding:2px 0 2px 13px;list-style:none;border-left:1px dashed #5a5a66}
+#pmax-tutorial-root .pmt-pack li{display:flex;align-items:center;gap:8px;min-width:0;color:#dcdce4;font-size:11px;opacity:0;animation:pmt-pack-in .35s ease forwards}
+#pmax-tutorial-root .pmt-pack li:nth-child(2){animation-delay:.3s}#pmax-tutorial-root .pmt-pack li:nth-child(3){animation-delay:.6s}#pmax-tutorial-root .pmt-pack li:nth-child(n+4){animation-delay:.9s}
+#pmax-tutorial-root .pmt-pack li span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pmax-tutorial-root .pmt-pack li em{flex:none;margin-left:auto;color:#a9a9b4;font-size:10px;font-style:normal}
+#pmax-tutorial-root .pmt-pack .dir{position:relative;flex:none;width:15px;height:11px;margin-top:2px;border-radius:2px;background:#f2b45d}
+#pmax-tutorial-root .pmt-pack .dir:before{content:"";position:absolute;left:0;top:-3px;width:7px;height:4px;border-radius:2px 2px 0 0;background:#f2b45d}
+#pmax-tutorial-root .pmt-pack .file{flex:none;width:11px;height:14px;border-radius:2px;background:#a9bddb}
+@keyframes pmt-pack-in{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#pmax-tutorial-root .pmt-pack li{opacity:1}}
+/* Make room for the tour card beside the real「新增版位」window and the manual. */
+@media(min-width:961px){body.tutorial-demo .start-screen{padding-right:360px}}
+body.tutorial-demo #manualDialog[open]:not(:modal){position:fixed;z-index:3000;inset:0 auto 0 24px;margin:auto 0;width:min(1100px,calc(100vw - 400px))}
 @media(max-width:1099px){#pmax-tutorial-root[data-live=true] .pmt-card{width:310px;padding:15px}#pmax-tutorial-root[data-live=true] #pmt-body{font-size:11px}}
 @media(max-width:960px){
   #pmax-tutorial-root[data-live=true] .pmt-card{left:12px!important;right:12px;top:auto!important;bottom:12px;width:auto;max-width:none;max-height:46dvh;padding:14px}
@@ -706,7 +771,7 @@ body.tutorial-demo .pmt-upload-samples img{width:calc((100% - 12px)/3);height:78
         <ul class="start-files" id="startFiles"></ul>
         <div class="start-actions"><button type="button" class="secondary" id="startBack">上一步</button><span class="start-progress" id="startProgress" role="status" aria-live="polite"></span><button type="button" class="primary" id="startDone">進入畫布</button></div>
       </section>
-      <div class="start-foot" id="startFoot">已有暫存檔？<button type="button" class="link-button" id="startImportSnapshot">上傳暫存檔</button><input id="startSnapshotInput" type="file" accept=".json,.zip" hidden></div>
+      <div class="start-foot" id="startFoot"><button type="button" class="link-button" id="startTutorial">第一次使用？觀看動態教學</button><span aria-hidden="true">｜</span>已有暫存檔？<button type="button" class="link-button" id="startImportSnapshot">上傳暫存檔</button><input id="startSnapshotInput" type="file" accept=".json,.zip" hidden></div>
     </div>
   </div>
   <script>/*!
@@ -4485,7 +4550,7 @@ globalThis.PMAXImageCache = class extends Map {
         if(s.productModes!==undefined){if(!object(s.productModes))fail('圖片呈現方式資料不正確。');for(const [role,m]of Object.entries(s.productModes)){if(!ROLES.includes(role)||!object(m)||!['scene','person'].includes(m.mode))fail('圖片呈現方式不正確。');string(m.ref,'圖片呈現方式對應');}}
         if(s.productModeTransforms!==undefined){if(!object(s.productModeTransforms))fail('圖片模式位置資料不正確。');for(const [role,record]of Object.entries(s.productModeTransforms)){if(!ROLES.includes(role)||!object(record))fail('圖片模式位置對應不正確。');string(record.ref,'圖片模式位置對應');for(const [mode,t]of Object.entries(record)){if(mode==='ref')continue;if(!['product','scene','person'].includes(mode)||!object(t))fail('圖片模式位置格式不正確。');numeric(t.scale,'圖片模式縮放',.01,20);numeric(t.x,'圖片模式位置');numeric(t.y,'圖片模式位置');}}}
         if(s.vendorFrame!==undefined&&s.vendorFrame!==null){const f=s.vendorFrame;if(!object(f)||!['square','horizontal'].includes(f.shape)||typeof f.plate!=='boolean'||!/^#[0-9a-f]{6}$/i.test(f.plateColor||''))fail('品牌 LOGO 外框設定不正確。');string(f.ref,'品牌 LOGO 外框對應');if(!object(f.editorPosition))fail('品牌 LOGO 編輯位置不正確。');numeric(f.editorPosition.zoom,'品牌 LOGO 框內縮放',.001,20);numeric(f.editorPosition.offsetX,'品牌 LOGO 框內位置');numeric(f.editorPosition.offsetY,'品牌 LOGO 框內位置');}
-        if(s.sceneViews!==undefined){if(!object(s.sceneViews))fail('情境圖裁切設定不正確。');for(const [role,v]of Object.entries(s.sceneViews)){if(!ROLES.includes(role)||!object(v))fail('情境圖對應不正確。');string(v.ref,'情境圖圖片對應');numeric(v.zoom,'情境圖縮放',.5,3);numeric(v.x,'情境圖水平位置',-1,1);numeric(v.y,'情境圖垂直位置',-1,1);}}
+        if(s.sceneViews!==undefined){if(!object(s.sceneViews))fail('情境圖裁切設定不正確。');for(const [role,v]of Object.entries(s.sceneViews)){if(!ROLES.includes(role)||!object(v))fail('情境圖對應不正確。');string(v.ref,'情境圖圖片對應');numeric(v.zoom,'情境圖縮放',.25,3);numeric(v.x,'情境圖水平位置',-1,1);numeric(v.y,'情境圖垂直位置',-1,1);}}
         if(s.vendorCrop!==undefined&&s.vendorCrop!==null){const c=s.vendorCrop;if(!object(c))fail('品牌 LOGO 裁切資料不正確。');string(c.ref,'品牌 LOGO 裁切對應');if(c.basis!==undefined&&!['alpha','auto'].includes(c.basis))fail('品牌 LOGO 裁切來源不正確。');for(const k of ['x','y'])numeric(c[k],'品牌 LOGO 裁切位置',0,1);for(const k of ['width','height'])numeric(c[k],'品牌 LOGO 裁切大小',.00000001,1);if(c.x+c.width>1.00000001||c.y+c.height>1.00000001)fail('品牌 LOGO 裁切超出圖片範圍。');}
         if(!object(s.images))fail('圖片對應資料不完整。');for(const role of [...ROLES,'person','vendor'])if(s.images[role]!==undefined)string(s.images[role],'圖片檔名');
         for(const role of ['title','subtitle']){if(!object(s[role])||typeof s[role].text!=='string')fail('主副標資料不完整。');if(s[role].text.length>10000)fail('文案過長。');}
@@ -5643,7 +5708,7 @@ globalThis.PMAXImageCache = class extends Map {
     return {prepared,photo,size};
   }
   function sceneRect(box,size,view={}){
-    const zoom=Math.max(.5,Math.min(3,Number(view.zoom)||1)),ox=Math.max(-1,Math.min(1,Number(view.x)||0)),oy=Math.max(-1,Math.min(1,Number(view.y)||0));
+    const zoom=Math.max(.25,Math.min(3,Number(view.zoom)||1)),ox=Math.max(-1,Math.min(1,Number(view.x)||0)),oy=Math.max(-1,Math.min(1,Number(view.y)||0));
     const scale=Math.max(box.width/size.width,box.height/size.height)*zoom,w=size.width*scale,h=size.height*scale;
     return {x:box.x+(box.width-w)/2+ox*box.width,y:box.y+(box.height-h)/2+oy*box.height,w,h};
   }
@@ -5696,7 +5761,7 @@ globalThis.PMAXImageCache = class extends Map {
     return new Promise((resolve,reject)=>{
       const doc=root.document,previous=doc.activeElement,abort=new AbortController();
       let dialog,canvas,raf=null,gesture=null,done=false;
-      const draft={zoom:clamp(Number(view.zoom)||1,.5,3),x:clamp(Number(view.x)||0,-1,1),y:clamp(Number(view.y)||0,-1,1)};
+      const draft={zoom:clamp(Number(view.zoom)||1,.25,3),x:clamp(Number(view.x)||0,-1,1),y:clamp(Number(view.y)||0,-1,1)};
       function finish(result){
         if(done)return;done=true;active=false;abort.abort();if(raf!==null)cancelAnimationFrame(raf);
         if(dialog?.open)dialog.close();dialog?.remove();if(canvas){canvas.width=1;canvas.height=1;}
@@ -5721,19 +5786,19 @@ globalThis.PMAXImageCache = class extends Map {
           `;doc.head.append(style);
         }
         dialog=doc.createElement('dialog');dialog.id='pmax-scene-editor';dialog.className='pmax-scene-editor';dialog.setAttribute('aria-labelledby','scene-editor-title');dialog.setAttribute('aria-describedby','scene-editor-help');
-        dialog.innerHTML='<header><h2 id="scene-editor-title">調整情境圖</h2><button type="button" class="scene-close" data-action="cancel" aria-label="關閉情境圖編輯器">×</button></header><div class="scene-editor-body"><p class="scene-editor-hint" id="scene-editor-help">滾輪放大縮小 · 按住左鍵拖曳<br>相框內就是保留的範圍，確認後才套用到畫布。</p><div class="scene-editor-stage"><canvas class="scene-editor-preview" tabindex="0" aria-label="情境圖裁切預覽；滾輪縮放，方向鍵移動"></canvas></div><div class="scene-editor-tools" role="group" aria-label="情境圖縮放"><button type="button" data-action="smaller" aria-label="縮小情境圖">−</button><output aria-label="情境圖縮放比例">100%</output><button type="button" data-action="larger" aria-label="放大情境圖">＋</button><button type="button" class="scene-fit" data-action="fit">填滿相框</button></div></div><footer><button type="button" class="secondary" data-action="cancel">取消</button><button type="button" class="primary" data-action="confirm">確認套用</button></footer>';
+        dialog.innerHTML='<header><h2 id="scene-editor-title">調整情境圖</h2><button type="button" class="scene-close" data-action="cancel" aria-label="關閉情境圖編輯器">×</button></header><div class="scene-editor-body"><p class="scene-editor-hint" id="scene-editor-help">滾輪放大縮小（25%～300%）· 按住左鍵拖曳<br>相框內就是保留的範圍，確認後才套用到畫布。</p><div class="scene-editor-stage"><canvas class="scene-editor-preview" tabindex="0" aria-label="情境圖裁切預覽；滾輪縮放，方向鍵移動"></canvas></div><div class="scene-editor-tools" role="group" aria-label="情境圖縮放"><button type="button" data-action="smaller" aria-label="縮小情境圖，最低 25%">−</button><output aria-label="情境圖縮放比例">100%</output><button type="button" data-action="larger" aria-label="放大情境圖，最高 300%">＋</button><button type="button" class="scene-fit" data-action="fit">填滿相框</button></div></div><footer><button type="button" class="secondary" data-action="cancel">取消</button><button type="button" class="primary" data-action="confirm">確認套用</button></footer>';
         canvas=dialog.querySelector('canvas');doc.body.append(dialog);const output=dialog.querySelector('output');
         const listen=(node,type,fn,options={})=>node.addEventListener(type,fn,{...options,signal:abort.signal});
         function draw(){
           raf=null;if(done)return;root.PMAXImagePresentation.paintScene(canvas,scene,draft);
-          output.textContent=Math.round(draft.zoom*100)+'%';dialog.querySelector('[data-action="smaller"]').disabled=draft.zoom<=.5;dialog.querySelector('[data-action="larger"]').disabled=draft.zoom>=3;
+          output.textContent=Math.round(draft.zoom*100)+'%';dialog.querySelector('[data-action="smaller"]').disabled=draft.zoom<=.25;dialog.querySelector('[data-action="larger"]').disabled=draft.zoom>=3;
         }
         function schedule(){if(raf===null)raf=requestAnimationFrame(draw);}
         function resize(){
           const ratio=scene.prepared.width/scene.prepared.height,width=Math.max(80,Math.min(620,dialog.clientWidth-72,(innerHeight-280)*ratio)),dpr=Math.min(2,devicePixelRatio||1);
           canvas.width=Math.round(width*dpr);canvas.height=Math.round(width/ratio*dpr);canvas.style.width=width+'px';schedule();
         }
-        function zoom(factor){draft.zoom=clamp(draft.zoom*factor,.5,3);schedule();}
+        function zoom(factor){draft.zoom=clamp(draft.zoom*factor,.25,3);schedule();}
         listen(canvas,'wheel',event=>{event.preventDefault();const delta=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?200:1);zoom(Math.exp(-clamp(delta,-120,120)*.0015));},{passive:false});
         listen(canvas,'pointerdown',event=>{
           if(event.button!==0||gesture)return;event.preventDefault();canvas.focus();const rect=canvas.getBoundingClientRect();
@@ -5841,15 +5906,16 @@ globalThis.PMAXImageCache = class extends Map {
     person:'<div class="pmt-demo-person-stage"><div class="pmt-demo-person-product pmt-demo-person-left">'+product+'</div><div class="pmt-demo-person"><i></i><b></b></div><div class="pmt-demo-person-product pmt-demo-person-right">'+product+'</div></div><span class="pmt-demo-caption">人物置中、移到最前方，無商品影子</span>',
     history:'<div class="pmt-demo-history"><span>↶ 上一步</span><span>↷ 下一步</span></div><div class="pmt-demo-history-copy"><b>修改前</b><b>修改後</b></div><span class="pmt-demo-caption">Ctrl / ⌘ + Z　·　Ctrl / ⌘ + Shift + Z</span>',
     save:'<div class="pmt-demo-save"><i>✓</i><b>已即時儲存至本機</b><span>文案 · 圖片 · 位置 · 編輯設定</span></div><span class="pmt-demo-caption">重開工具還原工作，ZIP 也含完整暫存</span>',
-    zip:'<div class="pmt-demo-zip-files"><i>PNG</i><i>PNG</i><i>暫存</i></div><span class="pmt-demo-zip-arrow">→</span><div class="pmt-demo-zip">ZIP<i>↓</i></div><span class="pmt-demo-caption">所有頁簽圖片 ＋ 完整暫存檔</span>',
+    package:'<div class="pmt-pack"><div class="pmt-pack-zip"><i>ZIP</i><b>全部版位_圖片與暫存.zip</b></div><ul><li><i class="dir"></i><span>頁簽 A</span><em>5 張 PNG</em></li><li><i class="dir"></i><span>頁簽 B</span><em>5 張 PNG</em></li><li><i class="file"></i><span>全部版位暫存.pmax.json</span><em>完整暫存</em></li></ul></div>',
     crop:'<div class="pmt-demo-crop"><span>BRAND</span><i></i><b>↔</b><em>↕</em></div><span class="pmt-demo-caption">自動裁空白，也能上下／左右連動微調</span>',
     logoedit:'<div class="pmt-frame-window pmt-frame-logo"><b>編輯 LOGO</b><div class="pmt-frame-photo"><strong>DAYLIFE</strong></div><small>方形 · 橫式 · 圓邊底色</small><em>確認</em></div>',
     recolor:'<div class="pmt-demo-recolor"><b>BRAND</b><span>原色</span><span>變白</span><span>變黑</span></div><span class="pmt-demo-caption">只替 LOGO 本體變色，保留透明背景</span>',
-    modes:'<div class="pmt-frame-window"><b>調整情境圖</b><div class="pmt-frame-photo">'+product+'</div><small>滾輪縮放 · 按住拖曳</small><em>確認套用</em></div>',
+    modes:'<div class="pmt-frame-window"><b>調整情境圖</b><div class="pmt-frame-photo">'+product+'</div><small>−　25%～300%　＋ · 按住拖曳</small><em>確認套用</em></div>',
+    stage:'<div class="pmt-demo-stage-flow"><div><span>−</span><i></i><b>拿掉舞台</b></div><strong>→</strong><div><span>＋</span><i class="off"></i><b>加回舞台</b></div></div><span class="pmt-demo-caption">商品自動落到平面；連動畫布同步更新</span>',
     background:'<div class="pmt-demo-backgrounds"><i>全站</i><i>商城</i><i>蝦皮直營</i></div><span class="pmt-demo-caption">切換背景，更新目前頁簽的全部畫布</span>',
     link:'<div class="pmt-demo-link"><b>🔒</b><span>版位 A</span><i>↔</i><span>版位 B</span></div><span class="pmt-demo-caption">連動商品編輯；解鎖可獨立調整</span>'
   };
-  const aliases={overview:'welcome',import:'upload',sheet:'sheets',copy:'text',products:'edit',transform:'canvas',resize:'canvas',rotate:'canvas',image:'edit',images:'edit',mask:'shadow',autosave:'save',download:'zip',brand:'logoedit'};
+  const aliases={overview:'welcome',import:'upload',sheet:'sheets',copy:'text',products:'edit',transform:'canvas',resize:'canvas',rotate:'canvas',image:'edit',images:'edit',mask:'shadow',autosave:'save',download:'package',zip:'package',brand:'logoedit'};
   function create({launch,steps=[],onStart=()=>{},onClose=()=>{},beforeStep=()=>{},afterStep=()=>{},onPause=()=>{},onStepEnd=()=>{}}={}){
     if(!Array.isArray(steps)||!steps.length)throw new TypeError('使用教學至少需要一個步驟。');
     const doc=root.document;
@@ -5858,7 +5924,7 @@ globalThis.PMAXImageCache = class extends Map {
     doc.body.append(overlay);
     const $=selector=>overlay.querySelector(selector),card=$('.pmt-card'),focus=$('.pmt-focus'),path=$('.pmt-dimmer path'),jump=$('.pmt-jump');
     for(let i=0;i<steps.length;i++){const option=doc.createElement('option');option.value=String(i);option.textContent=(i+1)+'. '+steps[i].title;jump.append(option);}
-    let active=false,starting=false,disposed=false,index=0,paused=false,serial=0,frameId=null,target=null,previousFocus=null,inerted=[],cleanupPending=false,startController=null,stepController=null;
+    let active=false,starting=false,disposed=false,index=0,paused=false,serial=0,frameId=null,target=null,previousFocus=null,inerted=[],cleanupPending=false,startController=null,stepController=null,sideLock=null;
     const raf=callback=>root.requestAnimationFrame?root.requestAnimationFrame(callback):root.setTimeout(callback,0);
     const caf=id=>root.cancelAnimationFrame?root.cancelAnimationFrame(id):root.clearTimeout(id);
     const viewport=()=>({width:root.visualViewport?.width||root.innerWidth||doc.documentElement.clientWidth,height:root.visualViewport?.height||root.innerHeight||doc.documentElement.clientHeight});
@@ -5888,17 +5954,27 @@ globalThis.PMAXImageCache = class extends Map {
       const v=viewport(),rect=step.center?null:targetRect(),preview=step.preview?.(),extra=preview&&preview!==target?targetRect(preview):null;
       $('.pmt-target-note').hidden=!!rect||steps[index].center===true||!steps[index].target;
       $('.pmt-dimmer').setAttribute('viewBox','0 0 '+v.width+' '+v.height);
-      let d='M0 0H'+v.width+'V'+v.height+'H0Z';
+      let d='M0 0H'+v.width+'V'+v.height+'H0Z',hole=rect;
+      // Two separate cutouts connect the control to its real result; when the
+      // control sits inside that surface, the whole surface stays lit.
+      const apart=!!(extra&&rect&&(extra.right<=rect.left||extra.left>=rect.right||extra.bottom<=rect.top||extra.top>=rect.bottom));
+      if(extra&&rect&&!apart)hole={left:Math.min(rect.left,extra.left),top:Math.min(rect.top,extra.top),right:Math.max(rect.right,extra.right),bottom:Math.max(rect.bottom,extra.bottom)};
       focus.hidden=!rect;
       if(rect){
-        d+='M'+rect.left+' '+rect.top+'H'+rect.right+'V'+rect.bottom+'H'+rect.left+'Z';
+        d+='M'+hole.left+' '+hole.top+'H'+hole.right+'V'+hole.bottom+'H'+hole.left+'Z';
         Object.assign(focus.style,{left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px'});
       }
-      // Two separate cutouts connect the control to its real canvas result.
-      if(extra&&(!rect||extra.right<=rect.left||extra.left>=rect.right||extra.bottom<=rect.top||extra.top>=rect.bottom))d+='M'+extra.left+' '+extra.top+'H'+extra.right+'V'+extra.bottom+'H'+extra.left+'Z';
+      if(extra&&(!rect||apart))d+='M'+extra.left+' '+extra.top+'H'+extra.right+'V'+extra.bottom+'H'+extra.left+'Z';
       path.setAttribute('d',d);
       const position=placeCard(v,rect,card.getBoundingClientRect());
-      if(overlay.dataset.live==='true'&&v.width>=1100){position.left=rect&&rect.left<v.width*.3?v.width-card.offsetWidth-16:16;position.top=clamp((v.height-card.offsetHeight)/2,14,v.height-card.offsetHeight-14);}Object.assign(card.style,{left:position.left+'px',top:position.top+'px'});card.dataset.side=position.side;
+      // Live demos keep the card on one side for the whole step, so it never
+      // jumps while the demo moves between controls.
+      if(overlay.dataset.live==='true'&&v.width>960){
+        const wanted=steps[index].side;
+        if(!sideLock)sideLock=wanted==='left'||wanted==='right'?wanted:rect&&rect.left+rect.width/2>v.width/2?'left':'right';
+        position.left=sideLock==='right'?v.width-card.offsetWidth-16:16;position.top=clamp((v.height-card.offsetHeight)/2,14,v.height-card.offsetHeight-14);position.side=sideLock;
+      }
+      Object.assign(card.style,{left:position.left+'px',top:position.top+'px'});card.dataset.side=position.side;
     }
     function scheduleRefresh(){if(!active||frameId!==null)return;frameId=raf(()=>{frameId=null;refresh();});}
     function renderStep(){
@@ -5908,16 +5984,16 @@ globalThis.PMAXImageCache = class extends Map {
       $('#pmt-title').textContent=step.title||'';$('#pmt-body').textContent=step.body||'';
       $('.pmt-demo').className='pmt-demo pmt-demo-'+demo;$('.pmt-demo').innerHTML=demos[demo]||demos.welcome;
       $('.pmt-progress i').style.width=((index+1)/steps.length*100)+'%';
-      $('.pmt-previous').disabled=index===0;$('.pmt-next').textContent=index===steps.length-1?'完成教學':index===0?'開始教學':'下一步';
-      jump.value=String(index);$('.pmt-target-note').textContent=step.missing||'此區塊尚未出現，先透過上方示意了解操作。';$('.pmt-target-note').hidden=true;overlay.dataset.welcome=String(index===0||step.center===true);
+      $('.pmt-previous').disabled=index===0;$('.pmt-next').textContent=index===steps.length-1?'完成教學':'下一步';
+      jump.value=String(index);$('.pmt-target-note').textContent=step.missing||'此區塊尚未出現，先透過上方示意了解操作。';$('.pmt-target-note').hidden=true;overlay.dataset.welcome=String(step.center===true);
     }
     async function goTo(nextIndex){
       if(!active||disposed)return false;
       stepController?.abort();onStepEnd();stepController=new AbortController();
-      const signal=stepController.signal,ticket=++serial;index=clamp(Math.trunc(Number(nextIndex)||0),0,steps.length-1);target=null;renderStep();refresh();
+      const signal=stepController.signal,ticket=++serial;index=clamp(Math.trunc(Number(nextIndex)||0),0,steps.length-1);target=null;sideLock=null;renderStep();refresh();
       try{await beforeStep(steps[index],index,{signal});}catch(error){if(!signal.aborted){close('error');return false;}}
       if(!active||disposed||ticket!==serial)return false;
-      const step=steps[index];
+      const step=steps[index];if(step.side!=='left'&&step.side!=='right')sideLock=null;
       try{target=typeof step.target==='function'?step.target():typeof step.target==='string'?doc.querySelector(step.target):step.target||null;}catch{target=null;}
       observer?.disconnect();observer?.observe(card);if(target)observer?.observe(target);
       refresh();scheduleRefresh();card.focus({preventScroll:true});
@@ -5967,7 +6043,7 @@ globalThis.PMAXImageCache = class extends Map {
     doc.addEventListener('keydown',keydown,true);doc.addEventListener('focusin',retainFocus,true);root.addEventListener('resize',scheduleRefresh);doc.addEventListener('scroll',scheduleRefresh,true);root.visualViewport?.addEventListener('resize',scheduleRefresh);root.visualViewport?.addEventListener('scroll',scheduleRefresh);
     const observer=root.ResizeObserver?new root.ResizeObserver(scheduleRefresh):null;observer?.observe(card);if(doc.fonts?.ready)doc.fonts.ready.then(scheduleRefresh).catch(()=>{});
     function dispose(){if(disposed)return;close('dispose');disposed=true;launch?.removeEventListener('click',launchClick);doc.removeEventListener('keydown',keydown,true);doc.removeEventListener('focusin',retainFocus,true);root.removeEventListener('resize',scheduleRefresh);doc.removeEventListener('scroll',scheduleRefresh,true);root.visualViewport?.removeEventListener('resize',scheduleRefresh);root.visualViewport?.removeEventListener('scroll',scheduleRefresh);observer?.disconnect();overlay.remove();}
-    return {start,close,next,previous,goTo,refresh,dispose,getState:()=>({active,starting,index,paused,total:steps.length})};
+    return {start,close,next,previous,goTo,refresh,dispose,getState:()=>({active,starting,index,paused,total:steps.length,side:sideLock})};
   }
   const api={create,placeCard};root.PMAXTutorial=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(globalThis);
@@ -5988,12 +6064,12 @@ globalThis.PMAXImageCache = class extends Map {
   const drawings={
     workspace:()=>rect(15,18,88,202)+rect(113,18,174,202)+rect(297,18,88,202)+text(28,43,'左側', '#7a8793',14)+rect(24,57,70,29,'#ee4d2d','#ee4d2d',5)+text(30,77,'新增版位','#fff',13)+text(26,111,'商品圖片','#52616f',13)+text(26,144,'品牌 LOGO','#52616f',12)+text(26,177,'文案編輯','#52616f',13)+rect(122,27,75,26,'#fff2eb','#edac94',5)+text(143,45,'頁簽','#b54a2b',13)+board(123,64,154,140)+bag(180,116,1.05)+text(164,94,'目前畫布','#b15c3d',15)+text(309,43,'右側','#7a8793',14)+text(307,84,'圖片編輯','#52616f',13)+text(307,116,'位置大小','#52616f',13)+rect(305,155,72,23)+text(310,171,'上傳暫存','#52616f',12)+rect(305,184,72,25,'#ee4d2d','#ee4d2d',4)+text(317,202,'下載全部','#fff',12),
     tabs:()=>rect(20,25,360,188)+rect(20,25,120,34,'#fff','#ee4d2d',7)+rect(143,25,116,34,'#f0f3f6')+rect(262,25,118,34,'#f0f3f6')+line(28,26,132,26,'#ee4d2d')+text(57,48,'全站','#bc4728')+text(180,48,'商城','#8b96a0')+text(287,48,'直營','#8b96a0')+board(36,77,150,103)+board(213,77,150,103)+bag(92,111,.75)+bag(269,111,.75)+text(69,202,'橘色鎖頭：跨尺寸連動','#b35434',15)+line(186,127,213,127,'#db7d5e')+text(42,98,'600 × 400','#88604d',12)+text(220,98,'1200 × 628','#88604d',12),
-    background:()=>text(24,30,'切換背景','#465664',17,700)+[0,1,2].map(i=>rect(21+i*128,48,104,88,['#ffd1ac','#f4b2bc','#ffe2a2'][i],i===0?'#ee4d2d':'#dce3e9')+text(41+i*128,116,['全站','商城','蝦皮直營'][i],'#8e563e',i===2?13:16)).join('')+rect(21,154,360,65)+rect(38,169,17,17,'#ee4d2d','#ee4d2d',3)+text(41,183,'✓','#fff',14)+text(69,184,'顯示商品／人物位置框','#536574',15)+text(69,206,'輔助定位，不會出現在下載圖片','#758491',12),
+    background:()=>text(24,28,'切換背景與舞台','#465664',17,700)+[0,1,2].map(i=>rect(21+i*128,42,104,67,['#ffd1ac','#f4b2bc','#ffe2a2'][i],i===0?'#ee4d2d':'#dce3e9')+text(41+i*128,92,['全站','商城','蝦皮直營'][i],'#8e563e',i===2?13:16)).join('')+board(21,124,360,91)+rect(80,164,82,19,'#e1b899','#b98569',8)+rect(239,164,82,19,'#e1b899','#b98569',8)+rect(42,151,25,25,'#fff9f6','#ee4d2d',7)+text(50,170,'−','#d94b2e',20,700)+rect(334,151,25,25,'#fff9f6','#ee4d2d',7)+text(341,170,'＋','#d94b2e',17,700)+text(87,203,'拿掉舞台，商品落地','#6d7d89',12)+text(225,203,'加回舞台','#6d7d89',12)+text(77,236,'連動畫布同步；獨立畫布各自保留','#758491',13),
     upload:()=>rect(22,24,356,59,'#fff8f2','#e3a98f',10)+text(53,59,'＋ 點擊或拖曳上傳商品圖','#ba4a2a',17,600)+[0,1,2].map(i=>rect(22+i*123,102,110,95)+bag(56+i*123,112,.85,'#d9e5ef',String(i+1))).join('')+text(103,226,'最多 3 張，依序填入空格','#6c7b88',14),
     wheel:()=>text(23,31,'游標停在畫布商品上','#465664',17,600)+board(20,50,205,160)+bag(53,108,.88)+bag(126,77,1.55)+arrow(91,166)+rect(270,64,62,96,'#fff','#8d9eac',29)+rect(294,78,13,26,'#ee4d2d','#ee4d2d',6)+text(251,186,'↑ 向上放大','#ba4a2a',15)+text(251,211,'↓ 向下縮小','#637585',15)+text(42,232,'20% ～ 300%','#7c8b98',13),
     swap:()=>text(22,31,'按住左鍵 → 拖到另一格 → 放開','#465664',16,600)+board(18,51,168,145)+board(214,51,168,145)+bag(35,91,.95,'#d9e5ef','A')+bag(116,91,.95,'#f4d4c5','B')+bag(231,91,.95,'#f4d4c5','B')+bag(312,91,.95,'#d9e5ef','A')+arrow(180,127)+text(37,78,'看到提示才放開','#bc5a36',13)+text(254,78,'交換完成','#bc5a36',14)+'<path d="M73 93Q100 55 133 91" fill="none" stroke="#ee4d2d" stroke-width="2" stroke-dasharray="4 3"/>'+text(42,226,'沒有交換提示時，拖曳只會移動商品。','#73808c',14),
     tools:()=>rect(25,18,350,203)+text(44,45,'位置與大小','#374755',17,700)+text(44,78,'縮放','#657787',14)+text(296,78,'100%','#ba4a2a',14)+line(45,98,347,98,'#d1d9e0')+line(45,98,177,98,'#ee4d2d')+'<circle cx="177" cy="98" r="6" fill="#ee4d2d"/>'+text(44,133,'移動','#657787',14)+[0,1,2,3].map(i=>rect(199+i*38,111,31,29)+text(206+i*38,131,['←','↑','↓','→'][i],'#60788b',16)).join('')+text(44,169,'旋轉','#657787',14)+rect(249,148,94,29)+text(263,169,'0°','#465664',15)+rect(45,187,298,23,'#f6f8fa')+text(134,204,'還原位置與大小','#657787',13),
-    modes:()=>rect(30,18,340,212)+text(49,46,'調整情境圖','#374755',17,700)+rect(126,61,148,125,'#fff4dc','#c4baa2',4)+rect(138,71,124,94,'#dcebe5','#bfd0c6',3)+bag(170,71,1.4)+text(50,207,'滾輪縮放 · 按住拖曳裁切','#657787',13)+rect(283,191,72,26,'#ee4d2d','#ee4d2d',5)+text(293,208,'確認套用','#fff',12),
+    modes:()=>rect(30,18,340,212)+text(49,46,'調整情境圖','#374755',17,700)+rect(126,61,148,116,'#fff4dc','#c4baa2',4)+rect(138,71,124,86,'#dcebe5','#bfd0c6',3)+bag(184,91,.75)+rect(49,184,28,26,'#fff','#d5dde3',5)+text(58,203,'−','#536574',17,700)+text(88,203,'25% ～ 300%','#657787',13)+rect(189,184,28,26,'#fff','#d5dde3',5)+text(197,203,'＋','#536574',16,700)+rect(283,184,72,26,'#ee4d2d','#ee4d2d',5)+text(293,201,'確認套用','#fff',12)+text(97,230,'滾輪縮放 · 按住左鍵拖曳裁切','#657787',12),
     logo:()=>rect(32,18,336,212,'#17202a','#344350',12)+text(49,44,'編輯 LOGO','#fff',17,700)+rect(115,65,170,84,'#fff','#e1e8ed',42)+text(149,116,'BRAND','#315849',24,700)+rect(48,166,66,27,'#1f6feb','#1f6feb',5)+text(65,185,'方形','#fff',13)+text(128,185,'橫式','#ddd',13)+text(215,185,'加圓邊和底色','#ddd',12)+text(55,218,'滾輪縮放 · 按住拖曳','#9caebe',12)+text(304,218,'確認','#8ec1ff',13),
     copy:()=>rect(24,25,352,73)+text(39,49,'主標文字','#758491',13)+rect(37,60,326,26)+text(48,79,'購物金 1000','#4a5b69',15)+text(188,128,'↓','#d26948',22)+board(24,145,352,65)+text(85,180,'優惠券 $1,000','#b65331',23,700)+text(57,233,'完成輸入後檢查用語與數字格式','#758491',14),
     order:()=>rect(22,24,141,132)+text(40,49,'工單頁簽','#3d6c60',16,700)+[0,1,2].map(i=>line(35,70+i*25,150,70+i*25)).join('')+line(83,61,83,143)+text(43,91,'主標','#758491',12)+text(94,91,'圖片','#758491',12)+text(40,142,'XLSX / CSV…','#677b87',12)+arrow(180,89)+board(237,24,140,132)+bag(284,73,1)+text(249,50,'依檔名配對','#b35434',13)+rect(22,178,355,40,'#fff6ef','#edc2ac',7)+text(44,204,'只匯入工單中「可見」的頁簽','#a75a3e',15),
@@ -6005,18 +6081,17 @@ globalThis.PMAXImageCache = class extends Map {
   }
   const chapters=[
     {id:'start',title:'開始製作',tour:'add',figure:'workspace',caption:'左側建立內容，中間選擇畫布，右側調整圖片與下載。',body:`
-      <h4>建立第一個版位</h4><ol><li>按左側第 1 步的<strong>新增版位</strong>。</li><li>選擇全站、商城或蝦皮直營背景。</li><li>上傳最多 3 張商品圖片，再按<strong>進入畫布</strong>；也可先進入，稍後補圖。</li></ol>
+      <h4>建立第一個版位</h4><ol><li>開啟工具時，會先看到<strong>選擇背景</strong>浮動視窗；之後也可按左側第 1 步的<strong>新增版位</strong>再次開啟。</li><li>選擇全站、商城或蝦皮直營背景。</li><li>上傳最多 3 張商品圖片，再按<strong>進入畫布</strong>；也可先進入，稍後補圖。</li></ol>
       <p>每個自建頁簽有 5 種尺寸：600×400、1200×628、1080×1080、1200×1200、960×1200。</p>
       <h4>接著做什麼？</h4><p>依左側步驟補上商品圖片、品牌 LOGO 與文案，再到中間畫布調整構圖。未符合使用條件的工具，會等版位或圖片建立後才出現。</p>`},
     {id:'tabs',title:'頁簽與連動',tour:'tabs',figure:'tabs',caption:'選中的頁簽以橘色上緣標示，下方顯示這個頁簽的畫布。',body:`
       <ul><li><strong>切換頁簽：</strong>點中間畫布上方的名稱。頁簽固定單排、隨數量縮窄；長名稱可停留游標查看。</li><li><strong>選擇畫布：</strong>點其中一張，工具就會對應該畫布。預覽會依空間縮小，輸出仍使用原尺寸。</li><li><strong>刪除自建頁簽：</strong>按名稱旁的 ×；誤刪可用上一步復原。</li></ul>`,
       extra:`<div class="manual-detail-grid"><div><h4>橘色鎖頭：跨尺寸連動</h4><p>同一頁簽內，同品牌、對應到同一張商品圖片的連動畫布，會同步商品編輯。品牌 LOGO 依同檔案或品牌對應連動。</p></div><div><h4>開鎖：獨立編輯</h4><p>只想修改某個尺寸，先按該畫布右上鎖頭。再次鎖上後，後續編輯恢復連動。</p></div></div><p class="manual-callout">自建頁簽的連動畫布會同步文案。平台 LOGO 則會更新本頁簽所有適用畫布，包含獨立編輯的畫布。</p>`},
 
-    {id:'background',title:'切換背景與位置框',tour:'background',figure:'background',caption:'三種背景直接預覽；商品與人物位置框僅供編輯時參考。',body:`
+    {id:'background',title:'切換背景、舞台與位置框',tour:'stage',figure:'background',caption:'背景套用整個頁簽；舞台旁的 − 拿掉、＋ 加回。',body:`
       <ol><li>先切換到要調整的頁簽。</li><li>在左側<strong>切換背景</strong>選全站、商城或蝦皮直營／當日到貨。</li><li>背景會立即套用到此頁簽的全部尺寸，商品、文案與品牌 LOGO 會保留。</li></ol>
       <h4>顯示商品／人物位置框</h4><p>勾選後，可看見版型預留的商品格與人物區域，協助對位；交換商品則以商品本體的選取框為準。需要查看乾淨成品時取消勾選；下載圖片始終不含這些輔助框。</p>
-      <h4>拿掉舞台</h4><p>全站與商城背景若有分層素材，選取的畫布會在左舞台左側、右舞台右側顯示 <strong>−</strong>：按下即拿掉那一邊的舞台，站在上面的商品會落到地面；按 <strong>＋</strong> 放回。每張畫布各自設定，下載圖片會照目前的樣子輸出。</p>
-      <h4>用 ＋／− 加回或拿掉台子</h4><p>全站、商城預設保留左右兩個台子。按台子旁的 − 可拿掉該側，按 ＋ 加回；兩邊都拿掉時會切換成空背景。同頁簽的連動畫布會一起加減台子；切成「獨立編輯」的畫布保留自己的設定。每個尺寸都使用對應的完整背景圖，當日到貨不顯示台子控制。</p><h4>背景會影響哪些選項？</h4><p>平台 LOGO 會依背景切換可用選擇；有合適白／灰底台時，才需要陰影限制功能。沒有適用選項時，介面會隱藏該區。</p>`},
+      <h4>用 ＋／− 拿掉或加回舞台</h4><ol><li>全站、商城預設保留左右舞台；選取畫布後，舞台外側會顯示半透明控制。</li><li>移到控制上會轉為實色。按 <strong>−</strong> 拿掉該側舞台，原本站在上面的商品會自動落到平面；按 <strong>＋</strong> 加回。</li><li>兩側都拿掉時會使用空背景。同頁簽的<strong>連動畫布</strong>會同步；切成「獨立編輯」的畫布保留自己的設定。</li></ol><p>每個尺寸都使用對應的完整背景圖，下載會依目前狀態輸出；當日到貨沒有舞台，因此不顯示控制。</p><h4>背景會影響哪些選項？</h4><p>平台 LOGO 會依背景切換可用選擇；有合適白／灰底舞台時，才顯示影子平面限制。沒有適用條件的功能會自動隱藏。</p>`},
     {id:'upload',title:'商品圖片與對應',tour:'upload',figure:'upload',caption:'每個版位最多 3 張商品圖；右側工具會對應你選取的商品。',body:`
       <h4>上傳、選取與更換</h4><ol><li>在左側<strong>商品圖片</strong>點擊或拖曳上傳，圖片依序填入空格。</li><li>支援 PNG、JPG、WEBP、GIF、SVG、PSD；上傳後等待圖片處理完成。</li><li>點選畫布上的商品，右側會捲到對應工具；也可從右側檔名選單改用已上傳的圖片。</li></ol>
       <ul><li><strong>更換圖片：</strong>選擇新檔案，保留原有位置與縮放，新圖片的裁切等編輯重新開始。</li><li><strong>編輯圖片：</strong>進入裁切、去背、橡皮擦與陰影編輯器。雙擊畫布商品也能開啟。</li><li><strong>刪除圖片：</strong>清空對應商品格。若處於連動狀態，對應畫布也會更新。</li></ul>`},
@@ -6030,14 +6105,14 @@ globalThis.PMAXImageCache = class extends Map {
       <tr><td>底部對齊</td><td>回到商品格的垂直基準，保留水平位置與縮放。</td></tr>
       <tr><td>還原位置與大小</td><td>恢復預設位置與 100% 大小，保留裁切、去背、旋轉與陰影。</td></tr>
       </tbody></table><p class="manual-callout">沒有看到交換提示時，放開只會移動商品。交換會將兩張商品放回對方商品格；連動開啟時，其他對應尺寸也會交換。</p>`},
-    {id:'edit',title:'圖片編輯與陰影',tour:'tools',figure:'tools',caption:'縮放、四方向位移、角度和位置還原都集中在同一區。',body:`
+    {id:'edit',title:'圖片編輯與陰影',tour:'shadow',figure:'tools',caption:'縮放、四方向位移、角度和位置還原都集中在同一區。',body:`
       <h4>編輯圖片</h4><ol><li>按<strong>編輯圖片</strong>，或雙擊畫布商品。</li><li>用<strong>橡皮擦</strong>移除局部；可調整筆刷大小。需要去背時，可用<strong>自動去背</strong>或<strong>點選顏色去背</strong>與容差。</li><li>選<strong>裁切模式</strong>並調整範圍，再按<strong>套用裁切</strong>，其他工具才會恢復。</li><li>完成後按<strong>完成套用</strong>回到畫布；取消可放棄這次編輯。</li></ol>
       <h4>陰影</h4><p>在右側「陰影」區勾選<strong>顯示陰影</strong>，再按<strong>調整陰影</strong>。可調光源角度、左右／上下位移、寬度、長度和顏色；完成後按套用。陰影編輯器的背景色只供預覽。</p>`,
       extra:`<div class="manual-detail-grid"><div><h4>避開檯子側面</h4><p>適用背景與商品存在時，右側上方會顯示「影子只落在檯面與地板」。全站與商城會依目前背景，保留檯面與地板的影子、排除檯子側面；加減檯子後範圍自動更新，商品本體不裁切。當日到貨背景的影子照常顯示。</p></div><div><h4>還原圖片編輯</h4><p>恢復圖片上傳時的裁切、去背、旋轉與陰影設定，保留目前位置與大小。只想調回構圖，請使用「還原位置與大小」。</p></div></div>`},
     {id:'modes',title:'切換圖片呈現',tour:'modes',figure:'modes',caption:'有圖示與文字的三選一按鈕；橘色表示目前模式。',body:`
       <p>選取商品後，在右側<strong>圖片呈現</strong>選擇其中一種方式：</p>
       <ul><li><strong>商品圖：</strong>保留商品外觀，可顯示與調整商品陰影。</li><li><strong>情境圖：</strong>將圖片放入拍立得情境相框，依商品所在版位自動傾斜並加上陰影。</li></ul>
-      <h4>調整情境圖</h4><ol><li>選擇<strong>情境圖</strong>，按下方實橘色<strong>調整情境圖</strong>。</li><li>在浮動編輯器中，用<strong>滑鼠滾輪放大或縮小</strong>（50%～300%），<strong>按住左鍵拖曳</strong>，決定相框內保留的範圍。也可按 ＋／− 或用方向鍵微調。</li><li><strong>填滿相框</strong>會恢復置中填滿；<strong>確認套用</strong>才更新畫布。取消、× 或 Esc 都保留原本設定。</li></ol><p>同一頁簽中、使用同一張圖的連動畫布一起更新；獨立編輯的畫布不受影響。相框本身的大小與位置，仍用「位置與大小」調整。</p>
+      <h4>調整情境圖</h4><ol><li>選擇<strong>情境圖</strong>，按下方實橘色<strong>調整情境圖</strong>。</li><li>在浮動編輯器中，用<strong>滑鼠滾輪放大或縮小</strong>（25%～300%），<strong>按住左鍵拖曳</strong>，決定相框內保留的範圍。也可按 ＋／− 或用方向鍵微調；縮到 100% 以下時，可刻意保留相框內的留白。</li><li><strong>填滿相框</strong>會恢復置中填滿；<strong>確認套用</strong>才更新畫布。取消、× 或 Esc 都保留原本設定。</li></ol><p>同一頁簽中、使用同一張圖的連動畫布一起更新；獨立編輯的畫布不受影響。相框本身的大小與位置，仍用「位置與大小」調整。</p>
       <p>點<strong>商品圖</strong>即可回到一般呈現。切換模式時會保留各模式先前調整的位置與大小。</p>`},
     {id:'logos',title:'品牌與平台 LOGO',tour:'brand',figure:'logo',caption:'品牌 LOGO 是上傳素材；平台 LOGO 則代表投放通路。',body:`
       <h4>品牌 LOGO</h4><ol><li>在左側第 3 步選取 1 張 LOGO，會先開啟<strong>編輯 LOGO</strong>浮動視窗。</li><li>選擇<strong>方形</strong>或<strong>橫式</strong>，用<strong>滾輪縮放、按住左鍵拖曳</strong>決定框內範圍。原始圖片會保留，不會被自動拉扁或拉長。</li><li>按<strong>加圓邊和底色</strong>，方形變圓形、橫式變膠囊；純色圖片沿用原底色，透明或無法辨識的底色補白色。再次按下即可取消。</li><li>按<strong>確認</strong>才加入畫布；取消、×、Esc 或點視窗外側，都不會上傳這張圖。</li></ol>
@@ -6097,7 +6172,15 @@ globalThis.PMAXImageCache = class extends Map {
       const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();
     });
     dialog.addEventListener('close',()=>{if(frame!==null)cancelAnimationFrame(frame);frame=null;if(!launching&&previousFocus?.isConnected)previousFocus.focus({preventScroll:true});});
-    return {open(){build();previousFocus=document.activeElement;launching=false;dialog.showModal();reader.scrollTop=0;nav.parentElement.scrollTop=0;updateCurrent();dialog.querySelector('#manualTitle').focus({preventScroll:true});}};
+    const closePreview=()=>{if(dialog.open&&!dialog.matches(':modal')){launching=true;dialog.close();}};
+    return {
+      open(){closePreview();build();previousFocus=document.activeElement;launching=false;dialog.showModal();reader.scrollTop=0;nav.parentElement.scrollTop=0;updateCurrent();dialog.querySelector('#manualTitle').focus({preventScroll:true});},
+      // Non-modal copy for the guided tour: a modal dialog would sit above
+      // the tour card and make it unreachable.
+      preview(){build();if(!dialog.open){launching=true;dialog.show();}reader.scrollTop=0;nav.parentElement.scrollTop=0;updateCurrent();},
+      hidePreview:closePreview,
+      section(id){build();return sections[chapters.findIndex(chapter=>chapter.id===id)]||null;}
+    };
   }
   root.PMAXManual={create};
 })(globalThis);
@@ -8350,7 +8433,7 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
   function sceneView(s,role,asset){const v=s?.sceneViews?.[role],ref=C.imageName(asset?.name||s?.images?.[role]||"",true);return v&&ref&&v.ref===ref?{zoom:Number(v.zoom)||1,x:Number(v.x)||0,y:Number(v.y)||0}:{zoom:1,x:0,y:0};}
   function setSceneView(ctx,source,role,view){
     const ref=C.imageName(source.images[role]||"",true);if(!ref)return;
-    const clean={ref,zoom:Math.max(.5,Math.min(3,Number(view.zoom)||1)),x:Math.max(-1,Math.min(1,Number(view.x)||0)),y:Math.max(-1,Math.min(1,Number(view.y)||0))};
+    const clean={ref,zoom:Math.max(.25,Math.min(3,Number(view.zoom)||1)),x:Math.max(-1,Math.min(1,Number(view.x)||0)),y:Math.max(-1,Math.min(1,Number(view.y)||0))};
     const previous=sceneView(source,role);if(["zoom","x","y"].every(key=>Math.abs(previous[key]-clean[key])<.0005))return;
     const targets=[[source,role]];
     if(source.layoutLinked!==false)for(const target of Object.values(ctx.states)){
@@ -9053,7 +9136,10 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
     onChange:({canUndo,canRedo,busy})=>{$("#undoBtn").disabled=!canUndo||busy;$("#redoBtn").disabled=!canRedo||busy;document.body.classList.toggle("history-busy",busy);$(".workspace").inert=busy||exporting||!document.getElementById("startScreen").hidden||!!document.querySelector("#pmax-tutorial-root:not([hidden])");},
     onStatus:status=>{const node=$("#localSaveStatus");node.textContent=status.message;node.classList.toggle("error",status.state==="error");}
   });
-  editorHistory.initialize().then(()=>{historyReady=true;}).catch(error=>{$("#localSaveStatus").textContent="本機暫存無法使用："+error.message;}).finally(()=>{document.body.classList.remove("restoring-local");});
+  editorHistory.initialize().then(()=>{historyReady=true;}).catch(error=>{$("#localSaveStatus").textContent="本機暫存無法使用："+error.message;}).finally(()=>{
+    document.body.classList.remove("restoring-local");
+    if(startScreen.hidden)openStart({closable:contexts.some(ctx=>ctx.imported)});
+  });
   function flushLocal(){if(tutorialWorkspace)return;saveLegacyState();if(historyReady&&!resetting){editorHistory.record({group:"final"});editorHistory.flush().catch(()=>{});}}
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flushLocal();});
   window.addEventListener("pagehide",flushLocal);
@@ -9064,35 +9150,41 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
     const activeCanvas=()=>cards.get(activeId)?.stage||$(".canvas-card .board-stage");
     const productRow=()=>$('#imageFields .is-selected .product-tools')?.closest('.image-field')||$('#imageFields .product-tools')?.closest('.image-field');
     const activeProduct=()=>{const item=cards.get(activeId);return item?.board.querySelector('[data-canvas-product-role="'+(item.selectedRole||'product1')+'"]')||item?.board.querySelector('[data-canvas-product-role]');};
+    // side: the card stays on one side for the whole step, chosen so it never
+    // covers the controls that step demonstrates.
     const steps=[
-      {id:"welcome",title:"從第一個版位開始",body:"跟著示範游標，從新增版位到下載成品。教學會暫時顯示完整範例，亮起的區域讓你對照操作與畫布結果。可隨時暫停、重播或跳步；結束後回到你原本的作品。",demo:"welcome",target:activeCanvas},
-      {id:"add",title:"1　新增版位",body:"按左側實橘色的「新增版位」，選擇背景，再上傳最多 3 張商品圖。也可以先進畫布、稍後補圖。每個自建頁簽會建立 5 種尺寸。",target:target("#addTabBtn"),demo:"add"},
-      {id:"tabs",title:"切換頁簽與畫布",body:"頁簽位於中間畫布上方；白底、橘色上緣代表目前頁簽，下方整組畫布會隨之切換。點選其中一張畫布後，右側工具會對應這張畫布。頁簽維持單排；名稱省略時，停留游標可看完整名稱。",target:target(".sheet-switcher"),demo:"sheets",missing:"新增第一個版位後，頁簽才會出現在畫布上方。"},
-      {id:"background",title:"切換背景與輔助框",body:"左側「切換背景」有全站、商城、蝦皮直營／當日到貨三種選擇，會更新目前頁簽的全部畫布；即使某張畫布已設為獨立編輯，背景仍會一起切換。台子旁的 ＋／− 會同步本頁簽的連動畫布；獨立編輯則只改這張。「顯示商品／人物位置框」方便確認預設區域，輔助框不會出現在下載圖片中。",target:target("#backgroundSection"),demo:"background",missing:"先新增版位，才會顯示背景選擇。"},
-      {id:"upload",title:"2　上傳商品圖片",body:"點擊或拖曳圖片到左側「商品圖片」，依序填入空格，每個版位最多 3 張。支援 PNG、JPG、WEBP、GIF、SVG、PSD。上傳完成後，右側才會出現對應圖片的編輯工具。",target:target("#productSection"),demo:"upload",missing:"先新增版位，才會顯示商品上傳區。"},
-      {id:"brand",title:"3　上傳品牌 LOGO",body:"選好檔案後，先在浮動視窗選方形或橫式，用滾輪縮放、按住左鍵拖曳；可開啟圓邊和底色。按確認才放進畫布，取消保留原狀。之後才出現加白底、變白與變黑選項。要再次調整，按 LOGO 縮圖旁的「編輯」重開同一視窗。",target:target("#brandLogoSection"),demo:"brand",missing:"先新增版位，再上傳品牌 LOGO，即可使用相關選項。"},
-      {id:"platform",title:"平台 LOGO 用在哪裡？",body:"平台 LOGO 代表投放通路，與你上傳的品牌 LOGO 不同。蝦皮直營背景可選直營、3C 家電或當日到貨，會更新本頁簽所有適用畫布。全站、商城使用固定 LOGO，因此不顯示選單。",target:target("#platformLogoSection"),demo:"logo",missing:"目前背景不需要選擇平台 LOGO；切到蝦皮直營背景才會顯示此功能。"},
-      {id:"copy",title:"4　編輯主標與副標",body:"在左側輸入文案、調整字色，或在畫布文字上雙擊編輯。自建頁簽的連動畫布會同步文案。完成輸入後會檢查用語，文字過長時會提示縮短。",target:target("#copySection"),demo:"text",missing:"新增版位後，左側會出現文案編輯。"},
-      {id:"transform",title:"移動、四角縮放與旋轉",body:"在畫布商品上按住滑鼠左鍵拖曳可移動。選取商品後，拖曳四個角點等比例縮放；拖曳上方的 ↻ 旋轉。右側「位置與大小」也可用方向鍵微調或輸入角度，按 Enter 或離開角度欄位即套用。",target:activeCanvas,demo:"transform",missing:"先上傳商品圖片，畫布上才會出現可操作的商品。"},
-      {id:"wheel",title:"用滑鼠滾輪放大、縮小",body:"把游標移到畫布商品上，滾輪向上滾動會放大、向下會縮小，不需要先按其他按鈕。縮放範圍為 20%～300%；右側拉桿可查看與調整比例。",target:activeCanvas,demo:"wheel",missing:"上傳商品後，將游標停在畫布商品上，即可使用滾輪。"},
-      {id:"swap",title:"按住左鍵拖拉，交換商品",body:"同一張畫布至少有 2 張商品時，按住其中一張的滑鼠左鍵，拖到另一張商品本體上。看到貼齊商品本體的橘黃色框與「放開交換商品」提示後放開，兩張商品就會交換。沒有出現提示時，只會移動商品。",target:activeCanvas,demo:"swap",missing:"先新增版位並上傳至少 2 張商品圖片，即可練習交換。"},
-      {id:"tools",title:"右側工具，依用途分區",body:"點選畫布商品，右側會捲到它的工具。「更換圖片／編輯圖片」處理素材；「位置與大小」集中縮放、移動、旋轉。「還原位置與大小」只還原位置與比例；「還原圖片編輯」才會還原裁切、去背、旋轉與陰影。",target:productRow,demo:"products",missing:"上傳商品後，右側才會出現圖片工具。"},
-      {id:"link",title:"連動或單獨調整",body:"畫布右上鎖頭關閉時，同頁簽、同品牌的對應商品會跨尺寸連動。想只調整一張畫布，先按鎖頭切成「獨立編輯」。再按一次恢復連動，之後的編輯會繼續同步。",target:()=>cards.get(activeId)?.lock,demo:"link",missing:"新增版位後，各畫布右上角會顯示連動鎖頭。"},
-      {id:"modes",title:"切換圖片呈現",body:"右側「圖片呈現」可選商品圖或情境圖：商品圖保留商品外觀；情境圖套入拍立得相框並依版位傾斜。按實橘色「調整情境圖」開啟浮動編輯器，用滾輪縮放、按住左鍵拖曳裁切。確認後才同步到畫布；取消保留原狀。要回復一般呈現，點「商品圖」即可。",target:()=>productRow()?.querySelector('[data-product-group="mode"]'),demo:"modes",missing:"上傳商品後，才會顯示圖片呈現按鈕。"},
-      {id:"shadow",title:"開關與調整陰影",body:"在商品工具的「陰影」區開啟顯示，再按「調整陰影」設定方向、位移、寬度、長度與顏色。全站與商城背景可用上方「影子只落在檯面與地板」，避開檯子側面。人物圖不使用陰影，相關工具會隱藏。",target:()=>productRow()?.querySelector('[data-product-group="shadow"]'),demo:"shadow",missing:"上傳一般商品或情境圖後，才會出現陰影工具；人物圖不顯示。"},
-      {id:"history",title:"上一步、下一步與本機暫存",body:"右上角「上一步／下一步」可復原或重做，也支援 Ctrl／⌘＋Z、Ctrl／⌘＋Shift＋Z。編輯會儲存在目前瀏覽器，留意儲存狀態；要換電腦繼續，請下載暫存檔。",target:target(".canvas-actions"),demo:"history"},
-      {id:"download",title:"下載所有頁簽的成品",body:"按右下「下載全部版位圖片＋暫存檔」，會將所有頁簽圖片分資料夾收進 ZIP，並附一份完整暫存檔。畫面預覽縮小不影響輸出原尺寸。更詳細的圖片編輯與操作速查，都在上方「說明書」。",target:target("#downloadAllBtn"),demo:"download",missing:"新增版位後，才會顯示下載按鈕。"}
+      {id:"add",title:"1　新增版位",body:"按左側實橘色的「新增版位」會開啟浮動視窗：第 1 步選背景，第 2 步上傳最多 3 張商品圖，按「進入畫布」就建立一個頁簽，內含 5 種尺寸。也可以先進畫布、稍後補圖。",target:target("#addTabBtn"),demo:"add",side:"right"},
+      {id:"tabs",title:"切換頁簽與畫布",body:"頁簽位於中間畫布上方；白底、橘色上緣代表目前頁簽，下方整組畫布會隨之切換。點選其中一張畫布後，右側工具會對應這張畫布。頁簽維持單排；名稱省略時，停留游標可看完整名稱。",target:target(".sheet-switcher"),demo:"sheets",missing:"新增第一個版位後，頁簽才會出現在畫布上方。",side:"right"},
+      {id:"background",title:"切換背景與輔助框",body:"左側「切換背景」有全站、商城、蝦皮直營／當日到貨三種選擇，會更新目前頁簽的全部畫布；即使某張畫布已設為獨立編輯，背景仍會一起切換。「顯示商品／人物位置框」方便確認預設區域，輔助框不會出現在下載圖片中。",target:target("#backgroundSection"),demo:"background",missing:"先新增版位，才會顯示背景選擇。",side:"right"},
+      {id:"stage",title:"拿掉或加回舞台",body:"全站與商城畫布的左右舞台旁有半透明控制，游標移上去會轉為實色。按 − 拿掉該側舞台，商品會自動落到平面；按 ＋ 加回。連動畫布會同步更新，獨立編輯的畫布保留自己的設定；兩側都拿掉時會使用空背景。",target:()=>cards.get(activeId)?.wrap.querySelector('.stage-toggle[data-side="left"]'),demo:"stage",missing:"切到全站或商城背景，選取畫布後才會顯示舞台控制。",side:"right"},
+      {id:"upload",title:"2　上傳商品圖片",body:"新增版位浮動視窗的第 2 步：把商品圖拖進虛線框，或點一下選檔，最多 3 張；清單會標示每張放進商品圖 1、2、3，按「進入畫布」就依序排進每個尺寸。之後要補圖或換圖，也可以在左側「2 商品圖片」上傳。支援 PNG、JPG、WEBP、GIF、SVG、PSD。",target:target("#productSection"),demo:"upload",missing:"先新增版位，才會顯示商品上傳區。",side:"right"},
+      {id:"brand",title:"3　上傳品牌 LOGO",body:"在左側「3 品牌 LOGO」選檔後，會先開啟「編輯 LOGO」浮動視窗：選方形或橫式，用滾輪縮放、按住左鍵拖曳，也可以加圓邊和底色。按確認才放進畫布，取消就不會上傳。之後按縮圖旁的「編輯」，可帶著上次的設定重開同一個視窗。",target:target("#brandLogoSection"),demo:"brand",missing:"先新增版位，再上傳品牌 LOGO，即可使用相關選項。",side:"right"},
+      {id:"platform",title:"平台 LOGO 用在哪裡？",body:"平台 LOGO 代表投放通路，與你上傳的品牌 LOGO 不同。蝦皮直營背景可選直營、3C 家電或當日到貨，會更新本頁簽所有適用畫布。全站、商城使用固定 LOGO，因此不顯示選單。",target:target("#platformLogoSection"),demo:"logo",missing:"目前背景不需要選擇平台 LOGO；切到蝦皮直營背景才會顯示此功能。",side:"right"},
+      {id:"copy",title:"4　編輯主標與副標",body:"在左側輸入文案、調整字色，或在畫布文字上雙擊編輯。自建頁簽的連動畫布會同步文案。完成輸入後會檢查用語，文字過長時會提示縮短。",target:target("#copySection"),demo:"text",missing:"新增版位後，左側會出現文案編輯。",side:"right"},
+      {id:"transform",title:"移動與旋轉",body:"在畫布商品上按住滑鼠左鍵拖曳即可移動。選取商品後，拖曳選取框上方的 ↻ 旋轉，拖曳時會即時顯示角度，放開即套用。右側「位置與大小」可用方向鍵微調，或輸入角度後按 Enter 套用。",target:activeCanvas,demo:"transform",missing:"先上傳商品圖片，畫布上才會出現可操作的商品。",side:"left"},
+      {id:"wheel",title:"放大、縮小：滾輪或四角",body:"把游標移到畫布商品上，滾輪向上放大、向下縮小，不需要先按其他按鈕；也可以拖曳選取框的四個角點等比例縮放。範圍 20%～300%，右側拉桿同步顯示比例。",target:activeCanvas,demo:"wheel",missing:"上傳商品後，將游標停在畫布商品上，即可使用滾輪。",side:"left"},
+      {id:"swap",title:"按住左鍵拖拉，交換商品",body:"同一張畫布至少有 2 張商品時，按住其中一張的滑鼠左鍵，拖到另一張商品本體上。看到貼齊商品本體的橘黃色框與「放開交換商品」提示後放開，兩張商品就會交換。沒有出現提示時，只會移動商品。",target:activeCanvas,demo:"swap",missing:"先新增版位並上傳至少 2 張商品圖片，即可練習交換。",side:"left"},
+      {id:"link",title:"連動或單獨調整",body:"畫布右上的鎖頭關閉時是「連動」：在一個尺寸調整商品，同頁簽、同品牌的其他尺寸會一起更新。只想改其中一張，先按鎖頭切成「獨立編輯」；再按一次就恢復連動，之後的編輯繼續同步。",target:()=>cards.get(activeId)?.lock,demo:"link",missing:"新增版位後，各畫布右上角會顯示連動鎖頭。",side:"left"},
+      {id:"modes",title:"商品圖、情境圖與調整情境圖",body:"右側「圖片呈現」可切換商品圖或情境圖：商品圖保留商品外觀；情境圖套入拍立得相框並依版位傾斜。按實橘色「調整情境圖」開啟浮動編輯器，用滾輪在 25%～300% 縮放、按住左鍵拖曳裁切。確認後才同步到畫布；取消保留原狀。點「商品圖」即可回復一般呈現。",target:()=>productRow()?.querySelector('[data-product-group="mode"]'),demo:"modes",missing:"上傳商品後，才會顯示圖片呈現按鈕。",side:"left"},
+      {id:"shadow",title:"開關與調整陰影",body:"在商品工具的「陰影」區開啟顯示，再按「調整陰影」設定方向、位移、寬度、長度與顏色。全站與商城背景可用上方「影子只落在檯面與地板」，避開檯子側面。人物圖不使用陰影，相關工具會隱藏。",target:()=>productRow()?.querySelector('[data-product-group="shadow"]'),demo:"shadow",missing:"上傳一般商品或情境圖後，才會出現陰影工具；人物圖不顯示。",side:"left"},
+      {id:"history",title:"上一步、下一步與本機暫存",body:"右上角「上一步／下一步」可復原或重做，也支援 Ctrl／⌘＋Z、Ctrl／⌘＋Shift＋Z。編輯會儲存在目前瀏覽器，留意儲存狀態；要換電腦繼續，請下載暫存檔。",target:target(".canvas-actions"),demo:"history",side:"left"},
+      {id:"download",title:"下載所有頁簽的成品",body:"按右下「下載全部版位圖片＋暫存檔」：所有頁簽的圖片會依頁簽分資料夾收進一個 ZIP，並附一份完整暫存檔，之後上傳就能接著編輯。畫面上的預覽縮小，不影響輸出原尺寸。",target:target("#downloadAllBtn"),demo:"download",missing:"新增版位後，才會顯示下載按鈕。",side:"right"},
+      {id:"manual",title:"說明書與重看教學",body:"右上角「說明書」是完整的圖文指南：左側目錄可直接跳到功能章節，每章的「看動態示範」會帶你回到對應的教學步驟。想從頭再看一次，按旁邊的「使用教學」。",target:target("#manualBtn"),demo:"welcome",side:"right"}
     ];
-    let liveTarget=null;
-    for(const step of steps){const original=step.target;step.preview=activeCanvas;step.target=()=>liveTarget?.()||original?.();}
     const manualDialog=$("#manualDialog");
+    let liveTarget=null,simOpen=false;
+    const manualPreviewOpen=()=>manualDialog.open&&!manualDialog.matches(':modal');
+    // The second cutout keeps the surface that shows the result lit: the
+    // floating window while one is open, otherwise the active canvas.
+    const previewTarget=()=>!startScreen.hidden?$('#startScreen .start-card'):manualPreviewOpen()?manualDialog:simOpen?null:activeCanvas();
+    for(const step of steps){const original=step.target;step.preview=previewTarget;step.target=()=>liveTarget?.()||original?.();}
     let tutorial;
     const manual=PMAXManual.create({dialog:manualDialog,steps,startTour:index=>tutorial?.start(index)});
     $("#manualBtn").addEventListener("click",()=>{if(HELP_LINKS.manual){window.open(HELP_LINKS.manual,"_blank","noopener");return;}closeImagePicker();manual.open();});
     $("#videoBtn").hidden=!HELP_LINKS.video;
     $("#videoBtn").addEventListener("click",()=>{if(HELP_LINKS.video)window.open(HELP_LINKS.video,"_blank","noopener");else toast("教學影片尚未提供連結；可先使用「使用教學」互動導覽或「說明書」。");});
 
-    let view=null,media=null,player=null,restoreViewFrame=null;
+    let view=null,media=null,player=null,restoreViewFrame=null,startSaved=null,sceneSim=null;
     const motionQuery=matchMedia('(prefers-reduced-motion: reduce)');
     function reveal(node){
       if(!node?.getClientRects().length)return;
@@ -9113,16 +9205,28 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
         const url=await raster(sample.src),name=sample.name+'.png';if(signal.aborted)return null;return {name,url,product:await prepareEditableImage(url,name)};
       }));
       if(signal.aborted)return null;
-      const svg='<svg xmlns="http://www.w3.org/2000/svg" width="500" height="140" viewBox="0 0 500 140"><g fill="#284d43"><path d="M35 97V44h10v44h42v9Z"/><path d="M55 52q-7-30 24-32q3 27-24 32"/><text x="110" y="87" font-family="sans-serif" font-weight="700" font-size="51" letter-spacing="5">DAYLIFE</text><text x="113" y="115" font-family="sans-serif" font-size="13" letter-spacing="7">EVERYDAY ESSENTIALS</text></g></svg>';
-      const logo={name:'DAYLIFE 品牌LOGO.png',url:await raster('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg))};
+      // Font metrics vary by system, so the rendered artwork is trimmed and
+      // padded evenly; the logo then sits centred in every frame.
+      async function centred(src){
+        const img=await BNImageKit.loadImage(src),w=img.naturalWidth,h=img.naturalHeight,canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+        const g=canvas.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0);const data=g.getImageData(0,0,w,h).data;
+        let left=w,top=h,right=-1,bottom=-1;
+        for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(data[(y*w+x)*4+3]>8){if(x<left)left=x;if(x>right)right=x;if(y<top)top=y;if(y>bottom)bottom=y;}
+        if(right<0)return canvas.toDataURL('image/png');
+        const cw=right-left+1,ch=bottom-top+1,pad=Math.round(ch*.18),out=document.createElement('canvas');out.width=cw+pad*2;out.height=ch+pad*2;
+        out.getContext('2d').drawImage(canvas,left,top,cw,ch,pad,pad,cw,ch);return out.toDataURL('image/png');
+      }
+      const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="280" viewBox="0 0 500 140"><g fill="#284d43"><path d="M35 97V44h10v44h42v9Z"/><path d="M55 52q-7-30 24-32q3 27-24 32"/><text x="110" y="87" font-family="sans-serif" font-weight="700" font-size="51" letter-spacing="5">DAYLIFE</text><text x="113" y="115" font-family="sans-serif" font-size="13" letter-spacing="7">EVERYDAY ESSENTIALS</text></g></svg>';
+      const logo={name:'DAYLIFE 品牌LOGO.png',url:await centred('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg))};
+      const logoImage=await BNImageKit.loadImage(logo.url);logo.ratio=logoImage.naturalWidth/logoImage.naturalHeight;
       logo.product=await prepareEditableImage(logo.url,logo.name,{kind:'logo'});
       if(signal.aborted)return null;
-      const first=samples[0].product;
-      const rotated=await BNImageKit.rotate(first,12),noShadow=await BNImageKit.setShadow(first,false);if(signal.aborted)return null;
+      const first=samples[0].product,third=samples[2]?.product||first;
+      const rotated3=await BNImageKit.rotate(third,-10),noShadow=await BNImageKit.setShadow(first,false);if(signal.aborted)return null;
       // Prewarm bounded presentation variants before the timeline starts.
       await PMAXImagePresentation.getPresentation(first,{mode:'person'});
       await PMAXImagePresentation.getPresentation(first,{mode:'scene',templateSrc:assetPath('情境圖.PNG'),angle:PMAXProducts.sceneAngle(LAYOUTS[C.ORDER[0]],'product1')});
-      return {samples,logo,rotated,noShadow};
+      return {samples,logo,rotated3,noShadow};
     }
     function demoContexts(){
       return ['all','day'].map((themeId,i)=>{
@@ -9137,14 +9241,89 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
         ctx.originalCopy=copyBaseline(ctx.states);return ctx;
       });
     }
-    function stopDemo(){player?.stop();player=null;liveTarget=null;document.querySelector('.pmt-live-cursor')?.setAttribute('hidden','');$('#logoSelect').removeAttribute('size');}
-    function rememberView(){return {panes:[...document.querySelectorAll('.sidebar-content,.canvases,.image-sidebar')].map(node=>({node,top:node.scrollTop,left:node.scrollLeft})),x:scrollX,y:scrollY,selected:[...cards].map(([id,item])=>[id,item.selectedRole]),status:$('#localSaveStatus').textContent,statusClass:$('#localSaveStatus').className,undo:$('#undoBtn').disabled,redo:$('#redoBtn').disabled};}
+    // The real「新增版位」window doubles as the demo surface; whatever the
+    // user had chosen in it is kept aside and put back afterwards.
+    const demoFiles=()=>media.samples.map(asset=>({file:{name:asset.name,size:asset.url.length},url:asset.url}));
+    function showDemoStart(step,theme=null){
+      if(!startSaved)startSaved={theme:startTheme,files:startFiles,progress:$('#startProgress').textContent,pane:Number(startScreen.querySelector('.start-pane:not([hidden])')?.dataset.pane)||1,closeHidden:$('#startClose').hidden};
+      startTheme=theme;startFiles=[];$('#startProgress').textContent='';$('#startClose').hidden=false;$('#startDrop').classList.remove('drag-over');
+      drawStartThemes();setStartStep(step);startScreen.hidden=false;
+    }
+    function hideDemoStart(){
+      if(!startSaved)return;
+      const saved=startSaved;startSaved=null;startScreen.hidden=true;$('#startDrop').classList.remove('drag-over');
+      startTheme=saved.theme;startFiles=saved.files;$('#startClose').hidden=saved.closeHidden;
+      drawStartThemes();drawStartChosen();drawStartFiles();setStartStep(saved.pane===2&&saved.theme?2:1);$('#startProgress').textContent=saved.progress;
+    }
+    // Simulated floating editors. The real ones are modal <dialog>s that would
+    // cover the tutorial card, so the demo draws faithful copies in place.
+    const simRoot=document.createElement('div');simRoot.className='pmt-sim';simRoot.hidden=true;simRoot.setAttribute('aria-hidden','true');
+    simRoot.innerHTML='<div class="pmt-sim-window pmt-sim-logo" hidden><div class="pmt-sim-lpe-head"><b>編輯 LOGO</b><span>×</span></div><div class="pmt-sim-lpe-body"><div class="pmt-sim-lpe-stage"><div class="pmt-sim-lpe-frame"><img alt=""></div></div><div class="pmt-sim-lpe-tip">滾輪縮放，拖曳調整位置</div><div class="pmt-sim-lpe-controls"><div><span class="pmt-sim-btn" data-sim="square">方形</span><span class="pmt-sim-btn" data-sim="horizontal">橫式</span></div><span class="pmt-sim-btn" data-sim="plate">加圓邊和底色</span></div></div><div class="pmt-sim-lpe-foot"><span class="pmt-sim-btn ghost">取消</span><span class="pmt-sim-btn primary" data-sim="confirm">確認</span></div></div>'+
+      '<div class="pmt-sim-window pmt-sim-scene" hidden><header><b>調整情境圖</b><span>×</span></header><div class="pmt-sim-scene-body"><p>滾輪放大縮小（25%～300%）· 按住左鍵拖曳<br>相框內就是保留的範圍，確認後才套用到畫布。</p><div class="pmt-sim-scene-stage"><canvas></canvas></div><div class="pmt-sim-scene-tools"><span>−</span><output>100%</output><span>＋</span><span class="fit">填滿相框</span></div></div><footer><span class="ghost">取消</span><span class="primary" data-sim="confirm">確認套用</span></footer></div>';
+    const simWindow=kind=>simRoot.querySelector('.pmt-sim-'+kind);
+    function freeRegion(){
+      const card=document.querySelector('#pmax-tutorial-root .pmt-card')?.getBoundingClientRect();
+      if(!card||innerWidth<=960)return {left:12,width:innerWidth-24};
+      return card.left+card.width/2>innerWidth/2?{left:16,width:Math.max(240,card.left-32)}:{left:card.right+16,width:Math.max(240,innerWidth-card.right-32)};
+    }
+    function placeSim(){
+      const win=simRoot.querySelector('.pmt-sim-window:not([hidden])');if(!win)return;
+      const free=freeRegion();win.style.left=Math.round(free.left+Math.max(0,(free.width-win.offsetWidth)/2))+'px';win.style.top=Math.round(Math.max(12,(innerHeight-win.offsetHeight)/2))+'px';
+    }
+    function showSim(kind){simRoot.hidden=false;for(const win of simRoot.children)win.hidden=!win.classList.contains('pmt-sim-'+kind);simOpen=true;if(kind==='scene')sizeSceneSim();placeSim();}
+    function hideSim(){simRoot.hidden=true;for(const win of simRoot.children)win.hidden=true;simOpen=false;}
+    const logoSim={shape:'square',plate:false,zoom:1};
+    function renderLogoSim(){
+      const win=simWindow('logo'),frame=win.querySelector('.pmt-sim-lpe-frame'),img=frame.querySelector('img');
+      if(media&&img.getAttribute('src')!==media.logo.url)img.src=media.logo.url;
+      const f=logoSim.shape==='horizontal'?{w:320,h:160}:{w:320,h:320},ratio=media?.logo.ratio||3.5;
+      frame.style.width=f.w+'px';frame.style.height=f.h+'px';frame.style.borderRadius=logoSim.plate?(logoSim.shape==='horizontal'?'9999px':'50%'):'10px';frame.classList.toggle('plate',logoSim.plate);
+      const w=Math.min(f.w,f.h*ratio)*logoSim.zoom,h=w/ratio;
+      Object.assign(img.style,{width:w+'px',height:h+'px',left:(f.w-w)/2+'px',top:(f.h-h)/2+'px'});
+      win.querySelector('[data-sim="square"]').classList.toggle('active',logoSim.shape!=='horizontal');
+      win.querySelector('[data-sim="horizontal"]').classList.toggle('active',logoSim.shape==='horizontal');
+      const plate=win.querySelector('[data-sim="plate"]');plate.classList.toggle('active',logoSim.plate);plate.textContent=logoSim.plate?'取消圓邊和底色':'加圓邊和底色';
+    }
+    const demoLogoFrame=()=>({shape:'horizontal',plate:true,plateColor:'#ffffff',editorPosition:{zoom:.88,offsetX:0,offsetY:0}});
+    function demoLogoState(source){return {...source,images:{...source.images,vendor:media.logo.name},vendorFrame:{...demoLogoFrame(),ref:C.imageName(media.logo.name,true)},vendorTint:'original',vendorWhiteBackground:false,vendorCrop:null,vendorPlate:null};}
+    function applyDemoLogo(){
+      const frame=demoLogoFrame(),ref=C.imageName(media.logo.name,true);
+      for(const s of Object.values(context().states)){s.images.vendor=media.logo.name;s.vendorFrame={...frame,ref,editorPosition:{...frame.editorPosition}};s.vendorTint='original';s.vendorWhiteBackground=false;s.vendorCrop=null;s.vendorPlate=null;}
+      for(const id of cards.keys())renderBoard(id);drawEditor();
+    }
+    async function prepareSceneSim(){
+      const asset=C.matchImage(state().images.product1,assets).asset;if(!asset?.product)return;
+      await PMAXStaticAssets.ensure(['情境圖.PNG']);
+      sceneSim={scene:await PMAXImagePresentation.prepareScene(PMAXProducts.entry(state(),'product1',asset).product,assetPath('情境圖.PNG')),draft:{zoom:1,x:0,y:0}};
+    }
+    function sizeSceneSim(){
+      if(!sceneSim)return;
+      const canvas=simWindow('scene').querySelector('canvas'),prepared=sceneSim.scene.prepared,ratio=prepared.width/prepared.height;
+      const width=Math.max(120,Math.min(560,Math.min(720,freeRegion().width)-112,(innerHeight-330)*ratio)),dpr=Math.min(2,devicePixelRatio||1);
+      canvas.width=Math.round(width*dpr);canvas.height=Math.round(width/ratio*dpr);canvas.style.width=width+'px';canvas.style.height=width/ratio+'px';renderSceneSim();
+    }
+    function renderSceneSim(){if(!sceneSim)return;const win=simWindow('scene');PMAXImagePresentation.paintScene(win.querySelector('canvas'),sceneSim.scene,sceneSim.draft);win.querySelector('output').textContent=Math.round(sceneSim.draft.zoom*100)+'%';}
+    addEventListener('resize',()=>{if(!simOpen)return;if(!simWindow('scene').hidden)sizeSceneSim();placeSim();});
+    function packageTree(){
+      const stamp=new Date().toISOString().slice(0,10).replace(/-/g,''),esc=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+      return '<div class="pmt-pack"><div class="pmt-pack-zip"><i>ZIP</i><b>全部版位_'+stamp+'_圖片與暫存.zip</b></div><ul>'+contexts.map(ctx=>'<li><i class="dir"></i><span>'+esc(sheetLabel(ctx))+'</span><em>'+idsFor(ctx).length+' 張 PNG</em></li>').join('')+'<li><i class="file"></i><span>全部版位暫存.pmax.json</span><em>完整暫存</em></li></ul></div>';
+    }
+    function resetDownloadDemo(){
+      if(!exporting)$('#downloadAllBtn').textContent='下載全部版位圖片＋暫存檔';
+      const status=$('#downloadStatus'),saved=view?.downloadStatus;if(saved){status.hidden=saved.hidden;status.textContent=saved.text;status.classList.toggle('error',saved.error);}
+    }
+    function stopDemo(){
+      player?.stop();player=null;liveTarget=null;
+      const cursor=document.querySelector('.pmt-live-cursor');if(cursor){cursor.setAttribute('hidden','');delete cursor.dataset.files;}
+      $('#logoSelect').removeAttribute('size');hideSim();hideDemoStart();manual.hidePreview();resetDownloadDemo();
+    }
+    function rememberView(){const status=$('#downloadStatus');return {panes:[...document.querySelectorAll('.sidebar-content,.canvases,.image-sidebar')].map(node=>({node,top:node.scrollTop,left:node.scrollLeft})),x:scrollX,y:scrollY,selected:[...cards].map(([id,item])=>[id,item.selectedRole]),status:$('#localSaveStatus').textContent,statusClass:$('#localSaveStatus').className,undo:$('#undoBtn').disabled,redo:$('#redoBtn').disabled,downloadStatus:{hidden:status.hidden,text:status.textContent,error:status.classList.contains('error')},start:{open:!startScreen.hidden,closable:startClosable,closeHidden:$('#startClose').hidden}};}
     function restoreDemo(){
       stopDemo();if(!tutorialWorkspace)return;
       const saved=tutorialWorkspace;
       contexts=saved.project.contexts;currentId=saved.project.currentId;activeId=saved.project.activeId;bookName=saved.project.bookName;sourceMeta=saved.project.sourceMeta;showGuides=saved.project.showGuides;
       assets.splice(0,assets.length,...saved.assets);uploadWarnings=saved.uploadWarnings;errorMessage=saved.errorMessage;
-      document.body.classList.remove('tutorial-demo');document.querySelector('.pmt-upload-samples')?.remove();
+      document.body.classList.remove('tutorial-demo');sceneSim=null;
       // Keep the persistence barrier up through rendering and selection restoration.
       showContext(currentId,{record:false});
       for(const [id,role]of view.selected){const item=cards.get(id);if(item&&role){item.selectedRole=role;renderBoard(id);}}
@@ -9153,30 +9332,55 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
       const savedView=view,restoreScroll=()=>{for(const {node,top,left}of savedView.panes){node.scrollTop=top;node.scrollLeft=left;}window.scrollTo(savedView.x,savedView.y);};
       restoreScroll();if(restoreViewFrame!==null)cancelAnimationFrame(restoreViewFrame);
       restoreViewFrame=requestAnimationFrame(()=>{restoreViewFrame=null;if(!tutorialWorkspace)restoreScroll();});
+      if(view.start.open){startClosable=view.start.closable;$('#startClose').hidden=view.start.closeHidden;startScreen.hidden=false;$('.topbar').inert=true;$('.workspace').inert=true;}
       tutorialWorkspace=null;media=null;view=null;delete document.getElementById('pmax-tutorial-root').dataset.live;
     }
-    function selectDemoProduct(){const item=cards.get(activeId);if(item){item.selectedRole='product1';item.interaction?.select('product1');}}
-    function renderDemo(){renderBoard(activeId);drawEditor();highlightImageTools('product1');}
-    function demoProduct(){return cards.get(activeId)?.productItems?.product1;}
-    function setDemoProduct(product){const item=demoProduct();if(item){PMAXProducts.entry(state(),'product1',item.asset).product=product;renderDemo();}}
-    function demoTransform(values){const item=demoProduct();if(!item)return;const t=PMAXProducts.transform(state(),'product1',item.asset);Object.assign(t,values);cards.get(activeId).interaction?.refresh();const row=productRow(),range=row?.querySelector('input[type=range]'),output=row?.querySelector('output');if(range)range.value=Math.round(t.scale*100);if(output)output.textContent=Math.round(t.scale*100)+'%';}
+    const demoRole=()=>cards.get(activeId)?.selectedRole||'product1';
+    const productControl=key=>productRow()?.querySelector('[data-product-action="'+key+'"]');
+    function selectDemoProduct(role='product1'){const item=cards.get(activeId);if(item){item.selectedRole=role;item.interaction?.select(role);}}
+    function renderDemo(role=demoRole()){renderBoard(activeId);drawEditor();highlightImageTools(role);}
+    function demoItem(role=demoRole()){return cards.get(activeId)?.productItems?.[role];}
+    function setDemoProduct(product,role=demoRole()){const item=demoItem(role);if(item){PMAXProducts.entry(state(),role,item.asset).product=product;renderDemo(role);}}
+    function demoTransform(values,role=demoRole()){const item=demoItem(role);if(!item)return;const t=PMAXProducts.transform(state(),role,item.asset);Object.assign(t,values);cards.get(activeId).interaction?.refresh();const row=productRow(),range=row?.querySelector('input[type=range]'),output=row?.querySelector('output');if(range)range.value=Math.round(t.scale*100);if(output)output.textContent=Math.round(t.scale*100)+'%';}
+    // Same visual feedback as dragging the real ↻ handle: the image and its
+    // selection turn together and the handle shows the live angle.
+    function demoRotate(delta,role=demoRole()){
+      const item=demoItem(role),board=cards.get(activeId)?.board;if(!item||!board)return;
+      const base=PMAXProducts.entry(state(),role,item.asset).product?.meta?.rotate||0,turn='rotate('+delta+'deg)';
+      item.img.style.transform=turn;if(item.shadowImg)item.shadowImg.style.transform=turn;
+      const selection=board.querySelector('.pmax-product-selection');if(selection)selection.style.transform=turn;
+      const handle=board.querySelector('.pmax-product-rotate');if(handle)handle.textContent=Math.round(base+delta)+'°';
+      const angle=productControl('angle');if(angle)angle.value=Math.round(base+delta);
+    }
+    function clearRotate(role=demoRole()){
+      const item=demoItem(role),board=cards.get(activeId)?.board;
+      if(item){item.img.style.transform='';if(item.shadowImg)item.shadowImg.style.transform='';}
+      const selection=board?.querySelector('.pmax-product-selection');if(selection)selection.style.transform='';
+      const handle=board?.querySelector('.pmax-product-rotate');if(handle)handle.textContent='↻';
+    }
     function demoCopy(text){for(const s of Object.values(context().states))s.title.text=text;const input=$('#field-title');if(input)input.value=text;updateCopyBoards([...cards.keys()]);}
-    function demoMode(mode){PMAXProducts.setMode(context().states,state(),'product1',mode,LAYOUTS,assets);renderDemo();}
+    function demoMode(mode){PMAXProducts.setMode(context().states,state(),'product1',mode,LAYOUTS,assets);renderDemo('product1');}
+    function demoSceneView(zoom,x=0,y=0){const ref=C.imageName(state().images.product1||'',true);for(const s of Object.values(context().states))s.sceneViews={...(s.sceneViews||{}),product1:{ref,zoom,x,y}};renderDemo('product1');}
     function demoSwitch(index){showContext(contexts[index].id,{record:false});reveal(activeCanvas());tutorial.refresh();}
     function playDemo(step,signal){
       const root=document.getElementById('pmax-tutorial-root'),cursor=root.querySelector('.pmt-live-cursor'),caption=root.querySelector('.pmt-live-caption'),progress=root.querySelector('.pmt-live-track i'),stateLabel=root.querySelector('.pmt-live-state');
-      root.dataset.concept=String(['add','restore','download','brand','modes'].includes(step.id));
+      root.dataset.concept=String(['restore','download'].includes(step.id));
       root.querySelector('.pmt-pause').disabled=motionQuery.matches;
-      const control=key=>()=>productRow()?.querySelector('[data-product-action="'+key+'"]');
+      const control=productControl;
       const stage=()=>activeCanvas(),product=()=>activeProduct();
-      const phases=[],add=(label,target,enter=()=>{},frame=null,duration=1800,gesture='click')=>phases.push({label,target,enter,frame,duration,gesture});
+      const productNode=role=>()=>cards.get(activeId)?.board.querySelector('[data-canvas-product-role="'+role+'"]');
+      const rotateHandle=()=>cards.get(activeId)?.board.querySelector('.pmax-product-rotate:not([hidden])');
+      // options: after = what stays lit once the action happened, from = where
+      // the cursor enters, hint = cursor label, still = reduced-motion frame.
+      const phases=[],add=(label,target,enter=()=>{},frame=null,duration=1800,gesture='click',options={})=>phases.push({label,target,enter,frame,duration,gesture,...options});
       const switchBackground=id=>{for(const s of Object.values(context().states)){s.theme=id;s.logo=C.validLogo(id,s.logo);}renderDemo();};
-      if(step.id==='welcome'){
-        add('這是一份完整範例：商品、品牌與活動文案。',stage,()=>{},null,2200,'look');
-        add('同一份素材，自動排成 5 種尺寸。',()=>$('#sheetTabs'),()=>{},null,2200,'look');
-      }else if(step.id==='add'){
-        add('按「新增版位」，選背景與商品圖片。',()=>$('#addTabBtn'));
-        add('建立完成：上方新增一個頁簽，內含 5 種尺寸。',()=>$('#sheetTabs'),()=>{if(contexts.length===1)contexts.push(demoContexts()[1]);demoSwitch(1);},null,2300);
+      if(step.id==='add'){
+        const startCard=()=>$('#startScreen .start-card');
+        add('按左側實橘色的「新增版位」。',()=>$('#addTabBtn'),()=>showDemoStart(1),null,1900,'click',{after:startCard});
+        add('浮動視窗第 1 步：選背景，決定頁簽的平台與風格。',()=>$('#startThemes'),()=>{},null,2100,'look');
+        add('選「蝦皮直營」，進入第 2 步。',()=>$('#startThemes [data-theme="day"]'),()=>{startTheme=C.THEMES.find(theme=>theme.id==='day');setStartStep(2);},null,1900,'click',{after:startCard});
+        add('第 2 步：放入最多 3 張商品圖（第 6 步詳細示範）。',()=>$('#startFiles'),()=>{startFiles=demoFiles();drawStartFiles();},null,2200,'look',{still:true});
+        add('按「進入畫布」：上方新增頁簽，內含 5 種尺寸。',()=>$('#startDone'),()=>{hideDemoStart();if(contexts.length===1)contexts.push(demoContexts()[1]);demoSwitch(1);},null,2700,'click',{after:()=>$('#sheetTabs')});
       }else if(step.id==='tabs'){
         add('點「週末好物・直營」，下方整組畫布一起切換。',()=>$('#sheetTabs .sheet-tab-wrap:last-child .sheet-tab'),()=>demoSwitch(1));
         add('再切回「日常選物・全站」，回到這組作品。',()=>$('#sheetTabs .sheet-tab'),()=>demoSwitch(0));
@@ -9184,51 +9388,89 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
         add('選商城背景，此頁簽的全部尺寸一起切換。',()=>$('#backgroundPicker [data-theme="mall"]'),()=>switchBackground('mall'));
         add('切回全站，全部尺寸與平台標誌同步更新。',()=>$('#backgroundPicker [data-theme="all"]'),()=>switchBackground('all'));
         add('開啟位置框，確認商品與人物的預設區域。',()=>$('#guideToggle'),()=>{showGuides=true;$('#guideToggle').checked=true;for(const item of cards.values())item.board.classList.remove('hide-guides');});
+      }else if(step.id==='stage'){
+        add('舞台旁的半透明 −：移上去會變成實色。',()=>cards.get(activeId)?.wrap.querySelector('.stage-toggle[data-side="left"]'),()=>{},null,1900,'look');
+        add('按 − 拿掉左舞台，商品自動落到平面。',()=>cards.get(activeId)?.wrap.querySelector('.stage-toggle[data-side="left"]'),()=>toggleStage(activeId,'left'),null,2300);
+        add('同頁簽的連動畫布會一起更新。',()=>$('.canvases'),()=>{},null,1900,'look');
+        add('按 ＋ 加回舞台，商品回到舞台構圖。',()=>cards.get(activeId)?.wrap.querySelector('.stage-toggle[data-side="left"]'),()=>toggleStage(activeId,'left'),null,2300);
       }else if(step.id==='upload'){
-        add('選取三張商品圖，按順序放進商品格。',()=>$('#productDrop'),()=>{},null,1400);
-        media.samples.forEach((asset,i)=>add('商品 '+(i+1)+'：'+asset.name.replace(/\.png$/,''),()=>document.querySelectorAll('.pmt-upload-samples img')[i],()=>{for(const s of Object.values(context().states))s.images['product'+(i+1)]=asset.name;for(const id of cards.keys())renderBoard(id);drawEditor();},p=>{const node=cards.get(activeId)?.board.querySelector('[data-canvas-product-role="product'+(i+1)+'"]');if(node)node.style.opacity=String(.3+.7*Math.min(1,p*3));},1500,'look'));
+        const startCard=()=>$('#startScreen .start-card'),drop=()=>$('#startDrop'),ghost=cursor.querySelector('.pmt-drag-files');
+        add('新增版位的第 2 步：上傳商品圖片，背景已選「全站」。',startCard,()=>{},null,2100,'look');
+        add('把商品圖拖進虛線框；也可以點一下選檔。',drop,()=>{
+          ghost.replaceChildren(...media.samples.slice(0,3).map(asset=>{const img=new Image();img.src=asset.product.src;img.alt='';return img;}));
+          const count=document.createElement('b');count.textContent=String(Math.min(3,media.samples.length));ghost.append(count);cursor.dataset.files='';
+        },p=>drop()?.classList.toggle('drag-over',p>.55),2400,'drag',{hint:'拖進 3 張商品圖',from:()=>{const r=startCard()?.getBoundingClientRect();return r?{x:Math.max(24,r.left-150),y:r.top+r.height*.62}:null;}});
+        add('放開：清單標示每張放進商品圖 1、2、3。',()=>$('#startFiles'),()=>{delete cursor.dataset.files;drop()?.classList.remove('drag-over');startFiles=demoFiles();drawStartFiles();},null,2300,'look',{still:true});
+        add('按「進入畫布（3 張圖片）」。',()=>$('#startDone'),()=>{},p=>{$('#startProgress').textContent='正在處理圖片 '+Math.min(3,1+Math.floor(p*3))+'／3…';},2000,'click');
+        add('完成：三張商品依序排進每個尺寸。',stage,()=>{hideDemoStart();for(const s of Object.values(context().states))media.samples.forEach((asset,i)=>s.images['product'+(i+1)]=asset.name);for(const id of cards.keys())renderBoard(id);drawEditor();},p=>{for(const item of cards.values())for(const node of item.board.querySelectorAll('[data-canvas-product-role]'))node.style.opacity=String(Math.min(1,.2+p*2));},2300,'look');
+        add('之後要補圖或換圖，也可以用左側「2 商品圖片」。',()=>$('#productSection'),()=>{},null,2300,'look');
       }else if(step.id==='brand'){
-        add('選檔後先開浮動視窗：選方／橫、圓邊底色，再用滾輪和拖曳調整。',()=>$('#brandLogoDrop'),()=>{},null,3000,'look');
-        add('按確認後，LOGO 才放上畫布，並顯示顏色選項。',()=>$('#brandLogoList'),()=>{},null,2100,'look');
-        add('需要再調整時，按縮圖旁的「編輯」，帶入上次的設定。',()=>$('#brandLogoList .brand-logo-edit'),()=>{},null,2200,'look');
-        add('變黑：只改 LOGO 顏色，透明背景保持透明。',()=>$('#vendorBlackLogo'),()=>{state().vendorTint='black';drawAssetControls();renderBoard(activeId);});
-        add('變白：適合目前的深色背景。',()=>$('#vendorWhiteLogo'),()=>{state().vendorTint='white';drawAssetControls();renderBoard(activeId);});
+        const win=()=>simWindow('logo'),button=key=>()=>win()?.querySelector('[data-sim="'+key+'"]');
+        add('點左側「3 品牌 LOGO」，選擇 LOGO 檔案。',()=>$('#brandLogoDrop'),()=>{Object.assign(logoSim,{shape:'square',plate:false,zoom:1});renderLogoSim();showSim('logo');},null,2000,'click',{after:win});
+        add('選好檔案後，先開啟「編輯 LOGO」浮動視窗。',win,()=>{},null,1900,'look');
+        add('選擇形狀：這次用「橫式」。',button('horizontal'),()=>{logoSim.shape='horizontal';renderLogoSim();},null,1700);
+        add('滾輪縮放、按住左鍵拖曳，決定框內範圍。',()=>win()?.querySelector('.pmt-sim-lpe-frame'),()=>{},p=>{logoSim.zoom=1-.12*p;renderLogoSim();},2100,'wheel');
+        add('「加圓邊和底色」：橫式會變成膠囊形底。',button('plate'),()=>{logoSim.plate=true;renderLogoSim();},null,1800,'click',{still:true});
+        add('按「確認」，LOGO 才放進畫布。',button('confirm'),()=>{hideSim();applyDemoLogo();},null,2600,'click',{after:stage});
+        add('左側出現縮圖；按「編輯」可帶著上次的設定重開。',()=>$('#brandLogoList'),()=>{},null,2300,'look');
+        add('也可以依背景加白底，或改成白色、黑色 LOGO。',()=>$('#brandLogoOptions'),()=>{},null,2100,'look');
       }else if(step.id==='platform'){
         for(const logo of C.THEMES.find(t=>t.id==='day').logos)add('選「'+C.LOGOS.find(l=>l.id===logo).label+'」，更新同頁簽的平台標誌。',()=>$('#logoSelect'),()=>{for(const s of Object.values(context().states))s.logo=logo;drawAssetControls();$('#logoSelect').size=3;for(const id of cards.keys())renderBoard(id);},null,1900);
       }else if(step.id==='copy'){
         let last='';add('輸入文案，旁邊的畫布即時更新。',()=>$('#field-title'),()=>{},p=>{const text='週末好物精選'.slice(0,Math.max(1,Math.ceil(p*6)));if(text!==last){last=text;demoCopy(text);}},2200,'type');
         add('完成：這組連動尺寸也套用同一句主標。',()=>cards.get(activeId)?.board.querySelector('[data-copy="title"]'),()=>demoCopy('週末好物精選'),null,2200,'look');
       }else if(step.id==='transform'){
-        add('按住左鍵，拖曳商品調整位置。',product,()=>{},p=>demoTransform({x:32*p,y:-12*p}),1900,'drag');
-        add('拖曳角點，等比例放大商品。',()=>cards.get(activeId)?.board.querySelector('.pmax-product-resize'),()=>{},p=>demoTransform({scale:1+.22*p}),1800,'drag');
-        add('拖曳上方旋轉點；右側顯示 12°。',()=>cards.get(activeId)?.board.querySelector('.pmax-product-rotate'),()=>{},p=>{const item=demoProduct();if(item)item.img.style.transform='rotate('+(12*p)+'deg)';const angle=control('angle')();if(angle)angle.value=Math.round(12*p);},1800,'drag');
-        add('位置、大小、旋轉，可以分別調整。',product,()=>setDemoProduct(media.rotated),null,2000,'look');
+        // The bottom-centre product moves sideways only, well clear of the copy.
+        const role='product3';
+        add('按住商品拖曳，移到想要的位置。',productNode(role),()=>{},p=>demoTransform({x:44*p,y:6*p},role),2100,'drag');
+        add('拖曳上方的 ↻ 旋轉，旋轉時即時顯示角度。',rotateHandle,()=>{},p=>demoRotate(-10*p,role),2100,'drag');
+        add('放開即套用，位置與角度各自保留。',productNode(role),()=>{clearRotate(role);setDemoProduct(media.rotated3,role);},null,1900,'look');
+        add('右側「位置與大小」：方向鍵微調，也能輸入角度。',()=>productRow()?.querySelector('[data-product-group="transform"]'),()=>{},null,2300,'look',{still:true});
       }else if(step.id==='wheel'){
-        add('滾輪向上：100% → 135%。',product,()=>{},p=>demoTransform({scale:1+.35*p}),2200,'wheel');
-        add('滾輪向下：135% → 85%。',product,()=>{},p=>demoTransform({scale:1.35-.5*p}),2200,'wheel');
-        add('右側縮放拉桿會同步顯示比例。',()=>productRow()?.querySelector('.product-zoom'),()=>{},null,1600,'look');
+        const role='product3';
+        add('滾輪向上：放大到 130%。',productNode(role),()=>{},p=>demoTransform({scale:1+.3*p},role),2000,'wheel');
+        add('滾輪向下：縮小到 90%。',productNode(role),()=>{},p=>demoTransform({scale:1.3-.4*p},role),2000,'wheel');
+        add('拖曳任一角點，也能等比例縮放。',()=>cards.get(activeId)?.board.querySelector('.pmax-product-resize[data-side="bottom-right"]:not([hidden])'),()=>{},p=>demoTransform({scale:.9+.2*p},role),2000,'drag');
+        add('右側縮放拉桿同步顯示比例。',()=>productRow()?.querySelector('.product-zoom'),()=>{},null,1800,'look');
       }else if(step.id==='swap'){
         let dx=0,dy=0;
         add('按住商品 1，拖向商品 2。',product,()=>{const a=cards.get(activeId).interaction.bounds('product1'),b=cards.get(activeId).interaction.bounds('product2');dx=b.x+b.width/2-a.x-a.width/2;dy=b.y+b.height/2-a.y-a.height/2;},p=>demoTransform({x:dx*p,y:dy*p}),2200,'drag');
         add('出現「放開交換商品」時放開左鍵。',product,()=>{const item=cards.get(activeId),f=item.interaction.bounds('product2'),box=item.board.querySelector('.pmax-product-swap'),label=item.board.querySelector('.pmax-product-swap-label');if(box){Object.assign(box.style,{left:f.x+'px',top:f.y+'px',width:f.width+'px',height:f.height+'px'});box.hidden=false;}if(label){label.textContent='放開交換商品 1 ↔ 商品 2';label.style.left=f.x+'px';label.style.top=f.y+'px';label.hidden=false;}},null,1600,'drag');
-        add('交換完成：兩件商品回到各自的商品格。',stage,()=>{PMAXProducts.swap(state(),'product1','product2');renderDemo();},null,2400,'look');
-      }else if(step.id==='tools'){
-        add('選取商品，右側對應到這張圖片的工具。',product,()=>{},null,1300);
-        add('縮放與方向鍵集中在「位置與大小」。',()=>productRow()?.querySelector('[data-product-group="transform"]'),()=>demoTransform({scale:1.25,x:28}));
-        add('「還原位置與大小」回到預設位置與 100%。',control('reset-placement'),()=>demoTransform({x:0,y:0,scale:1}));
+        add('交換完成：兩件商品回到各自的商品格。',stage,()=>{PMAXProducts.swap(state(),'product1','product2');renderDemo();},null,2400,'look',{still:true});
       }else if(step.id==='link'){
-        add('鎖頭關閉：同頁簽的商品編輯跨尺寸連動。',()=>cards.get(activeId)?.lock,()=>{state().layoutLinked=true;renderBoard(activeId);});
-        add('打開鎖頭：這張畫布改為獨立編輯。',()=>cards.get(activeId)?.lock,()=>{state().layoutLinked=false;renderDemo();});
-        add('再鎖回去，之後的編輯繼續同步。',()=>cards.get(activeId)?.lock,()=>{state().layoutLinked=true;renderDemo();});
+        const role='product3',pane=()=>$('.canvases'),lock=()=>cards.get(activeId)?.lock;
+        let from=0,to=0,stops=[];
+        const scrollPane=p=>{const node=pane();if(node)node.scrollTop=from+(to-from)*p;};
+        const offsetOf=(node,index)=>{const wrap=cards.get(C.ORDER[index])?.wrap;return node&&wrap?Math.max(0,node.scrollTop+wrap.getBoundingClientRect().top-node.getBoundingClientRect().top-14):0;};
+        const glide=x=>x*x*(3-2*x),span=(p,a,b)=>glide(Math.max(0,Math.min(1,(p-a)/(b-a))));
+        // Two canvases down, one at a time, each held long enough to compare.
+        const scrollTwo=p=>{const node=pane();if(!node||stops.length<3)return;const [a,b,c]=stops;node.scrollTop=p<.5?a+(b-a)*span(p,.05,.4):b+(c-b)*span(p,.55,.9);};
+        add('鎖頭關閉＝連動中：同頁簽的對應商品一起編輯。',lock,()=>{},null,2000,'look');
+        add('在 600×400 拖曳 ↻，旋轉中間的商品。',rotateHandle,()=>{},p=>demoRotate(-10*p,role),1800,'drag');
+        add('放開即套用：其他尺寸同步更新。',stage,()=>{
+          clearRotate(role);const item=demoItem(role);if(!item)return;
+          PMAXProducts.entry(state(),role,item.asset).product=media.rotated3;PMAXProducts.link(context().states,state(),role,LAYOUTS,assets,{type:'edit'});
+          for(const id of cards.keys())renderBoard(id);selectDemoProduct(role);drawEditor();highlightImageTools(role);
+        },null,1500,'look');
+        add('往下捲動：其他尺寸的這件商品也一起轉了。',pane,()=>{const node=pane();stops=[node?.scrollTop||0,offsetOf(node,1),offsetOf(node,2)];},p=>scrollTwo(p),6000,'wheel',{hint:'往下捲動畫布',still:true});
+        add('回到第一張，按鎖頭切成「獨立編輯」。',lock,()=>{state().layoutLinked=false;renderDemo(role);},null,2100);
+        add('獨立編輯時只改這一張：把商品轉回原角度。',rotateHandle,()=>{},p=>demoRotate(10*p,role),1800,'drag');
+        add('往下看：其他尺寸仍維持連動時的結果。',pane,()=>{
+          clearRotate(role);setDemoProduct(media.samples[2].product,role);
+          const node=pane();from=node?.scrollTop||0;to=offsetOf(node,1)||from;
+        },scrollPane,2400,'wheel',{hint:'往下捲動畫布'});
+        add('再按一次鎖頭恢復連動，之後的編輯繼續同步。',lock,()=>{state().layoutLinked=true;renderDemo(role);},null,2200);
       }else if(step.id==='modes'){
+        const win=()=>simWindow('scene'),setScene=view=>{if(sceneSim){Object.assign(sceneSim.draft,view);renderSceneSim();}};
         add('商品圖：保留原本的商品外觀。',()=>productRow()?.querySelector('[data-product-mode="product"]'),()=>demoMode('product'));
         add('情境圖：套入相框，依版型傾斜。',()=>productRow()?.querySelector('[data-product-mode="scene"]'),()=>demoMode('scene'),null,2400);
-        add('按「調整情境圖」：浮動視窗中用滾輪縮放、按住左鍵拖曳裁切。',control('scene-edit'),()=>{},null,3200,'look');
-        add('確認後才套用；取消保留原狀。',control('scene-edit'),()=>{},null,2100,'look');
+        add('按實橘色「調整情境圖」，開啟浮動編輯器。',control('scene-edit'),()=>{setScene({zoom:1,x:0,y:0});showSim('scene');},null,2100,'click',{after:win});
+        add('示範縮到 25% 並拖曳取景；相框內可刻意保留留白。',()=>win()?.querySelector('canvas'),()=>{},p=>{const zoom=Math.min(1,p/.6),pan=Math.max(0,(p-.6)/.4);setScene({zoom:1-.75*zoom,x:.18*pan,y:-.08*pan});},3000,'wheel',{hint:'滾輪縮放 · 拖曳取景',still:true});
+        add('按「確認套用」才更新畫布；取消則保留原狀。',()=>win()?.querySelector('[data-sim="confirm"]'),()=>{hideSim();demoSceneView(.25,.18,-.08);},null,2700,'click',{after:stage});
         add('點商品圖，恢復一般呈現。',()=>productRow()?.querySelector('[data-product-mode="product"]'),()=>demoMode('product'));
       }else if(step.id==='shadow'){
-        add('關閉陰影，商品本體仍然保留。',control('shadow-toggle'),()=>setDemoProduct(media.noShadow),null,2100);
-        add('開啟陰影，商品恢復落地的立體感。',control('shadow-toggle'),()=>setDemoProduct(media.samples[0].product),null,2100);
+        add('關閉陰影，商品本體仍然保留。',control('shadow-toggle'),()=>setDemoProduct(media.noShadow,'product1'),null,2100);
+        add('開啟陰影，商品恢復落地的立體感。',control('shadow-toggle'),()=>setDemoProduct(media.samples[0].product,'product1'),null,2100);
         add('「調整陰影」可再微調方向、長度與顏色。',control('shadow-edit'),()=>{},null,1900,'look');
       }else if(step.id==='history'){
         add('先示範修改：主標改為「週末好物精選」。',stage,()=>demoCopy('週末好物精選'));
@@ -9238,11 +9480,21 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
         add('選擇 .pmax.json 或本工具下載的 ZIP。',()=>$('#snapshotUploadBtn'),()=>{},null,2200);
         add('還原後會帶回整份作品：頁簽、圖片與編輯設定。',()=>$('#sheetTabs'),()=>demoSwitch(1),null,2500,'look');
       }else if(step.id==='download'){
-        add('所有頁簽 × 各種尺寸，一次收進 ZIP。',()=>$('#downloadAllBtn'),()=>{},null,2400);
-        add('同時附上完整暫存檔，方便下次繼續編輯。',()=>$('#downloadAllBtn'),()=>{},null,2400,'look');
+        const button=$('#downloadAllBtn'),total=contexts.reduce((sum,ctx)=>sum+idsFor(ctx).length,0);
+        root.querySelector('.pmt-demo').innerHTML=packageTree();
+        add('按右下「下載全部版位圖片＋暫存檔」。',()=>button,()=>{button.textContent='正在準備下載…';},p=>{button.textContent='正在產生圖片 '+Math.max(1,Math.ceil(p*total))+' / '+total+' 張…';},2600);
+        add('最後壓縮成一個 ZIP，並附上完整暫存檔。',()=>button,()=>{},p=>{button.textContent='正在壓縮 ZIP '+Math.round(p*100)+'%…';},1500,'look');
+        add('下載完成：每個頁簽一個資料夾，如上方示意。',()=>$('#downloadStatus'),()=>{button.textContent='下載全部版位圖片＋暫存檔';downloadStatus('打包完成：'+contexts.length+' 個頁簽（各自一個資料夾）、'+total+' 張圖片與一份完整暫存檔。');},null,2700,'look',{still:true});
+      }else if(step.id==='manual'){
+        const reader=()=>$('#manualList'),chapter='transform';let from=0,to=0;
+        add('右上角「說明書」：完整的圖文操作指南。',()=>$('#manualBtn'),()=>manual.preview(),null,2200,'click',{after:()=>manualDialog});
+        add('左側目錄：點章節就直接跳過去。',()=>$('#manualNav a[href="#manual-'+chapter+'"]'),()=>{const section=manual.section(chapter),node=reader();from=node?.scrollTop||0;to=section?Math.max(0,section.offsetTop-20):from;},p=>{const node=reader();if(node)node.scrollTop=from+(to-from)*p;},2600,'click',{still:true});
+        add('每章的「看動態示範」，會帶你回到對應的教學步驟。',()=>manual.section(chapter)?.querySelector('.manual-tour-link'),()=>{},null,2500,'look');
+        add('想從頭再看一次教學，按「使用教學」。',()=>$('#tutorialBtn'),()=>manual.hidePreview(),null,2300,'look');
       }
       let frameId=null,lastTime=null,elapsed=0,phaseIndex=-1,entered=false,showingResult=false,stopped=false,paused=tutorial.getState().paused,cursorStart={x:innerWidth/2,y:innerHeight/2},cursorAt={...cursorStart};
       const total=phases.reduce((n,p)=>n+p.duration,500)+700;
+      const lit=phase=>()=>{const node=(entered&&phase.after?phase.after:phase.target)?.();return node?.closest('.artboard')?activeCanvas():node;};
       function stop(){stopped=true;if(frameId!==null)cancelAnimationFrame(frameId);frameId=null;document.removeEventListener('visibilitychange',visibility);signal.removeEventListener('abort',stop);}
       function schedule(){if(!stopped&&!paused&&!document.hidden&&frameId===null)frameId=requestAnimationFrame(tick);}
       function visibility(){lastTime=null;if(document.hidden){if(frameId!==null)cancelAnimationFrame(frameId);frameId=null;}else schedule();}
@@ -9251,37 +9503,44 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
         if(lastTime!==null)elapsed+=Math.min(64,now-lastTime);lastTime=now;
         let t=elapsed-500,next=0;while(next<phases.length-1&&t>=phases[next].duration){t-=phases[next].duration;next++;}
         if(elapsed>=500&&next!==phaseIndex){
-          phaseIndex=next;entered=false;showingResult=false;cursorStart={...cursorAt};const phase=phases[next];caption.textContent=phase.label;root.dataset.phase=String(next);
-          liveTarget=()=>{const node=phase.target?.();return node?.closest('.artboard')?activeCanvas():node;};
+          phaseIndex=next;entered=false;showingResult=false;const phase=phases[next],origin=phase.from?.();if(origin)cursorAt={...origin};cursorStart={...cursorAt};caption.textContent=phase.label;root.dataset.phase=String(next);
+          liveTarget=lit(phase);
           reveal(liveTarget());tutorial.refresh();
         }
         const phase=phases[Math.max(0,phaseIndex)],p=Math.max(0,Math.min(1,t/phase.duration)),ease=p*p*(3-2*p);
         if(phaseIndex>=0){
-          if(!entered&&(phase.gesture!=='click'||p>=.2)){entered=true;phase.enter();reveal(liveTarget());tutorial.refresh();}
+          if(!entered&&(phase.gesture!=='click'||p>=.2)){entered=true;phase.enter();reveal(liveTarget());tutorial.refresh();if(simOpen)placeSim();}
           if(entered)phase.frame?.(ease);
-          if(innerWidth<=960&&p>=.6&&!showingResult&&phase.target?.()&&!phase.target().closest('.board-stage')&&phase.target()!==activeCanvas()){
+          if(innerWidth<=960&&p>=.6&&!showingResult&&phase.target?.()&&!phase.target().closest('.board-stage')&&phase.target()!==activeCanvas()&&!phase.after){
             showingResult=true;liveTarget=activeCanvas;reveal(activeCanvas());caption.textContent='畫布結果：'+phase.label;tutorial.refresh();
           }
           const node=phase.target?.(),rect=node?.getBoundingClientRect();
-          if(rect&&rect.width&&rect.height&&rect.bottom>0&&rect.top<innerHeight*.95){const move=Math.min(1,p*5),smooth=move*move*(3-2*move);cursorAt={x:cursorStart.x+(rect.left+rect.width*.55-cursorStart.x)*smooth,y:cursorStart.y+(rect.top+Math.min(rect.height*.45,90)-cursorStart.y)*smooth};cursor.hidden=false;cursor.style.transform='translate('+Math.max(12,Math.min(innerWidth-125,cursorAt.x))+'px,'+Math.max(12,Math.min(innerHeight-65,cursorAt.y))+'px)';cursor.style.setProperty('--press',p<.35?String(Math.sin(p/.35*Math.PI)):'0');cursor.style.setProperty('--ring',String(1+p*2));cursor.querySelector('span').textContent=({drag:'按住左鍵拖曳',wheel:'滾動滑鼠滾輪',type:'輸入文字',look:'看看操作結果',click:'點擊這裡'})[phase.gesture];}else cursor.hidden=true;
+          if(rect&&rect.width&&rect.height&&rect.bottom>0&&rect.top<innerHeight*.95){const move=Math.min(1,p*5),smooth=move*move*(3-2*move);cursorAt={x:cursorStart.x+(rect.left+rect.width*.55-cursorStart.x)*smooth,y:cursorStart.y+(rect.top+Math.min(rect.height*.45,90)-cursorStart.y)*smooth};cursor.hidden=false;cursor.style.transform='translate('+Math.max(12,Math.min(innerWidth-125,cursorAt.x))+'px,'+Math.max(12,Math.min(innerHeight-65,cursorAt.y))+'px)';cursor.style.setProperty('--press',p<.35?String(Math.sin(p/.35*Math.PI)):'0');cursor.style.setProperty('--ring',String(1+p*2));cursor.querySelector('span').textContent=phase.hint||({drag:'按住左鍵拖曳',wheel:'滾動滑鼠滾輪',type:'輸入文字',look:'看看操作結果',click:'點擊這裡'})[phase.gesture];}
+          // A clicked control may close with its window; the pointer stays put.
+          else if(phase.gesture==='look')cursor.hidden=true;
         }
         progress.style.width=Math.min(100,elapsed/total*100)+'%';
         if(elapsed>=total){phase.frame?.(1);cursor.hidden=true;stateLabel.textContent='示範完成';progress.style.width='100%';stop();return;}schedule();
       }
       caption.textContent='留意亮起的操作區，畫布會同步示範。';stateLabel.textContent=paused?'已暫停':'自動示範中';progress.style.width='0%';
-      if(motionQuery.matches){const still=step.id==='swap'?phases[phases.length-1]:phases[0];still?.enter();still?.frame?.(1);caption.textContent=still?.label||step.title;stateLabel.textContent='已依系統設定減少動態';cursor.hidden=true;progress.style.width='100%';root.dataset.phase='static';tutorial.refresh();return {stop,pause:()=>{}};}
+      if(motionQuery.matches){
+        const at=Math.max(0,phases.findIndex(item=>item.still)),still=phases[at];
+        for(const item of phases.slice(0,at+1)){item.enter();item.frame?.(1);}
+        delete cursor.dataset.files;entered=true;if(still){liveTarget=lit(still);reveal(liveTarget());}
+        caption.textContent=still?.label||step.title;stateLabel.textContent='已依系統設定減少動態';cursor.hidden=true;progress.style.width='100%';root.dataset.phase='static';tutorial.refresh();if(simOpen)placeSim();return {stop,pause:()=>{}};
+      }
       signal.addEventListener('abort',stop,{once:true});document.addEventListener('visibilitychange',visibility);schedule();
       return {stop,pause(value){paused=value;lastTime=null;stateLabel.textContent=value?'已暫停':stopped?'示範完成':'自動示範中';if(value&&frameId!==null){cancelAnimationFrame(frameId);frameId=null;}else schedule();}};
     }
     tutorial=PMAXTutorial.create({launch,steps,
       onStart:async({signal})=>{
-        if(exporting||editorHistory?.isApplying||document.body.classList.contains('restoring-local')||!startScreen.hidden||document.querySelector('dialog[open],.bnik-pixel-modal.open,#bnik-shadow-modal.show'))return false;
+        if(exporting||startBusy||editorHistory?.isApplying||document.body.classList.contains('restoring-local')||document.querySelector('dialog[open],.bnik-pixel-modal.open,#bnik-shadow-modal.show'))return false;
         try{
           if(restoreViewFrame!==null)await new Promise(requestAnimationFrame);if(signal.aborted)return false;
           for(const item of cards.values())item.interaction?.flush?.();if(copyEdit)finishCopyEdit();
           await importQueue;await editorHistory?.flush();if(signal.aborted)return false;
           const prepared=await prepareDemoMedia(signal);if(signal.aborted||!prepared)return false;
-          if(legacySaveTimer!==null)saveLegacyState();view=rememberView();
+          if(legacySaveTimer!==null)saveLegacyState();view=rememberView();if(view.start.open)startScreen.hidden=true;
           tutorialWorkspace={project:workspaceProject(),assets:assets.slice(),uploadWarnings,errorMessage};media=prepared;
           assets.splice(0,assets.length,...media.samples,media.logo);contexts=demoContexts();currentId=contexts[0].id;activeId=C.ORDER[0];bookName='';sourceMeta={};uploadWarnings=[];errorMessage='';showGuides=false;
           document.body.classList.add('tutorial-demo');document.getElementById('pmax-tutorial-root').dataset.live='true';
@@ -9294,13 +9553,16 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
         delete document.getElementById('pmax-tutorial-root').dataset.phase;
         contexts=demoContexts();if(step.id==='add')contexts=contexts.slice(0,1);
         currentId=contexts[step.id==='platform'?1:0].id;activeId=C.ORDER[0];showGuides=false;
-        if(step.id==='upload'&&!motionQuery.matches)for(const s of Object.values(context().states)){s.images.product2='';s.images.product3='';}
+        if(step.id==='upload')for(const s of Object.values(context().states)){s.images.product1='';s.images.product2='';s.images.product3='';}
+        if(step.id==='brand')for(const s of Object.values(context().states)){s.images.vendor='';s.vendorFrame=null;}
         $('#undoBtn').disabled=step.id==='history'?false:view.undo;$('#redoBtn').disabled=step.id==='history'?false:view.redo;
-        document.querySelector('.pmt-upload-samples')?.remove();
         showContext(currentId,{record:false});await Promise.all([...cards.values()].map(item=>item.productsReady));if(signal.aborted)return;
-        if(['transform','wheel','swap','tools','link','modes','shadow'].includes(step.id))selectDemoProduct();
+        const role={transform:'product3',wheel:'product3',link:'product3',swap:'product1',modes:'product1',shadow:'product1'}[step.id];
+        if(role)selectDemoProduct(role);
         if(step.id==='platform')$('#logoSelect').size=3;
-        if(step.id==='upload'){const tray=document.createElement('div');tray.className='pmt-upload-samples';for(const a of media.samples){const img=document.createElement('img');img.src=a.product.src;img.alt=a.name;tray.append(img);}$('#productSection').append(tray);}
+        if(step.id==='upload')showDemoStart(2,C.THEMES.find(theme=>theme.id==='all'));
+        if(step.id==='brand'){try{await brandArtwork(demoLogoState(state()),media.logo);}catch{}if(signal.aborted)return;}
+        if(step.id==='modes'){try{await prepareSceneSim();}catch{sceneSim=null;}if(signal.aborted)return;}
         reveal(activeCanvas());reveal(step.target?.());
         if(canvasFonts)await canvasFonts;if(signal.aborted)return;
       },
@@ -9310,8 +9572,11 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
     const tourRoot=document.getElementById('pmax-tutorial-root'),meta=document.createElement('div'),live=document.createElement('div'),cursorNode=document.createElement('div');
     meta.className='pmt-live-meta';meta.innerHTML='<i aria-hidden="true"></i><b>教學示範</b><small>結束後回到你的作品</small>';tourRoot.querySelector('.pmt-progress').after(meta);
     live.className='pmt-live-status';live.innerHTML='<span class="pmt-live-caption" role="status" aria-live="polite"></span><div class="pmt-live-track" aria-hidden="true"><i></i></div><div class="pmt-live-footer"><span class="pmt-live-state"></span><button type="button" class="pmt-replay" aria-label="重播這一步的示範">↻ 重播這一步</button></div>';tourRoot.querySelector('.pmt-demo').after(live);
-    cursorNode.className='pmt-live-cursor';cursorNode.hidden=true;cursorNode.setAttribute('aria-hidden','true');cursorNode.innerHTML='<svg viewBox="0 0 24 30"><path d="M3 2 21 16l-9 1-4 10z" fill="white" stroke="#a53a22" stroke-width="1.5"/></svg><span></span>';tourRoot.append(cursorNode);
+    cursorNode.className='pmt-live-cursor';cursorNode.hidden=true;cursorNode.setAttribute('aria-hidden','true');cursorNode.innerHTML='<svg viewBox="0 0 24 30"><path d="M3 2 21 16l-9 1-4 10z" fill="white" stroke="#a53a22" stroke-width="1.5"/></svg><span></span><div class="pmt-drag-files"></div>';tourRoot.append(cursorNode);
+    // Below the focus ring and cursor, above the dimmer: a floating window.
+    tourRoot.insertBefore(simRoot,tourRoot.querySelector('.pmt-focus'));
     live.querySelector('.pmt-replay').addEventListener('click',()=>tutorial.goTo(tutorial.getState().index));
+    $('#startTutorial').addEventListener('click',()=>tutorial.start());
     motionQuery.addEventListener('change',()=>{if(tutorial.getState().active)tutorial.goTo(tutorial.getState().index);});
 
   }
