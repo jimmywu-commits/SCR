@@ -6144,15 +6144,25 @@ globalThis.PMAXImageCache = class extends Map {
   ];
   function create({dialog,steps,startTour}){
     const reader=dialog.querySelector('#manualList'),nav=dialog.querySelector('#manualNav'),select=dialog.querySelector('#manualChapterSelect'),search=dialog.querySelector('#manualSearch'),results=dialog.querySelector('#manualSearchResults');
-    let built=false,frame=null,previousFocus=null,launching=false;
+    let built=false,frame=null,previousFocus=null,launching=false,routing=false;
     const sections=[],links=[],searchItems=[];
     let shown=[];
+    // Deep link: while the dialog is a real modal session (not the tutorial's
+    // non-modal preview copy), keep the URL hash pointing at the chapter in
+    // view, so the address bar can be copied and reopens straight to it.
+    function setHash(id){
+      const next='#manual-'+id;if(location.hash!==next)history.replaceState(history.state,'',next);
+    }
+    function clearHash(){
+      if(/^#manual(-|$)/.test(location.hash))history.replaceState(history.state,'',location.pathname+location.search);
+    }
     function updateCurrent(){
       frame=null;if(!dialog.open)return;
       const top=reader.scrollTop+42;
       let index=0;for(let i=0;i<sections.length;i++)if(sections[i].offsetTop<=top)index=i;
       links.forEach((link,i)=>{if(i===index)link.setAttribute('aria-current','true');else link.removeAttribute('aria-current');});
       select.value=chapters[index].id;
+      if(routing)setHash(chapters[index].id);
     }
     function schedule(){if(dialog.open&&frame===null)frame=requestAnimationFrame(updateCurrent);}
     function go(id){
@@ -6219,10 +6229,17 @@ globalThis.PMAXImageCache = class extends Map {
       if(event.target!==dialog)return;
       const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();
     });
-    dialog.addEventListener('close',()=>{if(frame!==null)cancelAnimationFrame(frame);frame=null;if(!launching&&previousFocus?.isConnected)previousFocus.focus({preventScroll:true});});
+    dialog.addEventListener('close',()=>{if(frame!==null)cancelAnimationFrame(frame);frame=null;if(routing){routing=false;clearHash();}if(!launching&&previousFocus?.isConnected)previousFocus.focus({preventScroll:true});});
     const closePreview=()=>{if(dialog.open&&!dialog.matches(':modal')){launching=true;dialog.close();}};
     return {
-      open(){closePreview();build();previousFocus=document.activeElement;launching=false;dialog.showModal();reader.scrollTop=0;nav.parentElement.scrollTop=0;search.value='';closeResults();updateCurrent();dialog.querySelector('#manualTitle').focus({preventScroll:true});},
+      open(chapterId){
+        closePreview();build();previousFocus=document.activeElement;launching=false;routing=true;
+        dialog.showModal();nav.parentElement.scrollTop=0;search.value='';closeResults();
+        const target=chapterId&&chapters.some(chapter=>chapter.id===chapterId)?chapterId:null;
+        reader.scrollTop=0;
+        if(target)go(target);
+        else{updateCurrent();dialog.querySelector('#manualTitle').focus({preventScroll:true});}
+      },
       // Non-modal copy for the guided tour: a modal dialog would sit above
       // the tour card and make it unreachable.
       preview(){build();if(!dialog.open){launching=true;dialog.show();}reader.scrollTop=0;nav.parentElement.scrollTop=0;search.value='';closeResults();updateCurrent();},
@@ -9229,6 +9246,14 @@ window.PMAX_BANWORD_RULES=[{"row":1,"scope":"出現","keyword":"撒","rule":"自
     let tutorial;
     const manual=PMAXManual.create({dialog:manualDialog,steps,startTour:index=>tutorial?.start(index)});
     $("#manualBtn").addEventListener("click",()=>{if(HELP_LINKS.manual){window.open(HELP_LINKS.manual,"_blank","noopener");return;}closeImagePicker();manual.open();});
+    if(!HELP_LINKS.manual){
+      // Deep link: #manual or #manual-<chapter> opens the manual straight to
+      // that chapter; the hash keeps following the chapter in view (see
+      // PMAXManual) so the address bar can be copied and shared.
+      const manualHash=()=>/^#manual(?:-(.+))?$/.exec(location.hash);
+      const openFromHash=()=>{const match=manualHash();if(match)manual.open(match[1]);};
+      openFromHash();window.addEventListener('hashchange',openFromHash);
+    }
     $("#videoBtn").hidden=!HELP_LINKS.video;
     $("#videoBtn").addEventListener("click",()=>{if(HELP_LINKS.video)window.open(HELP_LINKS.video,"_blank","noopener");else toast("教學影片尚未提供連結；可先使用「使用教學」互動導覽或「說明書」。");});
 
