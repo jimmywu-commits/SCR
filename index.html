@@ -211,13 +211,25 @@
 .reset-dialog.manual-dialog .manual-head h2{margin:0;font-size:23px;line-height:1.5;color:#273342}
 .manual-head p{margin:4px 0 0;color:#75818d;font-size:12px}
 .manual-head .start-close{position:static;flex:none}
-.manual-body{display:grid;grid-template-columns:185px minmax(0,1fr);min-height:0;flex:1;overflow:hidden}
+.manual-body{display:grid;grid-template-columns:212px minmax(0,1fr);min-height:0;flex:1;overflow:hidden}
 .manual-nav{padding:24px 14px;background:#f8f9fb;border-right:1px solid #e7ebef;overflow:auto;scrollbar-width:thin}
-.manual-nav-title{display:block;margin:0 12px 13px;font-size:11px;letter-spacing:1.5px;font-weight:700;color:#89939e}
+.manual-nav-title{display:block;margin:0 12px 13px;font-size:12px;letter-spacing:1.5px;font-weight:700;color:#89939e}
 .manual-nav ol{list-style:none;padding:0;margin:0}
 .manual-nav li{margin:0 0 4px}
-.manual-nav a{display:flex;align-items:baseline;gap:9px;border-radius:7px;padding:9px 10px;text-decoration:none;font-size:12px;line-height:1.5;color:#626f7d}
-.manual-nav a span{font-size:10px;font-variant-numeric:tabular-nums;color:#9ba4ae}
+.manual-nav a{display:flex;align-items:baseline;gap:9px;border-radius:7px;padding:9px 10px;text-decoration:none;font-size:14px;line-height:1.45;color:#626f7d}
+.manual-nav a span{font-size:12px;font-variant-numeric:tabular-nums;color:#9ba4ae}
+.manual-search{padding:0 12px 16px}
+.manual-search input[type=search]{width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid #d7dde3;border-radius:8px;font-size:13px;color:#344250;background:#fff;font:inherit}
+.manual-search input[type=search]::-webkit-search-cancel-button{cursor:pointer}
+.manual-search input[type=search]:focus-visible{outline:2px solid #ee4d2d;outline-offset:1px}
+.manual-search-results{margin-top:8px;display:flex;flex-direction:column;gap:4px;max-height:280px;overflow:auto}
+.manual-search-result{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:8px 9px;border:none;border-radius:7px;background:#fff;cursor:pointer;color:#344250;font:inherit;width:100%}
+.manual-search-result:hover,.manual-search-result:focus-visible{background:#eef1f4}
+.manual-search-chapter{font-size:11px;color:#bb3e21;font-weight:700}
+.manual-search-snippet{font-size:12px;line-height:1.5;color:#596674}
+.manual-search-snippet mark{background:#ffe3b0;color:#7a3c00;border-radius:2px;padding:0 1px}
+.manual-search-empty{margin:4px 2px;font-size:12px;color:#8a95a1}
+.manual-search-hit{outline:2px solid #ee4d2d;outline-offset:3px;border-radius:4px}
 .manual-nav a:hover{background:#eef1f4}
 .manual-nav a[aria-current=true]{background:#fff0e9;color:#bb3e21;font-weight:700}
 .manual-nav a[aria-current=true] span{color:#d26144}
@@ -261,7 +273,7 @@
 .manual-footer>div{display:flex;gap:8px}
 .manual-dialog [tabindex="-1"]:focus{outline:none}
 .manual-dialog :is(button,a,select):focus-visible{outline:2px solid #ee4d2d;outline-offset:3px}
-@media(max-width:900px){.manual-list{padding-inline:24px}.manual-body{grid-template-columns:160px minmax(0,1fr)}.manual-illustrated{grid-template-columns:1fr}.manual-figure{width:100%;max-width:460px;justify-self:center}.manual-chapter-head{flex-wrap:wrap;gap:5px}}
+@media(max-width:900px){.manual-list{padding-inline:24px}.manual-body{grid-template-columns:180px minmax(0,1fr)}.manual-illustrated{grid-template-columns:1fr}.manual-figure{width:100%;max-width:460px;justify-self:center}.manual-chapter-head{flex-wrap:wrap;gap:5px}}
 @media(max-width:700px){.reset-dialog.manual-dialog{width:calc(100vw - 16px);height:calc(100dvh - 20px);max-height:calc(100dvh - 20px);border-radius:12px}.manual-head{padding:16px 18px}.manual-head h2{font-size:20px}.manual-head p{font-size:11px}.manual-body{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.manual-nav{padding:10px 18px;border-right:0;border-bottom:1px solid #e7ebef;overflow:visible}.manual-nav-title,.manual-nav ol{display:none}.manual-nav-mobile{display:flex;align-items:center;gap:12px;font-size:12px;color:#657180}.manual-nav-mobile select{flex:1;min-width:0;border:1px solid #dce2e7;border-radius:6px;padding:7px;background:#fff;color:#455460;font:inherit}.manual-list{padding-inline:18px}.manual-intro h3{font-size:23px}.manual-chapter h3{font-size:20px}.manual-chapter{padding-block:24px}.manual-gallery,.manual-detail-grid{grid-template-columns:1fr}.manual-footer{padding:12px 18px;justify-content:flex-end}.manual-footer>span{display:none}.manual-footer button{font-size:12px}.manual-shortcuts th,.manual-shortcuts td{padding:9px 6px}}
 @media(max-width:1100px){.top-divider{margin:0 12px}.help-button{padding:9px 10px}}
 @media(max-width:960px){.top-actions{flex-wrap:wrap;justify-content:flex-end;gap:8px}.top-divider{display:none}.top-actions .local-save-status{display:none}}
@@ -743,7 +755,7 @@ body.tutorial-demo #manualDialog[open]:not(:modal){position:fixed;z-index:3000;i
   </main>
   <dialog class="reset-dialog manual-dialog" id="manualDialog" aria-labelledby="manualTitle">
     <div class="manual-head"><div><h2 id="manualTitle" tabindex="-1">使用說明書</h2><p>從第一個版位，到完成所有尺寸的圖片。</p></div><button type="button" class="start-close" id="manualClose" aria-label="關閉說明書">×</button></div>
-    <div class="manual-body"><nav class="manual-nav" aria-label="說明書章節"><span class="manual-nav-title">操作目錄</span><ol id="manualNav"></ol><label class="manual-nav-mobile">前往章節<select id="manualChapterSelect" aria-label="前往說明書章節"></select></label></nav><div class="manual-list" id="manualList" tabindex="0" aria-label="說明書內容"></div></div>
+    <div class="manual-body"><nav class="manual-nav" aria-label="說明書章節"><div class="manual-search"><input type="search" id="manualSearch" placeholder="搜尋內容關鍵字…" aria-label="搜尋說明書內容" autocomplete="off"><div class="manual-search-results" id="manualSearchResults" hidden></div></div><span class="manual-nav-title">操作目錄</span><ol id="manualNav"></ol><label class="manual-nav-mobile">前往章節<select id="manualChapterSelect" aria-label="前往說明書章節"></select></label></nav><div class="manual-list" id="manualList" tabindex="0" aria-label="說明書內容"></div></div>
     <div class="manual-footer"><span>圖解為操作示意；實際內容依所選版位顯示。</span><div><button type="button" class="secondary" id="manualTutorial">開始動態教學</button><button type="button" class="primary" id="manualOk">關閉</button></div></div>
   </dialog>
   <dialog class="reset-dialog" id="resetDialog" aria-labelledby="resetTitle" aria-describedby="resetBody">
@@ -6056,7 +6068,7 @@ globalThis.PMAXImageCache = class extends Map {
   // downloads, canvas rendering, timers or background animation.
   const esc=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const rect=(x,y,w,h,fill='#fff',stroke='#dce3e9',r=8)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="'+stroke+'"/>';
-  const text=(x,y,value,fill='#465664',size=16,weight=500)=>'<text x="'+x+'" y="'+y+'" fill="'+fill+'" font-size="'+size+'" font-weight="'+weight+'">'+esc(value)+'</text>';
+  const text=(x,y,value,fill='#465664',size=16,weight=500,anchor='start')=>'<text x="'+x+'" y="'+y+'" fill="'+fill+'" font-size="'+size+'" font-weight="'+weight+'" text-anchor="'+anchor+'">'+esc(value)+'</text>';
   const line=(x1,y1,x2,y2,color='#a8b4c0')=>'<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" fill="none" stroke="'+color+'" stroke-width="2" stroke-linecap="round"/>';
   const bag=(x,y,scale=1,color='#d9e5ef',letter='')=>'<g transform="translate('+x+' '+y+') scale('+scale+')">'+rect(0,8,44,52,color,'#7d96a9',6)+'<path d="M12 13V9a10 10 0 0 1 20 0v4" fill="none" stroke="#6b8295" stroke-width="3"/>'+text(15,42,letter,'#415b70',17,700)+'</g>';
   const arrow=(x,y)=>'<path d="M'+x+' '+y+'h32m-8-7 8 7-8 7" fill="none" stroke="#d46a47" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
@@ -6070,7 +6082,7 @@ globalThis.PMAXImageCache = class extends Map {
     swap:()=>text(22,31,'按住左鍵 → 拖到另一格 → 放開','#465664',16,600)+board(18,51,168,145)+board(214,51,168,145)+bag(35,91,.95,'#d9e5ef','A')+bag(116,91,.95,'#f4d4c5','B')+bag(231,91,.95,'#f4d4c5','B')+bag(312,91,.95,'#d9e5ef','A')+arrow(180,127)+text(37,78,'看到提示才放開','#bc5a36',13)+text(254,78,'交換完成','#bc5a36',14)+'<path d="M73 93Q100 55 133 91" fill="none" stroke="#ee4d2d" stroke-width="2" stroke-dasharray="4 3"/>'+text(42,226,'沒有交換提示時，拖曳只會移動商品。','#73808c',14),
     tools:()=>rect(25,18,350,203)+text(44,45,'位置與大小','#374755',17,700)+text(44,78,'縮放','#657787',14)+text(296,78,'100%','#ba4a2a',14)+line(45,98,347,98,'#d1d9e0')+line(45,98,177,98,'#ee4d2d')+'<circle cx="177" cy="98" r="6" fill="#ee4d2d"/>'+text(44,133,'移動','#657787',14)+[0,1,2,3].map(i=>rect(199+i*38,111,31,29)+text(206+i*38,131,['←','↑','↓','→'][i],'#60788b',16)).join('')+text(44,169,'旋轉','#657787',14)+rect(249,148,94,29)+text(263,169,'0°','#465664',15)+rect(45,187,298,23,'#f6f8fa')+text(134,204,'還原位置與大小','#657787',13),
     modes:()=>rect(30,18,340,212)+text(49,46,'調整情境圖','#374755',17,700)+rect(126,61,148,116,'#fff4dc','#c4baa2',4)+rect(138,71,124,86,'#dcebe5','#bfd0c6',3)+bag(184,91,.75)+rect(49,184,28,26,'#fff','#d5dde3',5)+text(58,203,'−','#536574',17,700)+text(88,203,'25% ～ 300%','#657787',13)+rect(189,184,28,26,'#fff','#d5dde3',5)+text(197,203,'＋','#536574',16,700)+rect(283,184,72,26,'#ee4d2d','#ee4d2d',5)+text(293,201,'確認套用','#fff',12)+text(97,230,'滾輪縮放 · 按住左鍵拖曳裁切','#657787',12),
-    logo:()=>rect(32,18,336,212,'#17202a','#344350',12)+text(49,44,'編輯 LOGO','#fff',17,700)+rect(115,65,170,84,'#fff','#e1e8ed',42)+text(149,116,'BRAND','#315849',24,700)+rect(48,166,66,27,'#1f6feb','#1f6feb',5)+text(65,185,'方形','#fff',13)+text(128,185,'橫式','#ddd',13)+text(215,185,'加圓邊和底色','#ddd',12)+text(55,218,'滾輪縮放 · 按住拖曳','#9caebe',12)+text(304,218,'確認','#8ec1ff',13),
+    logo:()=>rect(32,18,336,212,'#17202a','#344350',12)+text(49,44,'編輯 LOGO','#fff',17,700)+rect(115,65,170,84,'#fff','#e1e8ed',42)+text(200,116,'BRAND','#315849',24,700,'middle')+rect(48,166,66,27,'#1f6feb','#1f6feb',5)+text(65,185,'方形','#fff',13)+text(128,185,'橫式','#ddd',13)+text(215,185,'加圓邊和底色','#ddd',12)+text(55,218,'滾輪縮放 · 按住拖曳','#9caebe',12)+text(304,218,'確認','#8ec1ff',13),
     copy:()=>rect(24,25,352,73)+text(39,49,'主標文字','#758491',13)+rect(37,60,326,26)+text(48,79,'購物金 1000','#4a5b69',15)+text(188,128,'↓','#d26948',22)+board(24,145,352,65)+text(85,180,'優惠券 $1,000','#b65331',23,700)+text(57,233,'完成輸入後檢查用語與數字格式','#758491',14),
     order:()=>rect(22,24,141,132)+text(40,49,'工單頁簽','#3d6c60',16,700)+[0,1,2].map(i=>line(35,70+i*25,150,70+i*25)).join('')+line(83,61,83,143)+text(43,91,'主標','#758491',12)+text(94,91,'圖片','#758491',12)+text(40,142,'XLSX / CSV…','#677b87',12)+arrow(180,89)+board(237,24,140,132)+bag(284,73,1)+text(249,50,'依檔名配對','#b35434',13)+rect(22,178,355,40,'#fff6ef','#edc2ac',7)+text(44,204,'只匯入工單中「可見」的頁簽','#a75a3e',15),
     save:()=>rect(20,24,167,89)+text(39,53,'本機暫存','#374755',17,700)+text(39,82,'同一瀏覽器繼續','#6a7e8d',14)+rect(212,24,168,89,'#fff2e9','#edc2ac')+text(228,53,'下載 ZIP','#b35434',17,700)+text(228,82,'成品 ＋ 暫存檔','#947059',14)+line(103,117,103,151)+line(295,117,295,151)+rect(20,151,360,65)+text(38,179,'換電腦／還原進度','#465664',16,700)+text(38,202,'上傳 .pmax.json 或本工具的 ZIP','#728390',13),
@@ -6131,9 +6143,10 @@ globalThis.PMAXImageCache = class extends Map {
       extra:`<table class="manual-shortcuts"><thead><tr><th>快捷操作</th><th>用途</th></tr></thead><tbody><tr><td>Ctrl / ⌘ + Z</td><td>上一步</td></tr><tr><td>Ctrl / ⌘ + Shift + Z<br>Ctrl + Y</td><td>下一步</td></tr><tr><td>畫布商品上雙擊</td><td>開啟圖片編輯</td></tr><tr><td>畫布文字上雙擊</td><td>直接編輯文字</td></tr><tr><td>頁簽取得焦點後 ← / →</td><td>切換頁簽；Home / End 到首尾頁簽</td></tr><tr><td>教學中 ← / →、Esc</td><td>上／下一步、關閉教學；也可暫停動畫或選步驟</td></tr><tr><td>說明書中 Esc</td><td>關閉說明書，回到原本工作</td></tr></tbody></table>`}
   ];
   function create({dialog,steps,startTour}){
-    const reader=dialog.querySelector('#manualList'),nav=dialog.querySelector('#manualNav'),select=dialog.querySelector('#manualChapterSelect');
+    const reader=dialog.querySelector('#manualList'),nav=dialog.querySelector('#manualNav'),select=dialog.querySelector('#manualChapterSelect'),search=dialog.querySelector('#manualSearch'),results=dialog.querySelector('#manualSearchResults');
     let built=false,frame=null,previousFocus=null,launching=false;
-    const sections=[],links=[];
+    const sections=[],links=[],searchItems=[];
+    let shown=[];
     function updateCurrent(){
       frame=null;if(!dialog.open)return;
       const top=reader.scrollTop+42;
@@ -6145,6 +6158,30 @@ globalThis.PMAXImageCache = class extends Map {
     function go(id){
       const index=chapters.findIndex(chapter=>chapter.id===id),section=sections[index];if(!section)return;
       reader.scrollTop=Math.max(0,section.offsetTop-20);section.querySelector('h3').focus({preventScroll:true});updateCurrent();
+    }
+    function offsetIn(el){
+      let y=0,node=el;while(node&&node!==reader){y+=node.offsetTop;node=node.offsetParent;}return y;
+    }
+    function jumpTo(item){
+      reader.scrollTop=Math.max(0,offsetIn(item.el)-24);
+      item.el.classList.add('manual-search-hit');
+      setTimeout(()=>item.el.classList.remove('manual-search-hit'),1600);
+      if(item.el.tagName==='H3')item.el.focus({preventScroll:true});
+      updateCurrent();
+    }
+    function closeResults(){results.hidden=true;results.innerHTML='';shown=[];}
+    function runSearch(raw){
+      const q=raw.trim();
+      if(!q){closeResults();return;}
+      const low=q.toLowerCase();
+      shown=[];
+      for(const item of searchItems){if(item.text.toLowerCase().includes(low)){shown.push(item);if(shown.length>=8)break;}}
+      results.hidden=false;
+      if(!shown.length){results.innerHTML='<p class="manual-search-empty">找不到「'+esc(q)+'」的相關內容。</p>';return;}
+      results.innerHTML=shown.map((item,i)=>{
+        const idx=item.text.toLowerCase().indexOf(low),start=Math.max(0,idx-16),before=item.text.slice(start,idx),hit=item.text.slice(idx,idx+q.length),after=item.text.slice(idx+q.length,idx+q.length+42);
+        return '<button type="button" class="manual-search-result" data-index="'+i+'"><span class="manual-search-chapter">'+esc(item.chapterTitle)+'</span><span class="manual-search-snippet">'+(start>0?'…':'')+esc(before)+'<mark>'+esc(hit)+'</mark>'+esc(after)+(idx+q.length+42<item.text.length?'…':'')+'</span></button>';
+      }).join('');
     }
     function play(id='welcome'){
       const index=Math.max(0,steps.findIndex(step=>step.id===id));launching=true;dialog.close();startTour(index);
@@ -6159,10 +6196,21 @@ globalThis.PMAXImageCache = class extends Map {
         section.setAttribute('aria-labelledby','manual-heading-'+chapter.id);reader.append(section);sections.push(section);
         const li=document.createElement('li'),link=document.createElement('a');link.href='#'+section.id;link.innerHTML='<span>'+number+'</span>'+esc(chapter.title);link.addEventListener('click',event=>{event.preventDefault();go(chapter.id);});li.append(link);nav.append(li);links.push(link);
         select.add(new Option(number+'　'+chapter.title,chapter.id));
+        searchItems.push({chapterId:chapter.id,chapterTitle:chapter.title,el:section.querySelector('h3'),text:chapter.title});
+        section.querySelectorAll('h4,p,li,td,figcaption').forEach(el=>{
+          const text=el.textContent.replace(/\s+/g,' ').trim();
+          if(text)searchItems.push({chapterId:chapter.id,chapterTitle:chapter.title,el,text});
+        });
       });
       reader.addEventListener('click',event=>{const button=event.target.closest('[data-tour]');if(button)play(button.dataset.tour);});
       reader.addEventListener('scroll',schedule,{passive:true});
       select.addEventListener('change',()=>go(select.value));
+      search.addEventListener('input',()=>runSearch(search.value));
+      search.addEventListener('keydown',event=>{
+        if(event.key==='Escape'){if(search.value){event.preventDefault();event.stopPropagation();search.value='';closeResults();}}
+        else if(event.key==='Enter'){event.preventDefault();if(shown[0])jumpTo(shown[0]);}
+      });
+      results.addEventListener('click',event=>{const button=event.target.closest('.manual-search-result');if(!button)return;const item=shown[Number(button.dataset.index)];if(item)jumpTo(item);});
     }
     dialog.querySelector('#manualClose').addEventListener('click',()=>dialog.close());
     dialog.querySelector('#manualOk').addEventListener('click',()=>dialog.close());
@@ -6174,10 +6222,10 @@ globalThis.PMAXImageCache = class extends Map {
     dialog.addEventListener('close',()=>{if(frame!==null)cancelAnimationFrame(frame);frame=null;if(!launching&&previousFocus?.isConnected)previousFocus.focus({preventScroll:true});});
     const closePreview=()=>{if(dialog.open&&!dialog.matches(':modal')){launching=true;dialog.close();}};
     return {
-      open(){closePreview();build();previousFocus=document.activeElement;launching=false;dialog.showModal();reader.scrollTop=0;nav.parentElement.scrollTop=0;updateCurrent();dialog.querySelector('#manualTitle').focus({preventScroll:true});},
+      open(){closePreview();build();previousFocus=document.activeElement;launching=false;dialog.showModal();reader.scrollTop=0;nav.parentElement.scrollTop=0;search.value='';closeResults();updateCurrent();dialog.querySelector('#manualTitle').focus({preventScroll:true});},
       // Non-modal copy for the guided tour: a modal dialog would sit above
       // the tour card and make it unreachable.
-      preview(){build();if(!dialog.open){launching=true;dialog.show();}reader.scrollTop=0;nav.parentElement.scrollTop=0;updateCurrent();},
+      preview(){build();if(!dialog.open){launching=true;dialog.show();}reader.scrollTop=0;nav.parentElement.scrollTop=0;search.value='';closeResults();updateCurrent();},
       hidePreview:closePreview,
       section(id){build();return sections[chapters.findIndex(chapter=>chapter.id===id)]||null;}
     };
